@@ -25,4 +25,19 @@
     apply();
   };
 })();
+
+/* Below 1000px the base theme shows a fixed top bar but never pushes the page down, so
+   the bar covered the title. Its height changes as the site name wraps, so measure it
+   into --rg-nav-h; custom.css pads the page by that much (with a fallback if this fails). */
+document.addEventListener('DOMContentLoaded', function () {
+  var nav = document.querySelector('.navbar');
+  if (!nav) return;
+  function measure() {
+    var h = nav.offsetHeight;
+    if (h) document.documentElement.style.setProperty('--rg-nav-h', h + 'px');
+  }
+  measure();
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(nav);
+  else window.addEventListener('resize', measure);
+});
 </script>

@@ -626,3 +626,12 @@ main.content:has(> .rg-banner) > header > h1 {
 main.content:has(> header ~ h1):not(:has(> header ~ :is(h2, h3, h4, h5, h6) ~ h1)) > header > h1 {
   display: none;
 }
+
+/* ---- phones and small tablets: keep the page below the fixed top bar ----
+   Under 1000px (the base theme's own switch, in filetree.njk) the bar is fixed but takes no
+   space, so it sat over each page's first lines. --rg-nav-h is the bar's measured height,
+   set in components/user/common/head/theme-init.njk; 64px if the script never runs. */
+@media (max-width: 999.98px) {
+  body main.content { padding-top: calc(var(--rg-nav-h, 64px) + 20px); }
+  main.content :is(h1, h2, h3, h4, h5, h6)[id] { scroll-margin-top: calc(var(--rg-nav-h, 64px) + 16px); }
+}
