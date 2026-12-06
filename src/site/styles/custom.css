@@ -534,3 +534,98 @@ body :is(.search-button, .search-container, .search-box, .search-box input, kbd,
   .graph-controls, .callout, .youtube-embed iframe, .obsidian-base-card) { border-radius: 0 !important; }
 body .search-container .search-box { box-shadow: none !important; border: 1px solid var(--rg-line-hi) !important; }
 mark { background: var(--rg-selection); color: inherit; }
+
+/* ---- section banners: live text, not images (components/user/common/beforeContent/rg-banner.njk,
+   pages and wording in _data/rgBanners.json) ---- */
+main.content .rg-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(190px, 20vw, 300px);
+  margin: 0.4rem 0 2.2rem;
+  padding: clamp(26px, 4vw, 56px) clamp(20px, 4vw, 56px);
+  background: #000;
+  border: 1px solid var(--rg-line);
+}
+/* particle field (SVG noise thresholded to specks), densest at the right edge */
+main.content .rg-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.52 0 0 0 0 0.2 0 0 0 11 -7.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 260px 260px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 100% at 95% 55%, #000 0%, rgba(0, 0, 0, 0.4) 45%, transparent 78%);
+          mask-image: radial-gradient(ellipse 60% 100% at 95% 55%, #000 0%, rgba(0, 0, 0, 0.4) 45%, transparent 78%);
+}
+html.rg-light main.content .rg-banner::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.72 0 0 0 0 0.27 0 0 0 0 0.04 0 0 0 11 -7.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* warm glow behind the particles */
+main.content .rg-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(ellipse 45% 85% at 95% 55%, rgba(255, 102, 0, 0.16), transparent 70%);
+}
+main.content .rg-banner :is(p, h1) {
+  max-width: none;
+  margin: 0;
+  text-shadow: none;
+}
+main.content .rg-banner .rg-banner-kicker {
+  font-family: var(--rg-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rg-muted);
+}
+main.content .rg-banner .rg-banner-title {
+  margin-top: 0.3rem;
+  font-family: var(--rg-display);
+  font-size: clamp(1.9rem, 3.4vw, 3.3rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #ececee;
+  text-wrap: balance;
+}
+main.content .rg-banner .rg-banner-title::after {
+  content: "";
+  display: block;
+  width: 88px;
+  height: 3px;
+  margin-top: 0.4em;
+  background: var(--rg-accent-strong);
+}
+main.content .rg-banner .rg-banner-sub {
+  margin-top: 0.9rem;
+  font-family: var(--rg-mono);
+  font-size: clamp(13px, 1.2vw, 15px);
+  color: var(--rg-accent);
+}
+html.rg-light main.content .rg-banner {
+  background: var(--rg-s1);
+  border-color: var(--rg-line-hi);
+}
+html.rg-light main.content .rg-banner::after {
+  background: radial-gradient(ellipse 45% 85% at 95% 55%, rgba(255, 102, 0, 0.1), transparent 70%);
+}
+html.rg-light main.content .rg-banner .rg-banner-title { color: var(--rg-text-strong); }
+
+/* the note's own banner image is superseded by the live banner */
+main.content > .rg-banner + p:has(img) { display: none; }
+
+/* the banner is the visible title; the inline-title h1 stays for screen readers */
+main.content:has(> .rg-banner) > header > h1 {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
