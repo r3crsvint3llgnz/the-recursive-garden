@@ -1,20 +1,27 @@
-{# Light/dark: runs before first paint so there's no flash. A saved choice wins;
-   otherwise follow the visitor's system setting, and keep following it if it changes. #}
 <script>
 (function () {
-  var root = document.documentElement, key = 'rg-theme';
+  var root = document.documentElement, key = 'rg-theme', chosen = null;
   var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
-  function saved() { try { return localStorage.getItem(key); } catch (e) { return null; } }
-  function apply() {
-    var s = saved();
-    var light = s ? s === 'light' : !!(mq && mq.matches);
+  try { chosen = localStorage.getItem(key); } catch (e) {}
+  function set(light) {
     root.classList.toggle('rg-light', light);
+    var b = document.querySelector('.rg-theme-toggle');
+    if (b) {
+      b.setAttribute('aria-pressed', light ? 'true' : 'false');
+      b.setAttribute('aria-label', 'light / dark theme, now ' + (light ? 'light' : 'dark'));
+    }
   }
+  function apply() { set(chosen ? chosen === 'light' : !!(mq && mq.matches)); }
   apply();
-  if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (!saved()) apply(); });
+  document.addEventListener('DOMContentLoaded', apply);
+  if (mq) {
+    var onChange = function () { if (!chosen) apply(); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  }
   window.rgToggleTheme = function () {
-    var light = !root.classList.contains('rg-light');
-    try { localStorage.setItem(key, light ? 'light' : 'dark'); } catch (e) {}
+    chosen = root.classList.contains('rg-light') ? 'dark' : 'light';
+    try { localStorage.setItem(key, chosen); } catch (e) {}
     apply();
   };
 })();

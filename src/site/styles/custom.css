@@ -65,8 +65,8 @@ body.theme-dark {
   --h4-color: var(--rg-text-strong);
   --h5-color: var(--rg-text-strong);
   --h6-color: var(--rg-text-strong);
-  --graph-main: var(--rg-accent);
-  --graph-muted: var(--rg-faint);
+  --graph-main: #d9570f;           /* 5.3:1 on black, 3.6:1 on paper: the graph reads colors once */
+  --graph-muted: #7c8391;          /* 5.5:1 on black, 3.5:1 on paper */
 
   --font-text: var(--rg-sans);
   --font-text-theme: var(--rg-sans);
@@ -102,11 +102,14 @@ html.rg-light body.theme-dark {
   --rg-stripe-b: #1a1a1a;
   --rg-selection: rgba(255, 102, 0, 0.22);
   --rg-callout-primary: 184, 70, 11;
-  --rg-callout-hot: 194, 65, 12;
+  --rg-callout-hot: 173, 61, 11;
   --rg-callout-neutral: 91, 98, 112;
   --rg-callout-success: 22, 122, 60;
-  --rg-callout-warning: 146, 98, 0;
+  --rg-callout-warning: 135, 90, 0;
   --rg-callout-danger: 185, 28, 28;
+  --background-primary-alt: var(--rg-s2);
+  --background-modifier-hover: rgba(0, 0, 0, 0.05);
+  --background-modifier-active-hover: rgba(0, 0, 0, 0.08);
 }
 
 html.rg-light body.theme-dark,
@@ -262,15 +265,19 @@ a:hover,
 }
 
 /* links to notes that aren't published: plain dotted text, not a trip to the 404 page */
-.internal-link.is-unresolved {
-  color: inherit;
+main.content .internal-link.is-unresolved,
+.markdown-rendered .internal-link.is-unresolved {
+  color: var(--rg-muted) !important;
+  opacity: 1 !important;
   pointer-events: none;
-  text-decoration-style: dotted;
-  text-decoration-color: var(--rg-faint);
+  cursor: default;
+  text-decoration-style: dotted !important;
+  text-decoration-color: var(--rg-faint) !important;
 }
 
-:focus-visible {
-  outline: 2px solid var(--rg-accent);
+:focus-visible,
+body :is(.toc-container li a, .search-box input, input[type="range"]):focus-visible {
+  outline: 2px solid var(--rg-accent) !important;
   outline-offset: 3px;
 }
 
@@ -344,7 +351,7 @@ body :is(.backlink-title, .toc-title, .graph-title) {
 
 /* ---- panels: square hairlines ---- */
 .callout {
-  --callout-color: var(--rg-callout-primary);
+  --callout-color: var(--rg-callout-neutral);
   --callout-radius: 0;
   border: 1px solid var(--rg-line);
   border-left: 2px solid rgb(var(--callout-color));
@@ -384,13 +391,13 @@ body :is(.backlink-title, .toc-title, .graph-title) {
 .callout[data-callout="summary"],
 .callout[data-callout="abstract"],
 .callout[data-callout="tldr"],
-.callout[data-callout="work"] { --callout-color: var(--rg-callout-primary); --callout-icon: lucide-list; }
+.callout[data-callout="work"] { --callout-color: var(--rg-callout-neutral); --callout-icon: lucide-list; }
 .callout[data-callout="work"] { --callout-icon: lucide-wrench; }
 .callout[data-callout="info"],
 .callout[data-callout="note"],
 .callout[data-callout="links"],
 .callout[data-callout="contact"],
-.callout[data-callout="map"] { --callout-color: var(--rg-callout-primary); --callout-icon: lucide-info; }
+.callout[data-callout="map"] { --callout-color: var(--rg-callout-neutral); --callout-icon: lucide-info; }
 .callout[data-callout="map"] { --callout-icon: lucide-map; }
 .callout[data-callout="links"] { --callout-icon: lucide-link-2; }
 .callout[data-callout="contact"] { --callout-icon: lucide-at-sign; }
@@ -490,5 +497,35 @@ pre.dataview-error,
   main.content li { font-size: 16px; }
   .callout { padding: 10px 12px; }
   main.content table { display: block; overflow-x: auto; }
-  .rg-theme-toggle { top: auto; bottom: 14px; }
+  .rg-theme-toggle { position: static; display: inline-block; margin: 0 0 0.8rem; }
 }
+
+/* ---- review fixes (PR 150) ---- */
+
+/* dataview leaves empty headings; don't give them a "## " mark */
+main.content :is(h2, h3):empty,
+main.content :is(h2, h3).block-language-dataview:not(:has(*)) { display: none; }
+main.content :is(h2, h3).block-language-dataview::before { content: none; }
+
+/* code in light mode: a paper panel, not a black chip */
+html.rg-light main.content :is(code, pre, pre[class*="language-"], code[class*="language-"]) {
+  background: var(--rg-s2) !important;
+  color: var(--rg-text) !important;
+  text-shadow: none !important;
+}
+html.rg-light main.content pre code { background: transparent !important; }
+
+/* graph fits its column (the base sets a fixed 250px in a narrower sidebar) */
+body .sidebar .graph { width: 100%; max-width: 100%; overflow: hidden; }
+
+/* images never force sideways scrolling */
+main.content img { max-width: 100% !important; height: auto !important; border-radius: 0 !important; }  /* beats inline max-width:440px on covers */
+
+/* collapsed callouts are one line, not an empty box */
+.callout.is-collapsed .callout-title { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
+
+/* square everything the base theme rounds */
+body :is(.search-button, .search-container, .search-box, .search-box input, kbd,
+  .graph-controls, .callout, .youtube-embed iframe, .obsidian-base-card) { border-radius: 0 !important; }
+body .search-container .search-box { box-shadow: none !important; border: 1px solid var(--rg-line-hi) !important; }
+mark { background: var(--rg-selection); color: inherit; }

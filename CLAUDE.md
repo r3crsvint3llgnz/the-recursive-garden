@@ -48,8 +48,9 @@ Obsidian plugin compatibility.
   `html.rg-light` from `components/user/common/head/theme-init.njk` (saved choice, else
   the system setting); the button is `components/user/common/header/theme-toggle.njk`.
 - All of it lives in `src/site/styles/custom.css` (loaded last) plus those two user
-  components, which plugin updates don't overwrite. `custom-style.scss` is not linked by
-  any template (dead). Fonts are self-hosted in `src/site/img/rg-fonts/` (OFL, same files
+  components, which plugin updates don't overwrite. `custom-style.scss` is one line, `@use "custom";`, so the
+  stylesheet name the stock plugin templates link (`404.njk`, and `pageheader.njk` if a template
+  update reverts its hand edit) gets the same styles; it is plugin `filesToAdd`, never overwritten. Fonts are self-hosted in `src/site/img/rg-fonts/` (OFL, same files
   as the RI site) because `img/` is already a passthrough copy.
 
 ## Obsidian Plugin Constraints
