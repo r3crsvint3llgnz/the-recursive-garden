@@ -119,6 +119,12 @@ describe('rgDescription', () => {
     expect(rgDescription('<p>★★★★☆</p>')).toBe('');
   });
 
+  it('leaves no raw tag behind from nested or broken markup', () => {
+    const out = rgDescription('<p>A paragraph long enough to count <scr<iframe>ipt>here and <iframe src=x more text.</p>');
+    expect(out).not.toMatch(/[<>]/);
+    expect(out).toMatch(/^A paragraph long enough to count/);
+  });
+
   it('ignores script and style text', () => {
     expect(rgDescription('<p><script>alert(1)</script>A paragraph that is long enough to be a description.</p>'))
       .toBe('A paragraph that is long enough to be a description.');

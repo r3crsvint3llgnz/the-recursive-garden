@@ -46,6 +46,7 @@ const textOf = (html) =>
       .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ")
       .replace(/<\/?(?:em|strong|b|i|a|span|code|mark|sup|sub)\b[^>]*>/gi, "")
       .replace(/<[^>]*>/g, " ")
+      .replace(/[<>]/g, " ") // a nested or broken tag can survive one pass; no raw bracket may remain
   )
     .replace(WIKILINK, linkLabel)
     .replace(/\s+/g, " ")
