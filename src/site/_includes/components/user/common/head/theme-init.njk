@@ -1,0 +1,21 @@
+{# Light/dark: runs before first paint so there's no flash. A saved choice wins;
+   otherwise follow the visitor's system setting, and keep following it if it changes. #}
+<script>
+(function () {
+  var root = document.documentElement, key = 'rg-theme';
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  function saved() { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function apply() {
+    var s = saved();
+    var light = s ? s === 'light' : !!(mq && mq.matches);
+    root.classList.toggle('rg-light', light);
+  }
+  apply();
+  if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (!saved()) apply(); });
+  window.rgToggleTheme = function () {
+    var light = !root.classList.contains('rg-light');
+    try { localStorage.setItem(key, light ? 'light' : 'dark'); } catch (e) {}
+    apply();
+  };
+})();
+</script>

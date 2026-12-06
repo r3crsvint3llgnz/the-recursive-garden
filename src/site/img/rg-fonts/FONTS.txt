@@ -1,0 +1,7 @@
+Self-hosted Latin subsets (variable weight) of the garden's three typefaces, loaded by
+`src/site/styles/custom.css`. Taken from the recursiveintelligence.io build (Google Fonts
+via next/font), so both sites use the same files.
+
+- Inter: rsms, SIL Open Font License 1.1
+- Space Grotesk: Florian Karsten, SIL Open Font License 1.1
+- JetBrains Mono: JetBrains, SIL Open Font License 1.1
