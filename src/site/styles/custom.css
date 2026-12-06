@@ -11,7 +11,8 @@
    visitor's choice or their system setting) swaps the palette for warm paper; text
    orange darkens to #b8460b so it passes WCAG AA on the light background. */
 /* self-hosted fonts (img/rg-fonts, OFL; same files as recursiveintelligence.io) */
-@font-face { font-family: "Inter"; src: url("/img/rg-fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+/* unique name: obsidian-base.css also declares "Inter", and its weight-400 file 404s, which wins the match */
+@font-face { font-family: "RG Inter"; src: url("/img/rg-fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Space Grotesk"; src: url("/img/rg-fonts/space-grotesk-latin-var.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: "JetBrains Mono"; src: url("/img/rg-fonts/jetbrains-mono-latin-var.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
 
@@ -41,8 +42,8 @@ body.theme-dark {
   --rg-callout-warning: 229, 192, 123;
   --rg-callout-danger: 255, 77, 77;
 
-  --rg-sans: Inter, -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
-  --rg-display: "Space Grotesk", Inter, system-ui, sans-serif;
+  --rg-sans: "RG Inter", -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  --rg-display: "Space Grotesk", "RG Inter", system-ui, sans-serif;
   --rg-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --background-primary: var(--rg-bg);
