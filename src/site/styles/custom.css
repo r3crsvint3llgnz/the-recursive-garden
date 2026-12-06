@@ -629,3 +629,9 @@ main.content:has(> .rg-banner) > header > h1 {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* production renders the inline title, and most notes open with their own "# Title": when the
+   note's first heading is an h1, that one is the page title and the header copy goes */
+main.content:has(> header ~ h1):not(:has(> header ~ :is(h2, h3, h4, h5, h6) ~ h1)) > header > h1 {
+  display: none;
+}
