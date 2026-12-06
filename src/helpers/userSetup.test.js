@@ -1,0 +1,126 @@
+import { describe, it, expect } from 'vitest';
+import { tocLabels, rgDescription, shorten, decode } from './userSetup.js';
+
+describe('tocLabels', () => {
+  const nav = (inner) => `<nav class="toc"><ol><li><a href="#x">${inner}</a></li></ol></nav>`;
+
+  it('turns wikilinks into their labels', () => {
+    expect(tocLabels(nav('1. Extraction ([[OT Layer|OT Layer]] → [[Edge]])')))
+      .toContain('>1. Extraction (OT Layer → Edge)<');
+  });
+
+  it('handles escaped pipes, folders and heading anchors', () => {
+    expect(tocLabels(nav('[[N\\|Al]] [[Fold/Note]] [[a#h|x]]'))).toContain('>Al Note x<');
+  });
+
+  it('drops callout markers', () => {
+    expect(tocLabels(nav('[!fail]- Anti-patterns'))).toContain('>Anti-patterns<');
+  });
+
+  it('leaves text outside the TOC alone', () => {
+    const html = '<p>[[Keep|me]]</p>' + nav('[[A|B]]');
+    expect(tocLabels(html)).toContain('<p>[[Keep|me]]</p>');
+  });
+});
+
+describe('decode', () => {
+  it('decodes named and numeric entities in one pass', () => {
+    expect(decode('a &mdash; b &#8217; c &#x2026; &amp;')).toBe('a — b ’ c … &');
+  });
+
+  it('never turns &amp;lt; into a tag', () => {
+    expect(decode('&amp;lt;script&amp;gt;')).toBe('&lt;script&gt;');
+  });
+});
+
+describe('shorten', () => {
+  it('keeps short text', () => {
+    expect(shorten('short text')).toBe('short text');
+  });
+
+  it('cuts at a space and adds an ellipsis', () => {
+    const out = shorten('word '.repeat(60));
+    expect(out.endsWith('word…')).toBe(true);
+    expect(Array.from(out).length).toBeLessThanOrEqual(160);
+  });
+
+  it('never splits an emoji', () => {
+    const out = shorten('x'.repeat(150) + '😀'.repeat(20));
+    expect(out).not.toMatch(/[\ud800-\udbff](?![\udc00-\udfff])/);
+  });
+});
+
+describe('rgDescription', () => {
+  it('uses a hub description first', () => {
+    expect(rgDescription('<p>whatever body text that is long enough to qualify here</p>',
+      { banner: { description: 'Hub page for the reading notes and their sources.' } }))
+      .toBe('Hub page for the reading notes and their sources.');
+  });
+
+  it('describes books neutrally instead of using the publisher blurb', () => {
+    expect(rgDescription('<p>body</p>', {
+      type: 'book', title: 'Ishmael', authors: ['[[Daniel-Quinn|Daniel Quinn]]'],
+      description: 'One of the most beloved and bestselling novels ever published.',
+    })).toBe('Reading notes on Ishmael by Daniel Quinn.');
+  });
+
+  it('joins several book authors', () => {
+    expect(rgDescription('', { tags: ['#booknotes'], title: 'T', authors: ['A', 'B', 'C'] }))
+      .toBe('Reading notes on T by A, B and C.');
+  });
+
+  it('skips template prompts and takes the real paragraph', () => {
+    const body = '<p>&lt;Brief bio in your words. 3–6 sentences max. Key life events.&gt;</p>' +
+      '<p>Cal Newport is an associate professor of computer science at Georgetown University.</p>';
+    expect(rgDescription(body)).toBe('Cal Newport is an associate professor of computer science at Georgetown University.');
+  });
+
+  it('strips a callout marker and keeps the callout body', () => {
+    expect(rgDescription('<p>[!note]+ Summary\nThis note explains how persistent records shape recursion.</p>'))
+      .toBe('This note explains how persistent records shape recursion.');
+  });
+
+  it('skips housekeeping, table rows, fragments and placeholders', () => {
+    for (const p of [
+      'Revision: rewritten 2026-11-16 after the adversarial review, archived elsewhere.',
+      '| | Book | Author | Year | Summary | | | ---- | ------ | ---- |',
+      'transforming raw logs into clean datasets with Glue or Databricks pipelines.',
+      'I have {{X hours}} for deep work on {{PROJECT}} today, design a plan.',
+      'Not yet written. This author has no public biography to draw from yet.',
+      'Why it matters: how this touches RDD/PKM/agentic work; Where it plugs in: link atoms.',
+    ]) {
+      expect(rgDescription(`<p>${p}</p>`)).toBe('');
+    }
+  });
+
+  it('turns wikilinks into labels and drops URLs', () => {
+    expect(rgDescription('<p>Entropy counts microstates compatible with [[03-DATABANKS/Atoms/Constraint|macroscopic constraints]], see https://example.com/x.</p>'))
+      .toBe('Entropy counts microstates compatible with macroscopic constraints, see.');
+  });
+
+  it('skips author-template questions in the list fallback', () => {
+    expect(rgDescription('<ul><li>What problems did they tackle?</li><li>Who/what influenced them?</li>' +
+      '<li>What’s the throughline across periods?</li><li>Typical forms (novel, essay, lecture)?</li></ul>')).toBe('');
+  });
+
+  it('drops a link label whose URL was stripped', () => {
+    expect(rgDescription('<p>Heath, Brian. Consciousness in Practice. 1st ed. 2025. External link: https://example.com/book</p>'))
+      .toBe('Heath, Brian. Consciousness in Practice. 1st ed. 2025.');
+  });
+
+  it('falls back to list items without doubled punctuation', () => {
+    expect(rgDescription('<ul><li>Safety and control are non-negotiable.</li><li>Humans keep judgment.</li></ul>'))
+      .toBe('Safety and control are non-negotiable; Humans keep judgment');
+  });
+
+  it('returns nothing when nothing real is left', () => {
+    expect(rgDescription('')).toBe('');
+    expect(rgDescription('<table><tr><td>only a table</td></tr></table>')).toBe('');
+    expect(rgDescription('<p>★★★★☆</p>')).toBe('');
+  });
+
+  it('ignores script and style text', () => {
+    expect(rgDescription('<p><script>alert(1)</script>A paragraph that is long enough to be a description.</p>'))
+      .toBe('A paragraph that is long enough to be a description.');
+  });
+});

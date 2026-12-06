@@ -1,7 +1,12 @@
-{#- Fallback page description for search results and link previews; dg-metatags still wins.
-    Text comes from the rgDescription filter in src/helpers/userSetup.js. -#}
-{%- if not (metatags and metatags.description) -%}
-{%- set rgDesc = content | rgDescription(description) -%}
+{#- Page description for search results and link previews; a hand-written dg-metatags description wins.
+    Generated text comes from the rgDescription filter in src/helpers/userSetup.js. -#}
+{%- if metatags and metatags.description -%}
+{%- if not metatags["og:description"] %}
+<meta property="og:description" content="{{ metatags.description }}">
+{%- endif -%}
+{%- else -%}
+{%- set rgDesc = content | rgDescription({ banner: rgBanners[page.url], description: description, title: title,
+  author: author, authors: authors, tags: tags, type: Type }) -%}
 {%- if rgDesc %}
 <meta name="description" content="{{ rgDesc }}">
 <meta property="og:description" content="{{ rgDesc }}">

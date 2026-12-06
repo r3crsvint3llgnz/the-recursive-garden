@@ -7,7 +7,8 @@
   "/03-databanks/articles/articles/": {
     "kicker": "01 — articles",
     "title": "Articles",
-    "subtitle": ["create", "publish", "share"]
+    "subtitle": ["create", "publish", "share"],
+    "description": "Articles from The Recursive Garden: longer write-ups on AI practice, industrial systems, and Recursive Distinction Dynamics."
   },
   "/01-active/recursive-distinction-dynamics/recursive-distinction-dynamics/": {
     "kicker": "02 — framework",
@@ -17,7 +18,8 @@
   "/03-databanks/reading-notes/": {
     "kicker": "03 — reading notes",
     "title": "Reading Notes",
-    "subtitle": ["explore", "link", "synthesize"]
+    "subtitle": ["explore", "link", "synthesize"],
+    "description": "Reading notes from The Recursive Garden: the books, authors, and sources behind the work, each with a citation and notes."
   },
   "/01-active/novels/": {
     "kicker": "04 — fiction lab",
