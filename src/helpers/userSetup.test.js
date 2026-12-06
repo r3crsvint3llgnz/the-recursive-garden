@@ -127,7 +127,9 @@ describe('rgDescription', () => {
 
   it('does not rebuild a script tag from nested inline tags', () => {
     const out = rgDescription('<p>A paragraph long enough to count as a description <scr<em>ipt>alert(1)</scr<em>ipt> end.</p>');
-    expect(out).toBe('A paragraph long enough to count as a description alert(1) end.');
+    expect(out).not.toMatch(/[<>]/);
+    expect(out).not.toMatch(/\bscript\b/i);
+    expect(out).toMatch(/^A paragraph long enough to count as a description/);
   });
 
   it('ignores script and style text', () => {

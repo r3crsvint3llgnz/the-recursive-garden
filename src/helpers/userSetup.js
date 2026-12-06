@@ -40,18 +40,34 @@ const decode = (s) =>
     return NAMED[e.toLowerCase()] ?? m;
   }); // one pass, so "&amp;lt;" becomes the text "&lt;", never "<"
 
-// Repeat until nothing changes: one pass can rebuild a tag from nested input ("<scr<em>ipt>").
+// Tags out, text kept. A character scan rather than regex replaces, so nested or broken markup
+// ("<scr<em>ipt>", an unclosed "<iframe") can never leave or rebuild a tag. Inline tags vanish
+// without a space ("<em>City</em>." stays "City."); script and style bodies are dropped whole.
+const INLINE = new Set(["em", "strong", "b", "i", "a", "span", "code", "mark", "sup", "sub"]);
 function stripTags(html) {
-  let s = String(html);
-  let prev;
-  do {
-    prev = s;
-    s = s
-      .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ")
-      .replace(/<\/?(?:em|strong|b|i|a|span|code|mark|sup|sub)\b[^>]*>/gi, "")
-      .replace(/<[^>]*>/g, " ");
-  } while (s !== prev);
-  return s.replace(/[<>]/g, " "); // and no unclosed "<iframe" left over either
+  const s = String(html);
+  const lower = s.toLowerCase();
+  let out = "";
+  let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (c === ">") { out += " "; i++; continue; }
+    if (c !== "<") { out += c; i++; continue; }
+    const end = s.indexOf(">", i + 1);
+    if (end === -1) { out += " "; i++; continue; }      // stray "<": drop it, keep the text
+    const tag = s.slice(i + 1, end);
+    const name = (/^\/?\s*([a-z][a-z0-9]*)/i.exec(tag) || [])[1]?.toLowerCase();
+    i = end + 1;
+    if ((name === "script" || name === "style") && tag[0] !== "/") {
+      const close = lower.indexOf(`</${name}`, i);
+      const closeEnd = close === -1 ? -1 : s.indexOf(">", close);
+      i = closeEnd === -1 ? s.length : closeEnd + 1;
+      out += " ";
+      continue;
+    }
+    out += INLINE.has(name) ? "" : " ";
+  }
+  return out;
 }
 
 const textOf = (html) =>
