@@ -10,7 +10,7 @@
 <p><span>██████████  Progress: 404/404 (100%)</span></p>
 
 > [!quote]- Citation
-> <p><span><code>03-DATABANKS/Authors/Donald-R-Prothero.md|Donald R. Prothero (1764309600000). *The Story of Life in 25 Fossils*. Columbia University Press.</code></span></p>
+> <p><span>Donald R. Prothero (2015). <em>The Story of Life in 25 Fossils</em>. Columbia University Press.</span></p>
 ---
 
 > [!abstract]- Summary

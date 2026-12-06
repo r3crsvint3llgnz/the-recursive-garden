@@ -8,10 +8,10 @@
 
 
 
-<p><span>██░░░░░░░░  Progress: 75/337 (22%) · started 2026-01-09T00:00:00.000-06:00</span></p>
+<p><span>██░░░░░░░░  Progress: 75/337 (22%) · started 2026-01-09</span></p>
 
 > [!quote]- Citation
-> <p><span><code>03-DATABANKS/Authors/William-Gibson.md|William Gibson (1768197600000). *Neuromancer*. Penguin.</code></span></p>
+> <p><span>William Gibson (2000). <em>Neuromancer</em>. Penguin.</span></p>
 ---
 
 > [!abstract]- Summary

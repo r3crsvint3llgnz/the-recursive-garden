@@ -46,8 +46,7 @@ Ferry's writing style is **didactic, historical, and highly comparative**, makin
 ---
 
 > [!links]- External links
-> - Wikipedia: {{wikipedia}}
-> - Official: {{website}}
+> - Wikipedia: https://en.wikipedia.org/wiki/Luc_Ferry
 ---
 
 > [!question]- Notes

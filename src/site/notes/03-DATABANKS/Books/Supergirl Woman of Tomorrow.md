@@ -11,7 +11,7 @@
 
 
 > [!quote]- Citation
-> <p><span><code>03-DATABANKS/Authors/Tom-King.md|Tom King (1764309600000). *Supergirl: Woman of Tomorrow*. National Geographic Books.</code></span></p>
+> <p><span>Tom King (2022). <em>Supergirl: Woman of Tomorrow</em>. National Geographic Books.</span></p>
 ---
 
 > [!abstract]- Summary
