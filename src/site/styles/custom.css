@@ -228,14 +228,6 @@ main.content > header h1 {
 
 main.content h2 { font-size: 1.45rem; font-weight: 600; margin-top: 2.2em; }
 main.content h3 { font-size: 1.15rem; font-weight: 600; }
-main.content h2::before { content: "## "; }
-main.content h3::before { content: "### "; }
-main.content :is(h2, h3)::before {
-  font-family: var(--rg-mono);
-  font-weight: 400;
-  color: var(--rg-accent);
-  letter-spacing: 0;
-}
 
 /* ---- links: orange, underlined, no glow ---- */
 a,
@@ -503,10 +495,9 @@ pre.dataview-error,
 
 /* ---- review fixes (PR 150) ---- */
 
-/* dataview leaves empty headings; don't give them a "## " mark */
+/* dataview leaves empty headings behind */
 main.content :is(h2, h3):empty,
 main.content :is(h2, h3).block-language-dataview:not(:has(*)) { display: none; }
-main.content :is(h2, h3).block-language-dataview::before { content: none; }
 
 /* code in light mode: a paper panel, not a black chip */
 html.rg-light main.content :is(code, pre, pre[class*="language-"], code[class*="language-"]) {
