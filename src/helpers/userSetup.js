@@ -40,14 +40,22 @@ const decode = (s) =>
     return NAMED[e.toLowerCase()] ?? m;
   }); // one pass, so "&amp;lt;" becomes the text "&lt;", never "<"
 
-const textOf = (html) =>
-  decode(
-    String(html)
+// Repeat until nothing changes: one pass can rebuild a tag from nested input ("<scr<em>ipt>").
+function stripTags(html) {
+  let s = String(html);
+  let prev;
+  do {
+    prev = s;
+    s = s
       .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ")
       .replace(/<\/?(?:em|strong|b|i|a|span|code|mark|sup|sub)\b[^>]*>/gi, "")
-      .replace(/<[^>]*>/g, " ")
-      .replace(/[<>]/g, " ") // a nested or broken tag can survive one pass; no raw bracket may remain
-  )
+      .replace(/<[^>]*>/g, " ");
+  } while (s !== prev);
+  return s.replace(/[<>]/g, " "); // and no unclosed "<iframe" left over either
+}
+
+const textOf = (html) =>
+  decode(stripTags(html))
     .replace(WIKILINK, linkLabel)
     .replace(/\s+/g, " ")
     .trim();
