@@ -534,3 +534,14 @@ body :is(.search-button, .search-container, .search-box, .search-box input, kbd,
   .graph-controls, .callout, .youtube-embed iframe, .obsidian-base-card) { border-radius: 0 !important; }
 body .search-container .search-box { box-shadow: none !important; border: 1px solid var(--rg-line-hi) !important; }
 mark { background: var(--rg-selection); color: inherit; }
+
+/* pages that open with a banner image already show their title in it: keep the heading
+   for screen readers and the outline, hide it visually (production renders the inline title) */
+main.content > header:has(+ p img) > h1 {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
