@@ -34,9 +34,24 @@ Requires Node 22.x. Config in `.env` (site name, theme URL, feature flags).
 
 ## Strategic Direction
 
-Goal is to align the garden's visual design with `recursiveintelligence-website`
-(orange on black, shared typography, design token parity) while preserving full
+One design system, two registers (Seth, 2026-12-06). recursiveintelligence.io is his
+hobby LLC's site: the polished, published register. The garden is his raw blog and
+working notes (the ectologx88 side): same foundation, rawer expression. Preserve full
 Obsidian plugin compatibility.
+
+- **Shared foundation:** black, `#e0e0e0` text, `#a5adbb` muted, one orange accent
+  (`#ff8533` text / `#ff6600` fills), Space Grotesk headings, Inter prose, JetBrains Mono.
+  Orange marks what is live or clickable, not decoration.
+- **Garden register:** interface chrome in mono, `##`/`###` heading marks in orange,
+  `//` labels, square hairline panels, one caution-stripe band at the top of every page.
+- **Light mode:** warm paper `#f6f4ef`, text orange `#b8460b` (passes WCAG AA). Set by
+  `html.rg-light` from `components/user/common/head/theme-init.njk` (saved choice, else
+  the system setting); the button is `components/user/common/header/theme-toggle.njk`.
+- All of it lives in `src/site/styles/custom.css` (loaded last) plus those two user
+  components, which plugin updates don't overwrite. `custom-style.scss` is one line, `@use "custom";`, so the
+  stylesheet name the stock plugin templates link (`404.njk`, and `pageheader.njk` if a template
+  update reverts its hand edit) gets the same styles; it is plugin `filesToAdd`, never overwritten. Fonts are self-hosted in `src/site/img/rg-fonts/` (OFL, same files
+  as the RI site) because `img/` is already a passthrough copy.
 
 ## Obsidian Plugin Constraints
 

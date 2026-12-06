@@ -1,0 +1,28 @@
+<script>
+(function () {
+  var root = document.documentElement, key = 'rg-theme', chosen = null;
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  try { chosen = localStorage.getItem(key); } catch (e) {}
+  function set(light) {
+    root.classList.toggle('rg-light', light);
+    var b = document.querySelector('.rg-theme-toggle');
+    if (b) {
+      b.setAttribute('aria-pressed', light ? 'true' : 'false');
+      b.setAttribute('aria-label', 'light / dark theme, now ' + (light ? 'light' : 'dark'));
+    }
+  }
+  function apply() { set(chosen ? chosen === 'light' : !!(mq && mq.matches)); }
+  apply();
+  document.addEventListener('DOMContentLoaded', apply);
+  if (mq) {
+    var onChange = function () { if (!chosen) apply(); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  }
+  window.rgToggleTheme = function () {
+    chosen = root.classList.contains('rg-light') ? 'dark' : 'light';
+    try { localStorage.setItem(key, chosen); } catch (e) {}
+    apply();
+  };
+})();
+</script>
