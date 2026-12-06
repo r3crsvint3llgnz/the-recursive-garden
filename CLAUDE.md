@@ -42,8 +42,8 @@ Obsidian plugin compatibility.
 - **Shared foundation:** black, `#e0e0e0` text, `#a5adbb` muted, one orange accent
   (`#ff8533` text / `#ff6600` fills), Space Grotesk headings, Inter prose, JetBrains Mono.
   Orange marks what is live or clickable, not decoration.
-- **Garden register:** interface chrome in mono, `##`/`###` heading marks in orange,
-  `//` labels, square hairline panels, one caution-stripe band at the top of every page.
+- **Garden register:** interface chrome in mono, `//` labels (no `##` marks on
+  headings: Seth removed them 2026-12-06), square hairline panels, one caution-stripe band at the top of every page.
 - **Light mode:** warm paper `#f6f4ef`, text orange `#b8460b` (passes WCAG AA). Set by
   `html.rg-light` from `components/user/common/head/theme-init.njk` (saved choice, else
   the system setting); the button is `components/user/common/header/theme-toggle.njk`.
