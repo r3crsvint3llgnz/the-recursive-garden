@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"kind":"atom","status":"draft","domain":"[[Ontic]]","topics":["Recursive Distinction Dynamics","Thermodynamics","State Space","Information Physics"],"tags":["#atom","#RDD","#foundational"],"created":"2025-12-26","updated":"2025-12-26","citekeys":["[[03-DATABANKS/Sources/Literature Sources/@landauerIrreversibilityHeatGeneration1961\|@landauerIrreversibilityHeatGeneration1961]]","[[03-DATABANKS/Sources/Literature Sources/@bennettThermodynamicsComputationReview1982\|@bennettThermodynamicsComputationReview1982]]","[[03-DATABANKS/Sources/Literature Sources/@seifertStochasticThermodynamicsFluctuation2012\|@seifertStochasticThermodynamicsFluctuation2012]]"],"permalink":"/03-databanks/atoms/persistent-distinction/","dgPassFrontmatter":true,"dg-note-properties":{"kind":"atom","status":"draft","domain":"[[Ontic]]","topics":["Recursive Distinction Dynamics","Thermodynamics","State Space","Information Physics"],"tags":["#atom","#RDD","#foundational"],"created":"2025-12-26","updated":"2025-12-26","citekeys":["[[03-DATABANKS/Sources/Literature Sources/@landauerIrreversibilityHeatGeneration1961\|@landauerIrreversibilityHeatGeneration1961]]","[[03-DATABANKS/Sources/Literature Sources/@bennettThermodynamicsComputationReview1982\|@bennettThermodynamicsComputationReview1982]]","[[03-DATABANKS/Sources/Literature Sources/@seifertStochasticThermodynamicsFluctuation2012\|@seifertStochasticThermodynamicsFluctuation2012]]"]}}
+{"dg-publish":true,"kind":"atom","status":"draft","domain":"[[Ontic]]","topics":["Recursive Distinction Dynamics","Thermodynamics","State Space","Information Physics"],"tags":["#atom","#RDD","#foundational"],"created":"2025-12-26","updated":"2025-12-26","citekeys":["[[@landauerIrreversibilityHeatGeneration1961]]","[[@bennettThermodynamicsComputationReview1982]]","[[@seifertStochasticThermodynamicsFluctuation2012]]"],"permalink":"/03-databanks/atoms/persistent-distinction/","dgPassFrontmatter":true,"dg-note-properties":{"kind":"atom","status":"draft","domain":"[[03-DATABANKS/Atoms/Ontic]]","topics":["Recursive Distinction Dynamics","Thermodynamics","State Space","Information Physics"],"tags":["#atom","#RDD","#foundational"],"created":"2025-12-26","updated":"2025-12-26","citekeys":["[[03-DATABANKS/Sources/Literature Sources/@landauerIrreversibilityHeatGeneration1961]]","[[03-DATABANKS/Sources/Literature Sources/@bennettThermodynamicsComputationReview1982]]","[[03-DATABANKS/Sources/Literature Sources/@seifertStochasticThermodynamicsFluctuation2012]]"]}}
 ---
 
 [[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About - Contact Info\|ℹ️ About]]
@@ -43,8 +43,8 @@ A distinction persists when physics makes it hard to forget.
   - [[03-DATABANKS/Atoms/Distinction\|Distinction]]
   - [[03-DATABANKS/Atoms/State Space\|State Space]]
   - [[03-DATABANKS/Atoms/Persistence (Metastable State Property)\|Persistence]]
-  - [[Bit\|Bit]]
-  - [[Symmetry Breaking\|Symmetry Breaking]]
+  - [[03-DATABANKS/Atoms/Bit\|Bit]]
+  - [[03-DATABANKS/Atoms/Symmetry Breaking\|Symmetry Breaking]]
   - [[03-DATABANKS/Atoms/Record (Memory Substrate)\|Record (Memory Substrate)]]
 
 - Used in molecules:

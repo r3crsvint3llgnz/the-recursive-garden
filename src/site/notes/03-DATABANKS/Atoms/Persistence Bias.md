@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"kind":"atom","status":"draft","domain":"[[Ontic]]","tags":["atom","RDD","foundational"],"topics":["Recursive Distinction Dynamics","Dynamical Systems","Statistical Physics","Emergence"],"created":"2025-11-22","updated":"2025-12-26","citekeys":["[[03-DATABANKS/Sources/Literature Sources/@sethnaEntropyOrderParameters2021\|@sethnaEntropyOrderParameters2021]]","[[03-DATABANKS/Sources/Literature Sources/@andersonMoreDifferentBroken1972\|@andersonMoreDifferentBroken1972]]","[[03-DATABANKS/Sources/Literature Sources/@einsteinGrundlageAllgemeinenRelativitatstheorie1916\|@einsteinGrundlageAllgemeinenRelativitatstheorie1916]]"],"permalink":"/03-databanks/atoms/persistence-bias/","dgPassFrontmatter":true,"dg-note-properties":{"kind":"atom","status":"draft","domain":"[[Ontic]]","tags":["atom","RDD","foundational"],"topics":["Recursive Distinction Dynamics","Dynamical Systems","Statistical Physics","Emergence"],"created":"2025-11-22","updated":"2025-12-26","citekeys":["[[03-DATABANKS/Sources/Literature Sources/@sethnaEntropyOrderParameters2021\|@sethnaEntropyOrderParameters2021]]","[[03-DATABANKS/Sources/Literature Sources/@andersonMoreDifferentBroken1972\|@andersonMoreDifferentBroken1972]]","[[03-DATABANKS/Sources/Literature Sources/@einsteinGrundlageAllgemeinenRelativitatstheorie1916\|@einsteinGrundlageAllgemeinenRelativitatstheorie1916]]"]}}
+{"dg-publish":true,"kind":"atom","status":"draft","domain":"[[Ontic]]","tags":["atom","RDD","foundational"],"topics":["Recursive Distinction Dynamics","Dynamical Systems","Statistical Physics","Emergence"],"created":"2025-11-22","updated":"2025-12-26","citekeys":["[[@sethnaEntropyOrderParameters2021]]","[[@andersonMoreDifferentBroken1972]]","[[@einsteinGrundlageAllgemeinenRelativitatstheorie1916]]"],"permalink":"/03-databanks/atoms/persistence-bias/","dgPassFrontmatter":true,"dg-note-properties":{"kind":"atom","status":"draft","domain":"[[03-DATABANKS/Atoms/Ontic]]","tags":["atom","RDD","foundational"],"topics":["Recursive Distinction Dynamics","Dynamical Systems","Statistical Physics","Emergence"],"created":"2025-11-22","updated":"2025-12-26","citekeys":["[[03-DATABANKS/Sources/Literature Sources/@sethnaEntropyOrderParameters2021]]","[[03-DATABANKS/Sources/Literature Sources/@andersonMoreDifferentBroken1972]]","[[03-DATABANKS/Sources/Literature Sources/@einsteinGrundlageAllgemeinenRelativitatstheorie1916]]"]}}
 ---
 
 [[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About - Contact Info\|ℹ️ About]]
@@ -34,9 +34,11 @@ What already exists is easier to keep than to rebuild.
 
 ### Related atoms
 
-{ .block-language-dataview}`
+{ .block-language-dataview}
 ### Used in molecules
 
+- [[03-DATABANKS/Molecules/rdd-gravity-as-recursive-field\|rdd-gravity-as-recursive-field]]
+- [[03-DATABANKS/Molecules/rdd-revision-history\|rdd-revision-history]]
 
 { .block-language-dataview}
 

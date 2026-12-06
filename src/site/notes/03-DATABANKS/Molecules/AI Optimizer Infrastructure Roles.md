@@ -28,8 +28,10 @@
 ---
 > [!info]+ Auto-list atoms that link to this molecule (backlinks)
 >
->  | File | topics | source | pages | created |
-> | ---- | ------ | ------ | ----- | ------- |
+>  | File                                                                                                       | topics                  | source | pages | created            |
+> | ---------------------------------------------------------------------------------------------------------- | ----------------------- | ------ | ----- | ------------------ |
+> | [[03-DATABANKS/Atoms/bounded-autonomy-in-hazardous-processes\|bounded-autonomy-in-hazardous-processes]] | <ul><li>ai-ml</li></ul> | \-     | \-    | September 13, 2026 |
+> | [[03-DATABANKS/Atoms/access-and-privilege-are-human-owned\|access-and-privilege-are-human-owned]]       | <ul><li>ai-ml</li></ul> | \-     | \-    | September 13, 2026 |
 > 
 { .block-language-dataview}
 ---

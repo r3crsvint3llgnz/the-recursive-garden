@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"kind":"atom","status":"draft","domain":["[[Ontic]]"],"tags":["atom","RDD","foundational"],"topics":["Recursive Distinction Dynamics","Physics","State Space","Foundations"],"created":"2025-11-22","updated":"2025-12-26","molecule":[],"citekeys":[],"permalink":"/03-databanks/atoms/potential/","dgPassFrontmatter":true,"dg-note-properties":{"kind":"atom","status":"draft","domain":["[[Ontic]]"],"tags":["atom","RDD","foundational"],"topics":["Recursive Distinction Dynamics","Physics","State Space","Foundations"],"created":"2025-11-22","updated":"2025-12-26","molecule":[],"citekeys":[]}}
+{"dg-publish":true,"kind":"atom","status":"draft","domain":["[[Ontic]]"],"tags":["atom","RDD","foundational"],"topics":["Recursive Distinction Dynamics","Physics","State Space","Foundations"],"created":"2025-11-22","updated":"2025-12-26","molecule":[],"citekeys":[],"permalink":"/03-databanks/atoms/potential/","dgPassFrontmatter":true,"dg-note-properties":{"kind":"atom","status":"draft","domain":["[[03-DATABANKS/Atoms/Ontic]]"],"tags":["atom","RDD","foundational"],"topics":["Recursive Distinction Dynamics","Physics","State Space","Foundations"],"created":"2025-11-22","updated":"2025-12-26","molecule":[],"citekeys":[]}}
 ---
 
 

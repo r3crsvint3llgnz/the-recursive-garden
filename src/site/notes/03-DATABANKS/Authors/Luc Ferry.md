@@ -38,9 +38,9 @@ Ferry's writing style is **didactic, historical, and highly comparative**, makin
 ---
 
 > [!info]+ Books in vault
->  | File                                                                             | Title                      | Year | Status                    | Rating |
-> | -------------------------------------------------------------------------------- | -------------------------- | ---- | ------------------------- | ------ |
-> | [[03-DATABANKS/Books/A Brief History of Thought\|A Brief History of Thought]] | A Brief History of Thought | 2011 | <ul><li>reading</li></ul> | \-     |
+>  | File                                                                             | Title                      | Year | Status         | Rating |
+> | -------------------------------------------------------------------------------- | -------------------------- | ---- | -------------- | ------ |
+> | [[03-DATABANKS/Books/A Brief History of Thought\|A Brief History of Thought]] | A Brief History of Thought | 2011 | partially-read | \-     |
 > 
 { .block-language-dataview}
 ---

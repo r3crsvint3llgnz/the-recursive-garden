@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"tags":["#atom","#RDD","#foundational","#information-physics"],"topics":["Recursive Distinction Dynamics","Thermodynamics of Information","State Space"],"kind":"atom","status":"draft","created":"2025-11-22T20:09:00","updated":"2025-12-29","domain":"[[Ontic]]","citekeys":["[[03-DATABANKS/Sources/Literature Sources/@parrondoThermodynamicsInformation2015\|@parrondoThermodynamicsInformation2015]]","[[03-DATABANKS/Sources/Literature Sources/@seifertStochasticThermodynamicsFluctuation2012\|@seifertStochasticThermodynamicsFluctuation2012]]","[[03-DATABANKS/Sources/Literature Sources/@bennettThermodynamicsComputationReview1982\|@bennettThermodynamicsComputationReview1982]]","[[03-DATABANKS/Sources/Literature Sources/@landauerIrreversibilityHeatGeneration1961\|@landauerIrreversibilityHeatGeneration1961]]"],"permalink":"/03-databanks/atoms/distinction/","dgPassFrontmatter":true,"dg-note-properties":{"tags":["#atom","#RDD","#foundational","#information-physics"],"topics":["Recursive Distinction Dynamics","Thermodynamics of Information","State Space"],"kind":"atom","status":"draft","created":"2025-11-22T20:09:00","updated":"2025-12-29","domain":"[[Ontic]]","citekeys":["[[03-DATABANKS/Sources/Literature Sources/@parrondoThermodynamicsInformation2015\|@parrondoThermodynamicsInformation2015]]","[[03-DATABANKS/Sources/Literature Sources/@seifertStochasticThermodynamicsFluctuation2012\|@seifertStochasticThermodynamicsFluctuation2012]]","[[03-DATABANKS/Sources/Literature Sources/@bennettThermodynamicsComputationReview1982\|@bennettThermodynamicsComputationReview1982]]","[[03-DATABANKS/Sources/Literature Sources/@landauerIrreversibilityHeatGeneration1961\|@landauerIrreversibilityHeatGeneration1961]]"]}}
+{"dg-publish":true,"tags":["#atom","#RDD","#foundational","#information-physics"],"topics":["Recursive Distinction Dynamics","Thermodynamics of Information","State Space"],"kind":"atom","status":"draft","created":"2025-11-22T20:09:00","updated":"2025-12-29","domain":"[[Ontic]]","citekeys":["[[@parrondoThermodynamicsInformation2015]]","[[@seifertStochasticThermodynamicsFluctuation2012]]","[[@bennettThermodynamicsComputationReview1982]]","[[@landauerIrreversibilityHeatGeneration1961]]"],"permalink":"/03-databanks/atoms/distinction/","dgPassFrontmatter":true,"dg-note-properties":{"tags":["#atom","#RDD","#foundational","#information-physics"],"topics":["Recursive Distinction Dynamics","Thermodynamics of Information","State Space"],"kind":"atom","status":"draft","created":"2025-11-22T20:09:00","updated":"2025-12-29","domain":"[[03-DATABANKS/Atoms/Ontic]]","citekeys":["[[03-DATABANKS/Sources/Literature Sources/@parrondoThermodynamicsInformation2015]]","[[03-DATABANKS/Sources/Literature Sources/@seifertStochasticThermodynamicsFluctuation2012]]","[[03-DATABANKS/Sources/Literature Sources/@bennettThermodynamicsComputationReview1982]]","[[03-DATABANKS/Sources/Literature Sources/@landauerIrreversibilityHeatGeneration1961]]"]}}
 ---
 
 [[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About - Contact Info\|ℹ️ About]]
@@ -34,24 +34,37 @@ A distinction exists when differences constrain what can happen next.
 ---
 ## Links
 ### Related atoms
+- [[03-DATABANKS/Atoms/boundary-as-proto-perspective\|boundary-as-proto-perspective]]
+- [[03-DATABANKS/Atoms/distinction-definition-must-not-assume-energy\|distinction-definition-must-not-assume-energy]]
+- [[03-DATABANKS/Atoms/energy-bounds-rate-of-distinguishable-change\|energy-bounds-rate-of-distinguishable-change]]
+- [[03-DATABANKS/Atoms/energy-is-defined-relative-to-a-reference-distinction\|energy-is-defined-relative-to-a-reference-distinction]]
 - [[03-DATABANKS/Atoms/Entropy\|Entropy]]
 - [[03-DATABANKS/Atoms/Epistemic\|Epistemic]]
+- [[03-DATABANKS/Atoms/generative-vs-compositional-distinction\|generative-vs-compositional-distinction]]
+- [[03-DATABANKS/Atoms/group-level-distinction-dynamics\|group-level-distinction-dynamics]]
+- [[03-DATABANKS/Atoms/meta-distinction-recursion\|meta-distinction-recursion]]
 - [[03-DATABANKS/Atoms/Noise\|Noise]]
+- [[03-DATABANKS/Atoms/nothing-is-relative-to-something\|nothing-is-relative-to-something]]
 - [[03-DATABANKS/Atoms/Ontic\|Ontic]]
 - [[03-DATABANKS/Atoms/Persistence (Metastable State Property)\|Persistence (Metastable State Property)]]
 - [[03-DATABANKS/Atoms/Persistent Distinction\|Persistent Distinction]]
 - [[03-DATABANKS/Atoms/Perspective\|Perspective]]
+- [[03-DATABANKS/Atoms/possibility-space-as-rdd-axiom-zero\|possibility-space-as-rdd-axiom-zero]]
 - [[03-DATABANKS/Atoms/Potential\|Potential]]
 - [[03-DATABANKS/Atoms/Record (Memory Substrate)\|Record (Memory Substrate)]]
 - [[03-DATABANKS/Atoms/State Space\|State Space]]
+- [[03-DATABANKS/Atoms/Symmetry Breaking\|Symmetry Breaking]]
 - [[03-DATABANKS/Atoms/Umwelt\|Umwelt]]
 
 { .block-language-dataview}
 ### Used in molecules
 - [[03-DATABANKS/Molecules/distinction-pipeline\|distinction-pipeline]]
+- [[03-DATABANKS/Molecules/energy-from-distinction\|energy-from-distinction]]
+- [[03-DATABANKS/Molecules/Qualia\|Qualia]]
 - [[03-DATABANKS/Molecules/rdd-and-machine-consciousness\|rdd-and-machine-consciousness]]
 - [[03-DATABANKS/Molecules/rdd-gravity-as-recursive-field\|rdd-gravity-as-recursive-field]]
-- [[03-DATABANKS/Molecules/rdd-quantum-gravity-unification\|rdd-quantum-gravity-unification]]
+- [[03-DATABANKS/Molecules/rdd-revision-history\|rdd-revision-history]]
+- [[03-DATABANKS/Molecules/What is Reality under RDD\|What is Reality under RDD]]
 
 { .block-language-dataview}
 

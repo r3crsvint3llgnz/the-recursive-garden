@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"kind":"atom","status":"draft","domain":["[[Ontic]]"],"topics":["Recursive Distinction Dynamics","Information Physics","Thermodynamics","State Space"],"tags":["#atom","#RDD","#foundational"],"created":"2025-12-26","updated":"2025-12-26","molecule":[],"citekeys":[],"permalink":"/03-databanks/atoms/record-memory-substrate/","dgPassFrontmatter":true,"dg-note-properties":{"kind":"atom","status":"draft","domain":["[[Ontic]]"],"topics":["Recursive Distinction Dynamics","Information Physics","Thermodynamics","State Space"],"tags":["#atom","#RDD","#foundational"],"created":"2025-12-26","updated":"2025-12-26","molecule":[],"citekeys":[]}}
+{"dg-publish":true,"kind":"atom","status":"draft","domain":["[[Ontic]]"],"topics":["Recursive Distinction Dynamics","Information Physics","Thermodynamics","State Space"],"tags":["#atom","#RDD","#foundational"],"created":"2025-12-26","updated":"2025-12-26","molecule":[],"citekeys":[],"permalink":"/03-databanks/atoms/record-memory-substrate/","dgPassFrontmatter":true,"dg-note-properties":{"kind":"atom","status":"draft","domain":["[[03-DATABANKS/Atoms/Ontic]]"],"topics":["Recursive Distinction Dynamics","Information Physics","Thermodynamics","State Space"],"tags":["#atom","#RDD","#foundational"],"created":"2025-12-26","updated":"2025-12-26","molecule":[],"citekeys":[]}}
 ---
 
 
@@ -46,7 +46,7 @@ A record is a distinction that can be consulted without being destroyed.
   - [[03-DATABANKS/Atoms/Distinction\|Distinction]]
   - [[03-DATABANKS/Atoms/Persistent Distinction\|Persistent Distinction]]
   - [[03-DATABANKS/Atoms/State Space\|State Space]]
-  - [[Bit\|Bit]]
+  - [[03-DATABANKS/Atoms/Bit\|Bit]]
 
 - Used in molecules:
   - (none yet)

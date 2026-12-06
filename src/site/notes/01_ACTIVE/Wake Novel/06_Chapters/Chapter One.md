@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"title":"Continuity","tags":["draft","novel","chapter"],"kind":"chapter","status":"draft-complete","project":["[[03-DATABANKS/Books/Wake]]"],"characters":["[[Lyra Kade]]","[[Ada]]","[[Calder Boone]]"],"settings":["[[Pilgrims]]"],"permalink":"/01-active/wake-novel/06-chapters/chapter-one/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Continuity","tags":["draft","novel","chapter"],"kind":"chapter","status":"draft-complete","project":["[[03-DATABANKS/Books/Wake]]"],"characters":["[[Lyra Kade]]","[[Ada]]","[[Calder Boone]]"],"settings":["[[Pilgrims]]"]}}
+{"dg-publish":true,"title":"Continuity","tags":["draft","novel","chapter"],"kind":"chapter","status":"draft-complete","project":["[[03-DATABANKS/Books/Wake]]"],"characters":["[[Lyra Kade]]","[[Ada]]","[[Calder Boone]]"],"settings":["[[Pilgrims]]"],"permalink":"/01-active/wake-novel/06-chapters/chapter-one/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Continuity","tags":["draft","novel","chapter"],"kind":"chapter","status":"draft-complete","project":["[[03-DATABANKS/Books/Wake]]"],"characters":["[[Lyra Kade]]","[[01_ACTIVE/Wake Novel/02_Characters/Ada]]","[[Calder Boone]]"],"settings":["[[01_ACTIVE/Wake Novel/02_Characters/Pilgrims]]"]}}
 ---
 
 # Continuity

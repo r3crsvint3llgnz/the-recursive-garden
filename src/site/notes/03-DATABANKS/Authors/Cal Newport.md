@@ -38,9 +38,9 @@ Newport's style is **research-driven and prescriptive**, often structured around
 ---
 
 > [!info]+ Books in vault
->  | File                                                           | Title             | Year | Status                    | Rating |
-> | -------------------------------------------------------------- | ----------------- | ---- | ------------------------- | ------ |
-> | [[03-DATABANKS/Books/Slow Productivity\|Slow Productivity]] | Slow Productivity | 2024 | <ul><li>reading</li></ul> | 4.5    |
+>  | File                                                           | Title             | Year | Status         | Rating |
+> | -------------------------------------------------------------- | ----------------- | ---- | -------------- | ------ |
+> | [[03-DATABANKS/Books/Slow Productivity\|Slow Productivity]] | Slow Productivity | 2024 | partially-read | 4.5    |
 > 
 { .block-language-dataview}
 ---

@@ -16,11 +16,11 @@
 ---
 
 > [!write]+ Latest chapters
->  | Chapter                                                              | Project                                          | Updated    |
-> | -------------------------------------------------------------------- | ------------------------------------------------ | ---------- |
-> | [[01_ACTIVE/Wake Novel/06_Chapters/Chapter One\|Chapter One]]     | [[03-DATABANKS/Books/Wake\|Wake]]             | 2026-07-26 |
-> | [[01_ACTIVE/Wake Novel/06_Chapters/Chapter Three\|Chapter Three]] | [[03-DATABANKS/Books/Wake Novel\|Wake Novel]] | 2026-07-26 |
-> | [[01_ACTIVE/Wake Novel/06_Chapters/Chapter Two\|Chapter Two]]     | [[03-DATABANKS/Books/Wake Novel\|Wake Novel]] | 2026-07-26 |
+>  | Chapter                                                              | Project                                            | Updated    |
+> | -------------------------------------------------------------------- | -------------------------------------------------- | ---------- |
+> | [[01_ACTIVE/Wake Novel/06_Chapters/Chapter Two\|Chapter Two]]     | [[01_ACTIVE/Wake Novel/Wake Novel\|Wake Novel]] | 2026-11-08 |
+> | [[01_ACTIVE/Wake Novel/06_Chapters/Chapter Three\|Chapter Three]] | [[01_ACTIVE/Wake Novel/Wake Novel\|Wake Novel]] | 2026-11-08 |
+> | [[01_ACTIVE/Wake Novel/06_Chapters/Chapter One\|Chapter One]]     | [[03-DATABANKS/Books/Wake\|Wake]]               | 2026-07-26 |
 > 
 { .block-language-dataview}
 ---
@@ -33,6 +33,7 @@
 > - [[01_ACTIVE/Ixchel Novel\|Ixchel Novel]]
 > - [[01_ACTIVE/Novels\|Novels]]
 > - [[01_ACTIVE/Wake Novel/Wake Novel\|Wake Novel]]
+> - [[01_ACTIVE/Wake Novel/Wake-Novel_Lyra-Kade-Version\|Wake-Novel_Lyra-Kade-Version]]
 > 
 { .block-language-dataview}
 ---

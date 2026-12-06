@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"kind":"atom","status":"draft","domain":"[[Ontic]]","tags":["atom","RDD","foundational"],"topics":["Recursive Distinction Dynamics","Ontology","Physics","Philosophy of Science"],"created":"2025-11-22","updated":"2025-12-26","citekeys":["[[03-DATABANKS/Sources/Literature Sources/@dennettRealPatterns1991\|@dennettRealPatterns1991]]","[[03-DATABANKS/Sources/Literature Sources/@ladymanEveryThingMust2009\|@ladymanEveryThingMust2009]]"],"permalink":"/03-databanks/atoms/existence/","dgPassFrontmatter":true,"dg-note-properties":{"kind":"atom","status":"draft","domain":"[[Ontic]]","tags":["atom","RDD","foundational"],"topics":["Recursive Distinction Dynamics","Ontology","Physics","Philosophy of Science"],"created":"2025-11-22","updated":"2025-12-26","citekeys":["[[03-DATABANKS/Sources/Literature Sources/@dennettRealPatterns1991\|@dennettRealPatterns1991]]","[[03-DATABANKS/Sources/Literature Sources/@ladymanEveryThingMust2009\|@ladymanEveryThingMust2009]]"]}}
+{"dg-publish":true,"kind":"atom","status":"draft","domain":"[[Ontic]]","tags":["atom","RDD","foundational"],"topics":["Recursive Distinction Dynamics","Ontology","Physics","Philosophy of Science"],"created":"2025-11-22","updated":"2025-12-26","citekeys":["[[@dennettRealPatterns1991]]","[[@ladymanEveryThingMust2009]]"],"permalink":"/03-databanks/atoms/existence/","dgPassFrontmatter":true,"dg-note-properties":{"kind":"atom","status":"draft","domain":"[[03-DATABANKS/Atoms/Ontic]]","tags":["atom","RDD","foundational"],"topics":["Recursive Distinction Dynamics","Ontology","Physics","Philosophy of Science"],"created":"2025-11-22","updated":"2025-12-26","citekeys":["[[03-DATABANKS/Sources/Literature Sources/@dennettRealPatterns1991]]","[[03-DATABANKS/Sources/Literature Sources/@ladymanEveryThingMust2009]]"]}}
 ---
 
 [[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About - Contact Info\|ℹ️ About]]
@@ -34,9 +34,11 @@ To exist is to continue making a difference.
 
 ### Related atoms
 
-{ .block-language-dataview}`
+{ .block-language-dataview}
 ### Used in molecules
 
+- [[03-DATABANKS/Molecules/rdd-revision-history\|rdd-revision-history]]
+- [[03-DATABANKS/Molecules/What is Reality under RDD\|What is Reality under RDD]]
 
 { .block-language-dataview}
 

@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"kind":"atom","status":"draft","domain":["[[Ontic]]"],"topics":["Recursive Distinction Dynamics","Physics","Dynamical Systems","Information Physics"],"tags":["#atom","#RDD","#foundational"],"created":"2025-12-26","updated":"2025-12-26","molecule":[],"citekeys":["[[03-DATABANKS/Sources/Literature Sources/@goldsteinClassicalMechanics2000\|@goldsteinClassicalMechanics2000]]","[[03-DATABANKS/Sources/Literature Sources/@strogatzNonlinearDynamicsChaos2019\|@strogatzNonlinearDynamicsChaos2019]]","[[03-DATABANKS/Sources/Literature Sources/@sethnaEntropyOrderParameters2021\|@sethnaEntropyOrderParameters2021]]"],"permalink":"/03-databanks/atoms/state-space/","dgPassFrontmatter":true,"dg-note-properties":{"kind":"atom","status":"draft","domain":["[[Ontic]]"],"topics":["Recursive Distinction Dynamics","Physics","Dynamical Systems","Information Physics"],"tags":["#atom","#RDD","#foundational"],"created":"2025-12-26","updated":"2025-12-26","molecule":[],"citekeys":["[[03-DATABANKS/Sources/Literature Sources/@goldsteinClassicalMechanics2000\|@goldsteinClassicalMechanics2000]]","[[03-DATABANKS/Sources/Literature Sources/@strogatzNonlinearDynamicsChaos2019\|@strogatzNonlinearDynamicsChaos2019]]","[[03-DATABANKS/Sources/Literature Sources/@sethnaEntropyOrderParameters2021\|@sethnaEntropyOrderParameters2021]]"]}}
+{"dg-publish":true,"kind":"atom","status":"draft","domain":["[[Ontic]]"],"topics":["Recursive Distinction Dynamics","Physics","Dynamical Systems","Information Physics"],"tags":["#atom","#RDD","#foundational"],"created":"2025-12-26","updated":"2025-12-26","molecule":[],"citekeys":["[[@goldsteinClassicalMechanics2000]]","[[@strogatzNonlinearDynamicsChaos2019]]","[[@sethnaEntropyOrderParameters2021]]"],"permalink":"/03-databanks/atoms/state-space/","dgPassFrontmatter":true,"dg-note-properties":{"kind":"atom","status":"draft","domain":["[[03-DATABANKS/Atoms/Ontic]]"],"topics":["Recursive Distinction Dynamics","Physics","Dynamical Systems","Information Physics"],"tags":["#atom","#RDD","#foundational"],"created":"2025-12-26","updated":"2025-12-26","molecule":[],"citekeys":["[[03-DATABANKS/Sources/Literature Sources/@goldsteinClassicalMechanics2000]]","[[03-DATABANKS/Sources/Literature Sources/@strogatzNonlinearDynamicsChaos2019]]","[[03-DATABANKS/Sources/Literature Sources/@sethnaEntropyOrderParameters2021]]"]}}
 ---
 
 
@@ -44,7 +44,7 @@ State space is the arena in which distinctions, persistence, and records exist.
   - [[03-DATABANKS/Atoms/Distinction\|Distinction]]
   - [[03-DATABANKS/Atoms/Persistent Distinction\|Persistent Distinction]]
   - [[03-DATABANKS/Atoms/Record (Memory Substrate)\|Record (Memory Substrate)]]
-  - [[Symmetry Breaking\|Symmetry Breaking]]
+  - [[03-DATABANKS/Atoms/Symmetry Breaking\|Symmetry Breaking]]
   - [[03-DATABANKS/Atoms/Constraint\|Constraint]]
 
 - Used in molecules:
