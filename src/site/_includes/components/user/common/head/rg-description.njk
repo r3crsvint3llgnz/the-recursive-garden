@@ -1,0 +1,9 @@
+{#- Fallback page description for search results and link previews; dg-metatags still wins.
+    Text comes from the rgDescription filter in src/helpers/userSetup.js. -#}
+{%- if not (metatags and metatags.description) -%}
+{%- set rgDesc = content | rgDescription(description) -%}
+{%- if rgDesc %}
+<meta name="description" content="{{ rgDesc }}">
+<meta property="og:description" content="{{ rgDesc }}">
+{%- endif -%}
+{%- endif -%}
