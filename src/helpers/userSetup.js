@@ -1,4 +1,5 @@
 // Plugin "filesToAdd": Digital Garden template updates never overwrite this file.
+const { parse } = require("node-html-parser");
 
 // When a DataviewJS query fails at publish time, the Digital Garden plugin writes the error into the
 // note as a raw <pre class="dataview dataview-error"> block. Inside a callout the blockquote closes
@@ -13,9 +14,30 @@ function userMarkdownSetup(md) {
     state.src = state.src.replace(DATAVIEW_ERROR, "");
   });
 }
-function userEleventySetup() {
-  // The eleventyConfig parameter stands for the the config instantiated in /.eleventy.js.
-  // Feel free to add any plugin you want here instead of /.eleventy.js
+
+// A wikilink to a note that doesn't exist, or isn't published, comes out of the stock template as
+// <a class="internal-link is-unresolved" href="/404"> and looks like any working link, so readers
+// click into a dead end (issue #119). Render it as plain text instead. Once the target note is
+// published, the next build links it normally. The fix lives here, not in .eleventy.js, because
+// template updates overwrite .eleventy.js.
+function unresolvedLinksToText(html) {
+  if (!html || !html.includes("is-unresolved")) return html;
+  const root = parse(html);
+  const links = root.querySelectorAll("a.is-unresolved");
+  if (links.length === 0) return html;
+  for (const link of links) {
+    link.replaceWith(`<span class="rg-unresolved">${link.innerHTML}</span>`);
+  }
+  return root.toString();
 }
 
-module.exports = { userMarkdownSetup, userEleventySetup };
+function userEleventySetup(eleventyConfig) {
+  // The eleventyConfig parameter stands for the the config instantiated in /.eleventy.js.
+  // Feel free to add any plugin you want here instead of /.eleventy.js
+  eleventyConfig.addTransform("rg-unresolved-links", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    return unresolvedLinksToText(content);
+  });
+}
+
+module.exports = { userMarkdownSetup, userEleventySetup, unresolvedLinksToText };
