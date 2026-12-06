@@ -520,7 +520,11 @@ html.rg-light main.content pre code { background: transparent !important; }
 body .sidebar .graph { width: 100%; max-width: 100%; overflow: hidden; }
 
 /* images never force sideways scrolling */
-main.content img { max-width: 100% !important; height: auto !important; border-radius: 0 !important; }  /* beats inline max-width:440px on covers */
+/* images never force sideways scrolling; sizes set in the note (height="80", inline max-width) stand */
+main.content img { max-width: 100%; }
+@media (max-width: 600px) {
+  main.content img[style*="max-width"] { max-width: 100% !important; }  /* covers carry max-width:440px inline */
+}
 
 /* collapsed callouts are one line, not an empty box */
 .callout.is-collapsed .callout-title { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
