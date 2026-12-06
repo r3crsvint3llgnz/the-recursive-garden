@@ -52,6 +52,12 @@ Obsidian plugin compatibility.
   stylesheet name the stock plugin templates link (`404.njk`, and `pageheader.njk` if a template
   update reverts its hand edit) gets the same styles; it is plugin `filesToAdd`, never overwritten. Fonts are self-hosted in `src/site/img/rg-fonts/` (OFL, same files
   as the RI site) because `img/` is already a passthrough copy.
+- **Section banners are live text, not images.** `components/user/common/beforeContent/rg-banner.njk`
+  draws them from `src/site/_data/rgBanners.json` (page URL → kicker, title, subtitle words); to add
+  or reword one, edit the JSON. The notes still embed the old PNG banners as their first paragraph;
+  CSS hides that paragraph where a live banner exists, so the vault notes need no edits. Production
+  renders the inline title (`dgShowInlineTitle` is on in Amplify, off in the local `.env`): build with
+  `dgShowInlineTitle=true npm run build` to see what ships.
 
 ## Obsidian Plugin Constraints
 

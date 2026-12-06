@@ -1,0 +1,14 @@
+{# Section banner drawn in text + CSS (styles/custom.css .rg-banner); pages and wording in _data/rgBanners.json.
+   With the inline title on, the header h1 stays the page title for screen readers and this one is decorative. #}
+{%- set rgb = rgBanners[page.url] -%}
+{%- if rgb -%}
+<div class="rg-banner">
+  <p class="rg-banner-kicker">// {{ rgb.kicker }}</p>
+  {%- if settings.dgShowInlineTitle === true %}
+  <p class="rg-banner-title" aria-hidden="true">{{ rgb.title }}</p>
+  {%- else %}
+  <h1 class="rg-banner-title">{{ rgb.title }}</h1>
+  {%- endif %}
+  <p class="rg-banner-sub">{{ rgb.subtitle | join(" · ") }}</p>
+</div>
+{%- endif -%}

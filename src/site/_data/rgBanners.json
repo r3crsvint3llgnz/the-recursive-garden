@@ -1,0 +1,27 @@
+{
+  "/": {
+    "kicker": "00 — index",
+    "title": "The Recursive Garden",
+    "subtitle": ["first principles", "systems", "interconnections"]
+  },
+  "/03-databanks/articles/articles/": {
+    "kicker": "01 — articles",
+    "title": "Articles",
+    "subtitle": ["create", "publish", "share"]
+  },
+  "/01-active/recursive-distinction-dynamics/recursive-distinction-dynamics/": {
+    "kicker": "02 — framework",
+    "title": "Recursive Distinction Dynamics",
+    "subtitle": ["atoms", "molecules", "systems"]
+  },
+  "/03-databanks/reading-notes/": {
+    "kicker": "03 — reading notes",
+    "title": "Reading Notes",
+    "subtitle": ["explore", "link", "synthesize"]
+  },
+  "/01-active/novels/": {
+    "kicker": "04 — fiction lab",
+    "title": "Novels",
+    "subtitle": ["plot", "write", "revise"]
+  }
+}
