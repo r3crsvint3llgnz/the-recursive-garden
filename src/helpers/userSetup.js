@@ -38,6 +38,19 @@ function userEleventySetup(eleventyConfig) {
     if (!(this.page.outputPath || "").endsWith(".html")) return content;
     return unresolvedLinksToText(content);
   });
+
+  // feed.xml is not .html, and Nunjucks escapes the note HTML inside it, so the transform above never
+  // sees its links. The stock "link" filter is what writes the unresolved anchors, so wrap it: on
+  // non-HTML output (the feed) convert them right after the filter runs. HTML pages are left to the
+  // transform, so their output is unchanged. This runs after .eleventy.js registers the stock filter.
+  const stockLink = eleventyConfig.getFilter("link");
+  if (stockLink) {
+    eleventyConfig.addFilter("link", function (str) {
+      const out = stockLink.call(this, str);
+      if ((this?.page?.outputPath || "").endsWith(".html")) return out;
+      return unresolvedLinksToText(out);
+    });
+  }
 }
 
 module.exports = { userMarkdownSetup, userEleventySetup, unresolvedLinksToText };
