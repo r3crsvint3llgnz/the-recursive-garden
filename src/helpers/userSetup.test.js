@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { tocLabels, rgDescription, shorten, decode } from './userSetup.js';
+import { tocLabels, rgDescription, shorten, decode, tidyDataview } from './userSetup.js';
 
 describe('tocLabels', () => {
   const nav = (inner) => `<nav class="toc"><ol><li><a href="#x">${inner}</a></li></ol></nav>`;
@@ -135,5 +135,35 @@ describe('rgDescription', () => {
   it('ignores script and style text', () => {
     expect(rgDescription('<p><script>alert(1)</script>A paragraph that is long enough to be a description.</p>'))
       .toBe('A paragraph that is long enough to be a description.');
+  });
+});
+
+describe('tidyDataview', () => {
+  it('replaces a header-only table inside a callout', () => {
+    const src = '> [!tip]+ Ready to publish\n>  |  | Article | Status |\n> |  | ------- | ------ |\n> \n{ .block-language-dataview}\n';
+    expect(tidyDataview(src)).toBe('> [!tip]+ Ready to publish\n> *Nothing here yet.*\n> \n{ .block-language-dataview}\n');
+  });
+
+  it('replaces a header-only table outside a callout', () => {
+    expect(tidyDataview('| A | B |\n| --- | --- |\n\nnext')).toBe('*Nothing here yet.*\n\nnext');
+  });
+
+  it('keeps tables that have rows', () => {
+    const src = '> | A | B |\n> | --- | --- |\n> | 1 | 2 |\n';
+    expect(tidyDataview(src)).toBe(src);
+  });
+
+  it('replaces a header-only table at the very end of a file', () => {
+    expect(tidyDataview('| A |\n| --- |')).toBe('*Nothing here yet.*\n');
+  });
+
+  it('drops the dataview attribute line before a divider so no empty heading forms', () => {
+    expect(tidyDataview('> | A |\n> | --- |\n> | 1 |\n> \n{ .block-language-dataview}\n---\n'))
+      .toBe('> | A |\n> | --- |\n> | 1 |\n> \n\n---\n');
+    expect(tidyDataview('{ .block-language-dataview}\n ---\n')).toBe('\n ---\n');
+  });
+
+  it('leaves the attribute line alone when no divider follows', () => {
+    expect(tidyDataview('{ .block-language-dataview}\n\n## Next\n')).toBe('{ .block-language-dataview}\n\n## Next\n');
   });
 });

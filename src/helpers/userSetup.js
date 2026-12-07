@@ -7,6 +7,21 @@
 // Strip those blocks from the source before rendering; the fix for the query itself is in the vault.
 const DATAVIEW_ERROR = /<pre class="dataview dataview-error">[\s\S]*?<\/pre>/g;
 
+// Published Dataview tables need two repairs before rendering:
+// - A query with no results is published as a header row and a separator row only. markdown-it
+//   renders that as raw "| | Book | Author |" text, so it becomes a short "Nothing here yet." line.
+// - The plugin ends each query with a "{ .block-language-dataview}" line. When the note's next line
+//   is a "---" divider, the pair reads as a setext heading and renders an empty <h2>. There the
+//   line has no block to attach its class to, so it is dropped and the "---" stays a divider.
+const EMPTY_TABLE = /^((?:>[ \t]?)*)[ \t]*\|.*\|[ \t]*\n\1[ \t]*\|[ \t:|-]*-[ \t:|-]*\|[ \t]*(?:\n|(?![\s\S]))(?!\1[ \t]*\|)/gm;
+const DATAVIEW_ATTR_BEFORE_RULE = /^\{ ?\.block-language-dataview ?\}[ \t]*\n(?=[ \t]*-{3,}[ \t]*$)/gm;
+
+function tidyDataview(src) {
+  return src
+    .replace(EMPTY_TABLE, (m, quote) => `${quote}*Nothing here yet.*\n`)
+    .replace(DATAVIEW_ATTR_BEFORE_RULE, "\n");
+}
+
 const WIKILINK = /\[\[([^\]|\\]*)(?:\\?\|([^\]]*))?\]\]/g;
 const CALLOUT_MARKER = /\[![\w-]+\][+-]?\s*/g;
 const linkLabel = (m, target, label) => (label || target.split("#")[0].split("/").pop()).trim();
@@ -142,7 +157,7 @@ function rgDescription(content, data = {}) {
 function userMarkdownSetup(md) {
   // The md parameter stands for the markdown-it instance used throughout the site generator.
   md.core.ruler.before("block", "rg-strip-dataview-errors", (state) => {
-    state.src = state.src.replace(DATAVIEW_ERROR, "");
+    state.src = tidyDataview(state.src.replace(DATAVIEW_ERROR, ""));
   });
 }
 
@@ -160,4 +175,4 @@ function userEleventySetup(eleventyConfig) {
   });
 }
 
-module.exports = { userMarkdownSetup, userEleventySetup, tocLabels, rgDescription, shorten, decode };
+module.exports = { userMarkdownSetup, userEleventySetup, tocLabels, rgDescription, shorten, decode, tidyDataview };
