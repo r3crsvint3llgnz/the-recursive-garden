@@ -205,6 +205,12 @@ describe('rgDescription', () => {
     expect(out.endsWith('…')).toBe(true);
   });
 
+  it('cuts at a word only when that keeps over half the text, counting emoji as one', () => {
+    expect(shorten('a'.repeat(80) + ' ' + 'b'.repeat(100))).toBe('a'.repeat(80) + ' ' + 'b'.repeat(78) + '…');
+    expect(shorten('a'.repeat(81) + ' ' + 'b'.repeat(100))).toBe('a'.repeat(81) + '…');
+    expect(Array.from(shorten('😀'.repeat(50) + ' ' + 'b'.repeat(150))).length).toBe(160);
+  });
+
   it('never names a missing author', () => {
     expect(rgDescription('', { type: 'book', title: 'X', authors: [null] })).toBe('Reading notes on X.');
     expect(rgDescription('', { type: 'book', title: 'X', author: undefined, authors: ['', null] })).toBe('Reading notes on X.');
@@ -213,6 +219,46 @@ describe('rgDescription', () => {
   it('treats notes tagged only "book" as books', () => {
     expect(rgDescription('<p>Greg Egan (1994). Permutation City. Millennium.</p>', { tags: ['book'], title: 'Permutation City', author: '[[Greg-Egan|Greg Egan]]' }))
       .toBe('Reading notes on Permutation City by Greg Egan.');
+  });
+
+  it('treats <!--> and <!---> as complete empty comments', () => {
+    expect(rgDescription('<p>Intro sentence <!--> with the key point that matters for this note.</p>'))
+      .toBe('Intro sentence with the key point that matters for this note.');
+    expect(rgDescription('<p>Intro sentence <!---> with the key point that matters for this note.</p>'))
+      .toBe('Intro sentence with the key point that matters for this note.');
+  });
+
+  it('never takes a paragraph from inside a comment', () => {
+    expect(rgDescription('<!-- <p>Hidden draft paragraph that should never be published here.</p> -->' +
+      '<p>The real published paragraph that should be the description.</p>'))
+      .toBe('The real published paragraph that should be the description.');
+    expect(rgDescription('<p><!-- draft Real prose that is long enough to be the description.</p>')).toBe('');
+  });
+
+  it('falls back to the body when a book has no title, never to the publisher blurb', () => {
+    const body = '<p>A real paragraph that is long enough to be a description here.</p>';
+    expect(rgDescription(body, { tags: ['book'] })).toBe('A real paragraph that is long enough to be a description here.');
+    expect(rgDescription(body, { type: 'book', description: 'A publisher blurb that is long enough to pass the length check.' }))
+      .toBe('A real paragraph that is long enough to be a description here.');
+  });
+
+  it('matches book tags in any case', () => {
+    expect(rgDescription('', { tags: ['#Book'], title: 'T', author: 'A' })).toBe('Reading notes on T by A.');
+    expect(rgDescription('', { tags: ['books'], title: 'T' })).toBe('');
+  });
+
+  it('never uses an unfilled template title or author', () => {
+    expect(rgDescription('', { type: 'book', title: '{{title}}', author: '{{author}}' })).toBe('');
+    expect(rgDescription('', { type: 'book', title: 'X', author: '{{author}}' })).toBe('Reading notes on X.');
+  });
+
+  it('names only text authors', () => {
+    expect(rgDescription('', { type: 'book', title: 'X', authors: [0, false, { name: 'Y' }] })).toBe('Reading notes on X.');
+    expect(rgDescription('', { type: 'book', title: 'X', authors: [null], author: 'Jane Doe' })).toBe('Reading notes on X by Jane Doe.');
+  });
+
+  it('ignores a hub description that is not text', () => {
+    expect(() => rgDescription('', { banner: { description: 12345 } })).not.toThrow();
   });
 
   it('returns nothing when nothing real is left', () => {
