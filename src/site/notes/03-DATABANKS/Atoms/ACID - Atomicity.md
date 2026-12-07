@@ -34,7 +34,7 @@
 > - Add one tag-like topic (2–5 terms, not a dump).
 ---
 
-- Broader topic: [[Database Transaction Theory\|Database Transaction Theory]], [[Data Management\|Data Management]]
+- Broader topic: [[03-DATABANKS/Atoms/Database Transaction Theory\|Database Transaction Theory]], [[03-DATABANKS/Atoms/Data Management\|Data Management]]
 - Related atoms: [[03-DATABANKS/Atoms/ACID - Isolation\|ACID - Isolation]], [[03-DATABANKS/Atoms/ACID - Durability\|ACID - Durability]], [[03-DATABANKS/Atoms/ACID - Consistency\|ACID - Consistency]]
 - Upstream source note:
 

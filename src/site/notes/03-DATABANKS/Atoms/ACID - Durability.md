@@ -34,7 +34,7 @@
 > - Add one tag-like topic (2–5 terms, not a dump).
 ---
 
-- Broader topic: [[Database Transaction Theory\|Database Transaction Theory]], [[Data Management\|Data Management]], [[Disaster Recovery\|Disaster Recovery]]
+- Broader topic: [[03-DATABANKS/Atoms/Database Transaction Theory\|Database Transaction Theory]], [[03-DATABANKS/Atoms/Data Management\|Data Management]], [[Disaster Recovery\|Disaster Recovery]]
 - Related atoms: [[03-DATABANKS/Atoms/ACID - Isolation\|ACID - Isolation]]
 - Upstream source note:
 

@@ -35,7 +35,7 @@ The **Gold Layer** contains the most mature, highly curated data, purpose-built 
 ---
 
 - Broader topic: [[Data Curation\|Data Curation]], [[Business Intelligence\|Business Intelligence]], [[Data Warehousing Techniques\|Data Warehousing Techniques]]
-- Related atoms: [[03-DATABANKS/Atoms/Medallion Architecture Layer - Bronze\|Medallion Architecture Layer - Bronze]], [[03-DATABANKS/Atoms/Medallion Architecture Layer - Silver\|Medallion Architecture Layer - Silver]], [[AI/ML Models\|AI/ML Models]], [[Data Lineage\|Data Lineage]]
+- Related atoms: [[03-DATABANKS/Atoms/Medallion Architecture Layer - Bronze\|Medallion Architecture Layer - Bronze]], [[03-DATABANKS/Atoms/Medallion Architecture Layer - Silver\|Medallion Architecture Layer - Silver]], [[AI/ML Models\|AI/ML Models]], [[03-DATABANKS/Atoms/Data Lineage\|Data Lineage]]
 - Upstream source note:
 
 ---

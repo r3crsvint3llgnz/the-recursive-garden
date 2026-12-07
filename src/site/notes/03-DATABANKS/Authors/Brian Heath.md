@@ -9,6 +9,8 @@
 > Brian Heath is the author of [[03-DATABANKS/Books/Consciousness in Practice\|Consciousness in Practice]] (2025), a book of philosophical dialogues built around the idea of experiential maximalism.
 >
 > 
+>
+> 
 ---
 
 

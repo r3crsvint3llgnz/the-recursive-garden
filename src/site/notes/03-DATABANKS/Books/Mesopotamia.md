@@ -8,7 +8,7 @@
 <img src="https://books.google.com/books/content?id=h9KdzAEACAAJ&amp;printsec=frontcover&amp;img=1&amp;zoom=1&amp;source=gbs_api" alt="Cover" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;">
 
 > [!quote]- Citation  
-> [[Captivating History\|Captivating History]] (November 22, 2025). *Mesopotamia*.
+> [[Captivating History\|Captivating History]] (2019). *Mesopotamia*.
 ---
 
 > [!abstract]- Summary

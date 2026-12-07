@@ -6,12 +6,9 @@
 [[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]
 
 > [!info]+ Biography
-> <Brief bio in your words. 3–6 sentences max. Key life events, domains, why they matter to you.>
+> French philosopher and former Minister of National Education, known for accessible histories of philosophy.
 >
-> > [!tip]- Bio prompts
-> > - What problems did they tackle?
-> > - Who/what influenced them?
-> > - What’s the throughline across periods?
+> 
 ---
 
 **Luc Ferry** is a French philosopher, former Minister of National Education, and a key figure in popularizing academic philosophy. He is best known for demystifying complex philosophical ideas for a broad audience, particularly through his accessible histories of thought, such as *A Brief History of Thought*. Ferry's work aims to replace traditional religious or ideological systems with a **secular humanism**, arguing that philosophy's core purpose is to help people cope with life's challenges, especially the fear of mortality, by drawing practical lessons from intellectual history.
@@ -22,12 +19,9 @@
 ---
 
 > [!note]- Writing style
-> <Core themes, voice, motifs, recurring structures.>
+> Didactic, historical and comparative; see below.
 >
-> > [!tip]- Style prompts
-> > - Typical forms (novel, essay, paper)?
-> > - Signature devices (POV, constraints, tone)?
-> > - How to emulate/avoid in your work?
+> 
 ---
 
 Ferry's writing style is **didactic, historical, and highly comparative**, making complex, multi-century philosophical arguments easy to follow. His core themes are the **historical evolution of values** and the **existential function of philosophy**. He uses a **clear, narrative voice** and often structures his work chronologically, contrasting schools of thought (e.g., Stoicism vs. Christianity) to reveal their fundamental similarities and distinctions. This comparative method is excellent for demonstrating how ideas are **recursively reused and redefined** across time.
@@ -50,12 +44,9 @@ Ferry's writing style is **didactic, historical, and highly comparative**, makin
 ---
 
 > [!question]- Notes
-> <Personal observations, comparisons, open questions.>
+> Where Ferry fits in the canon; see below.
 >
-> > [!tip]- Note prompts
-> > - Best entry point work?
-> > - Where does this author fit in your canon?
-> > - What atom/molecule notes does this author spawn?
+> 
 ---
 
 Ferry fits into the canon by providing the **historical context** for the philosophical **first principles** that underpin modern systems thinking. His work demonstrates that all systems, even RDD, are ultimately a response to fundamental human questions. By contrasting different philosophical "solutions," he provides clear historical **distinctions** between competing ideas of virtue, purpose, and reality.

@@ -9,7 +9,7 @@
 ![Cover](https://books.google.com/books/content?id=dj_BPwOrOn8C&printsec=frontcover&img=1&zoom=1&source=gbs_api)
 
 > [!quote]- Citation
-> Jacoby, Susan (2005). *Freethinkers: A History of American Secularism*. Holt Paperbacks.
+> Jacoby, Susan (2004). *Freethinkers: A History of American Secularism*. Metropolitan Books.
 ---
 
 > [!abstract]- Summary

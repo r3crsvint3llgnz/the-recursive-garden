@@ -11,7 +11,7 @@
 <p><span>★★★★★</span></p>
 
 > [!quote]- Citation  
-> [[03-DATABANKS/Authors/David Deutsch\|David Deutsch]] (November 09, 2025). *The Beginning of Infinity*. Penguin UK.
+> [[03-DATABANKS/Authors/David Deutsch\|David Deutsch]] (2012). *The Beginning of Infinity*. Penguin UK.
 ---
 
 > [!abstract]- Summary

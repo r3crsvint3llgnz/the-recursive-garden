@@ -9,7 +9,7 @@
 > volodith. “After 1000 Hours of Prompt Engineering, I Found the 6 Patterns That Actually Matter.” *Reddit*, r/PromptEngineering, September 29, 2025.
 
 > [!abstract]+ Thesis in one sentence
-> Six patterns (Keep it simple, Easy to verify, Reproducible results, Narrow scope, Explicit constraints, Logical structure) make prompts work on the first try and give the same result on every run.
+> In the author's experience, six patterns (Keep it simple, Easy to verify, Reproducible results, Narrow scope, Explicit constraints, Logical structure) made prompts more likely to work on the first try and more consistent from run to run.
 
 > [!note]+ Contribution to the garden
 > Source for the [[03-DATABANKS/Molecules/KERNEL — prompt pattern (molecule)\|KERNEL molecule]] and its atoms.

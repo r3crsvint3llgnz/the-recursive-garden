@@ -34,7 +34,7 @@ The **Silver Layer** is the intermediate stage in the Medallion Architecture whe
 > - Add one tag-like topic (2–5 terms, not a dump).
 ---
 
-- Broader topic: [[Data Quality\|Data Quality]], [[Normalization\|Normalization]], [[Data Modeling\|Data Modeling]], [[ELT Methodology\|ELT Methodology]]
+- Broader topic: [[03-DATABANKS/Atoms/Data Quality\|Data Quality]], [[Normalization\|Normalization]], [[Data Modeling\|Data Modeling]], [[03-DATABANKS/Atoms/ELT Methodology\|ELT Methodology]]
 - Related atoms: [[03-DATABANKS/Atoms/Medallion Architecture Layer - Bronze\|Medallion Architecture Layer - Bronze]], [[03-DATABANKS/Atoms/Medallion Architecture Layer - Gold\|Medallion Architecture Layer - Gold]], [[Delta Live Tables (DLT) Expectations\|Delta Live Tables (DLT) Expectations]], [[Schema Enforcement\|Schema Enforcement]]
 - Upstream source note:
 

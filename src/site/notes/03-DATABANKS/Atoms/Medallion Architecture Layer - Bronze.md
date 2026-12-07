@@ -34,8 +34,8 @@ The Bronze Layer is the raw data repository within the Medallion Architecture, s
 > - Add one tag-like topic (2–5 terms, not a dump).
 ---
 
-- Broader topic: [[Lakehouse Architecture\|Lakehouse Architecture]], [[ELT Methodology\|ELT Methodology]]
-- Related atoms: [[03-DATABANKS/Atoms/Medallion Architecture Layer - Silver\|Medallion Architecture Layer - Silver]], [[Data Lineage\|Data Lineage]]
+- Broader topic: [[Lakehouse Architecture\|Lakehouse Architecture]], [[03-DATABANKS/Atoms/ELT Methodology\|ELT Methodology]]
+- Related atoms: [[03-DATABANKS/Atoms/Medallion Architecture Layer - Silver\|Medallion Architecture Layer - Silver]], [[03-DATABANKS/Atoms/Data Lineage\|Data Lineage]]
 - Upstream source note:
 
 ---

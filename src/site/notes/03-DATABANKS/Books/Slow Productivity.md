@@ -10,7 +10,7 @@
 <p><span>★★★★</span></p>
 
 > [!quote]- Citation  
-> [[03-DATABANKS/Authors/Cal Newport\|Cal Newport]] (November 09, 2025). *Slow Productivity*. Penguin.
+> [[03-DATABANKS/Authors/Cal Newport\|Cal Newport]] (2024). *Slow Productivity*. Penguin.
 ---
 
 > [!abstract]- Summary

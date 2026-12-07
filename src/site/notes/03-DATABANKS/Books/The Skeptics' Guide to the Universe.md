@@ -10,7 +10,7 @@
 <p><span>★★★★★</span></p>
 
 > [!quote]- Citation  
-> [[03-DATABANKS/Authors/Steven Novella\|Steven Novella]] (November 09, 2025). *The Skeptics' Guide to the Universe*. Hachette+ORM.
+> [[03-DATABANKS/Authors/Steven Novella\|Steven Novella]] (2018). *The Skeptics' Guide to the Universe*. Hachette+ORM.
 ---
 
 > [!abstract]- Summary

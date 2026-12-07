@@ -34,7 +34,7 @@
 > - Add one tag-like topic (2–5 terms, not a dump).
 ---
 
-- Broader topic: [[Data Integrity\|Data Integrity]], [[Schema Governance\|Schema Governance]], [[Data Quality\|Data Quality]]
+- Broader topic: [[Data Integrity\|Data Integrity]], [[Schema Governance\|Schema Governance]], [[03-DATABANKS/Atoms/Data Quality\|Data Quality]]
 - Related atoms: [[03-DATABANKS/Atoms/ACID - Atomicity\|ACID - Atomicity]], [[03-DATABANKS/Atoms/ACID - Isolation\|ACID - Isolation]], [[03-DATABANKS/Atoms/ACID - Durability\|ACID - Durability]]
 - Upstream source note:
 

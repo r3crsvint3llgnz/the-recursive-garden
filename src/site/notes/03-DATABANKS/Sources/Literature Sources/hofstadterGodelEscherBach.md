@@ -6,7 +6,7 @@
 # Gödel, Escher, Bach: an eternal golden braid
 
 > [!quote]+ Citation
-> Hofstadter, Douglas R. _Gödel, Escher, Bach: An Eternal Golden Braid_. 20th-anniversary ed., [Repr.] eds. Basic Books, 20.
+> Hofstadter, Douglas R. _Gödel, Escher, Bach: An Eternal Golden Braid_. 20th-anniversary ed., [Repr.] eds. Basic Books, 1999.
 
 > [!abstract]+ Thesis in one sentence
 > *Add your 1–2 sentence statement of the core claim here.*

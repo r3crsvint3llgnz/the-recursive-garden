@@ -12,7 +12,7 @@
 ---
 
 > [!quote]- Citation  
-> [[03-DATABANKS/Authors/Luc Ferry\|Luc Ferry]] (November 09, 2025). *A Brief History of Thought*. Harper Collins.
+> [[03-DATABANKS/Authors/Luc Ferry\|Luc Ferry]] (2011). *A Brief History of Thought*. Harper Collins.
 ---
 
 >[!abstract]+ Summary

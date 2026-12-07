@@ -9,7 +9,7 @@
 <p><span>★★★★☆</span></p>
 
 > [!quote]- Citation  
-> [[03-DATABANKS/Authors/Arthur-C-Clarke\|Arthur C Clarke]] (November 28, 2025). *2010, Odyssey Two*. Del Rey Books.
+> [[03-DATABANKS/Authors/Arthur-C-Clarke\|Arthur C Clarke]] (1982). *2010, Odyssey Two*. Del Rey Books.
 ---
 
 > [!abstract]- Summary

@@ -29,8 +29,9 @@ Process Entropy is the inevitable degradation of model accuracy in industrial en
 ---
 > [!info]+ Auto-list atoms that link to this molecule (backlinks)
 >
->  | File | topics | source | pages | created |
-> | ---- | ------ | ------ | ----- | ------- |
+>  | File                                                 | topics                  | source | pages | created           |
+> | ---------------------------------------------------- | ----------------------- | ------ | ----- | ----------------- |
+> | [[03-DATABANKS/Atoms/Data Quality\|Data Quality]] | <ul><li>ai-ml</li></ul> | \-     | \-    | December 06, 2026 |
 > 
 { .block-language-dataview}
 ---
