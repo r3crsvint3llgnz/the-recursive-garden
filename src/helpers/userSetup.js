@@ -101,6 +101,12 @@ function stripTags(html) {
     const c = s[i];
     if (c === ">") { out += " "; i++; continue; }
     if (c !== "<") { out += c; i++; continue; }
+    if (s.startsWith("<!--", i)) {                     // a comment may hold ">", so skip to "-->"
+      const close = s.indexOf("-->", i + 4);
+      i = close === -1 ? s.length : close + 3;
+      out += " ";
+      continue;
+    }
     const end = s.indexOf(">", i + 1);
     if (end === -1) { out += " "; i++; continue; }      // stray "<": drop it, keep the text
     const tag = s.slice(i + 1, end);
@@ -129,7 +135,7 @@ const JUNK = [
   /\{\{|<%|p\.__/,                              // unfilled template fields
   /^</,                                         // "<Brief bio in your words…>"-style prompts
   /^\[!|^\|/,                                   // callout markup or a markdown table row left raw
-  /^[a-z]/,                                     // a fragment cut loose from a broken table
+  /^[a-z]+[\s,.;:]/,                            // a fragment cut loose from a broken table ("iOS …" is fine)
   /^(Revision|Indexed in|Used in|Molecule|Atoms?|Status|Tags):/i, // note housekeeping
   /Home\s*·|^Progress:/,                        // the note nav row, the reading bar
   /Not yet written|Add your 1–2 sentence|1–2 sentences in your words|One line per thought|Core idea in one line/i,
@@ -151,12 +157,13 @@ function shorten(text, max = 160) {
   if (chars.length <= max) return text;
   let cut = chars.slice(0, max - 1).join("");
   const space = cut.lastIndexOf(" ");
-  if (space > 0) cut = cut.slice(0, space);
+  if (space > max / 2) cut = cut.slice(0, space);  // a word break, unless it would throw away most of the text
   return cut.replace(/[\s,;:.–—-]+$/, "") + "…";
 }
 
 const names = (v) =>
   (Array.isArray(v) ? v : v ? [v] : [])
+    .filter((a) => a != null)
     .map((a) => textOf(String(a)))
     .filter(Boolean);
 
@@ -165,7 +172,7 @@ function rgDescription(content, data = {}) {
   if (banner && banner.description) return shorten(tidy(banner.description));
 
   const tagList = (Array.isArray(tags) ? tags : [tags]).map((t) => String(t || "").replace(/^#/, ""));
-  if (String(type || "").toLowerCase() === "book" || tagList.includes("booknotes")) {
+  if (String(type || "").toLowerCase() === "book" || tagList.includes("booknotes") || tagList.includes("book")) {
     const who = names(authors).length ? names(authors) : names(author);
     const by = who.length > 1 ? `${who.slice(0, -1).join(", ")} and ${who.at(-1)}` : who[0];
     return title ? shorten(`Reading notes on ${textOf(String(title))}${by ? ` by ${by}` : ""}.`) : "";

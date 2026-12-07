@@ -188,6 +188,33 @@ describe('rgDescription', () => {
       .toBe('We decided to migrate the whole service to .NET this year, and wait... it worked.');
   });
 
+  it('drops a whole HTML comment, even one containing ">"', () => {
+    expect(rgDescription('<p><!-- Private > aside, never published --> This paragraph is long enough to count as real prose.</p>'))
+      .toBe('This paragraph is long enough to count as real prose.');
+  });
+
+  it('keeps prose that starts with a lowercase brand name', () => {
+    expect(rgDescription('<p>iOS apps and their design systems are what this whole note is really about.</p>'))
+      .toBe('iOS apps and their design systems are what this whole note is really about.');
+    expect(rgDescription('<p>and the rest of a table row that got cut loose from its table.</p>')).toBe('');
+  });
+
+  it('does not cut back to an early space when truncating', () => {
+    const out = rgDescription('<p>Short start ' + 'x'.repeat(200) + ' end.</p>');
+    expect(out.length).toBeGreaterThan(100);
+    expect(out.endsWith('…')).toBe(true);
+  });
+
+  it('never names a missing author', () => {
+    expect(rgDescription('', { type: 'book', title: 'X', authors: [null] })).toBe('Reading notes on X.');
+    expect(rgDescription('', { type: 'book', title: 'X', author: undefined, authors: ['', null] })).toBe('Reading notes on X.');
+  });
+
+  it('treats notes tagged only "book" as books', () => {
+    expect(rgDescription('<p>Greg Egan (1994). Permutation City. Millennium.</p>', { tags: ['book'], title: 'Permutation City', author: '[[Greg-Egan|Greg Egan]]' }))
+      .toBe('Reading notes on Permutation City by Greg Egan.');
+  });
+
   it('returns nothing when nothing real is left', () => {
     expect(rgDescription('')).toBe('');
     expect(rgDescription('<table><tr><td>only a table</td></tr></table>')).toBe('');
