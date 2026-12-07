@@ -257,15 +257,12 @@ a:hover,
   text-decoration-color: var(--rg-accent);
 }
 
-/* links to notes that aren't published: plain dotted text, not a trip to the 404 page */
-main.content .internal-link.is-unresolved,
-.markdown-rendered .internal-link.is-unresolved {
-  color: var(--rg-muted) !important;
-  opacity: 1 !important;
-  pointer-events: none;
-  cursor: default;
-  text-decoration-style: dotted !important;
-  text-decoration-color: var(--rg-faint) !important;
+/* links to notes that aren't published become <span class="rg-unresolved"> at build time
+   (src/helpers/userSetup.js): muted text with a dotted underline, so they don't read as links */
+.rg-unresolved {
+  color: var(--rg-muted);
+  text-decoration: underline dotted var(--rg-faint);
+  text-underline-offset: 0.2em;
 }
 
 :focus-visible,
