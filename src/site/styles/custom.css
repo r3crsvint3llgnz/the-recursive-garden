@@ -494,7 +494,7 @@ pre.dataview-error,
 
 /* dataview leaves empty headings behind */
 main.content :is(h2, h3):empty,
-main.content :is(h2, h3).block-language-dataview:not(:has(*)) { display: none; }
+main.content :is(h2, h3, p).block-language-dataview:not(:has(*)) { display: none; }
 
 /* code in light mode: a paper panel, not a black chip */
 html.rg-light main.content :is(code, pre, pre[class*="language-"], code[class*="language-"]) {

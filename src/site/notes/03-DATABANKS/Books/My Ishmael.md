@@ -8,10 +8,10 @@
 
 <p><span>★★★★★</span></p>
 
-<p><span>██████████  Progress: 306/306 (100%) · started 2026-01-01T00:00:00.000-06:00 · finished 2026-01-10T00:00:00.000-06:00</span></p>
+<p><span>██████████  Progress: 306/306 (100%) · started 2026-01-01 · finished 2026-01-10</span></p>
 
 > [!quote]- Citation
-> <p><span><code>03-DATABANKS/Authors/Daniel-Quinn.md|Daniel Quinn (1768024800000). *My Ishmael*. Bantam.</code></span></p>
+> <p><span>Daniel Quinn (1998). <em>My Ishmael</em>. Bantam.</span></p>
 ---
 
 > [!abstract]- Summary

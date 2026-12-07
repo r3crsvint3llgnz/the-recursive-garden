@@ -75,8 +75,8 @@ Empirical caution: the large preregistered adversarial test of IIT against globa
 > | [[04-COLD-STORAGE/RDD-Superseded-2026-11-16/RDD – Time (Definition)\|RDD – Time (Definition)]]               | <ul><li>Recursive Distinction Dynamics</li><li>Philosophy</li></ul>                                          |        |       | 8:13 PM - November 22, 2025 |
 > | [[04-COLD-STORAGE/RDD-Superseded-2026-11-16/RDD – Recursion (Definition)\|RDD – Recursion (Definition)]]     | <ul><li>Recursive Distinction Dynamics</li><li>Philosophy</li></ul>                                          |        |       | 8:11 PM - November 22, 2025 |
 > | [[03-DATABANKS/Atoms/Time\|Time]]                                                                            | <ul><li>Recursive Distinction Dynamics</li><li>Dynamics</li><li>Thermodynamics</li><li>Time</li></ul>        | \-     | \-    | November 22, 2025           |
-> | [[03-DATABANKS/Atoms/Recursion\|Recursion]]                                                                  | <ul><li>Recursive Distinction Dynamics</li><li>Dynamics</li><li>Cybernetics</li><li>Systems Theory</li></ul> | \-     | \-    | November 22, 2025           |
 > | [[03-DATABANKS/Atoms/Perspective\|Perspective]]                                                              | <ul><li>Recursive Distinction Dynamics</li><li>Information</li><li>Reference Frames</li></ul>                | \-     | \-    | November 22, 2025           |
+> | [[03-DATABANKS/Atoms/Recursion\|Recursion]]                                                                  | <ul><li>Recursive Distinction Dynamics</li><li>Dynamics</li><li>Cybernetics</li><li>Systems Theory</li></ul> | \-     | \-    | November 22, 2025           |
 > 
 { .block-language-dataview}
 ---

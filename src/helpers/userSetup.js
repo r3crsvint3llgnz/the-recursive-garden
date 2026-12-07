@@ -8,10 +8,192 @@ const { parse } = require("node-html-parser");
 // Strip those blocks from the source before rendering; the fix for the query itself is in the vault.
 const DATAVIEW_ERROR = /<pre class="dataview dataview-error">[\s\S]*?<\/pre>/g;
 
+// Published Dataview tables need two repairs before rendering:
+// - A query with no results is published as a header row and a separator row only. markdown-it
+//   renders that as raw "| | Book | Author |" text, so it becomes a short "Nothing here yet." line.
+// - The plugin ends each query with a "{ .block-language-dataview}" line. When the note's next line
+//   is a "---" divider, the pair reads as a setext heading and renders an empty <h2>. There the
+//   line has no block to attach its class to, so it is dropped and the "---" stays a divider.
+const EMPTY_TABLE = /^((?:>[ \t]?)*)([ \t]*)\|.*\|[ \t]*\n\1[ \t]*\|[ \t:|-]*-[ \t:|-]*\|[ \t]*(?:\n|(?![\s\S]))(?!\1[ \t]*\|)/gm;
+const DATAVIEW_ATTR_BEFORE_RULE = /^\{ ?\.block-language-dataview ?\}[ \t]*\n(?=[ \t]*-{3,}[ \t]*$)/gm;
+const FENCE = /^((?:>[ \t]?)*)[ \t]{0,3}(`{3,}|~{3,})(.*)$/;
+
+function repairTables(text) {
+  return text
+    .replace(EMPTY_TABLE, (m, quote, indent) => `${quote}${indent}*Nothing here yet.*\n`) // indent keeps it in its list item
+    .replace(DATAVIEW_ATTR_BEFORE_RULE, "\n");
+}
+
+// Repair only text outside fenced code, so a note that shows table or Dataview syntax in a code
+// block keeps it as written. Indented (4-space) code blocks are not detected.
+function tidyDataview(src) {
+  const out = [];
+  let text = [];
+  let open = null;
+  const flush = (beforeFence) => {
+    if (!text.length) return;
+    const chunk = text.join("\n");
+    const fixed = repairTables(chunk);
+    // A table replaced at the chunk's end gains a newline the join below already supplies.
+    out.push(beforeFence && fixed.endsWith("\n") && !chunk.endsWith("\n") ? fixed.slice(0, -1) : fixed);
+    text = [];
+  };
+  for (const line of src.split("\n")) {
+    const f = line.match(FENCE);
+    if (open) {
+      out.push(line);
+      if (f && f[2][0] === open[0] && f[2].length >= open.length && !f[3].trim()) open = null;
+    } else if (f && !(f[2][0] === "`" && f[3].includes("`"))) {
+      flush(true);
+      out.push(line);
+      open = f[2];
+    } else {
+      text.push(line);
+    }
+  }
+  flush();
+  return out.join("\n");
+}
+
+const WIKILINK = /\[\[([^\]|\\]*)(?:\\?\|([^\]]*))?\]\]/g;
+const CALLOUT_MARKER = /\[![\w-]+\][+-]?\s*/g;
+const linkLabel = (m, target, label) => (label || target.split("#")[0].split("/").pop()).trim();
+
+// ---- table of contents ----
+// The TOC is built from each heading's source text, so headings with a wikilink or a callout title
+// showed "[[OT Layer|OT Layer]]" or "[!fail]- Anti-patterns" there (the headings themselves render fine).
+// This transform runs after the base theme's htmlMinifier (userEleventySetup is called last in
+// .eleventy.js), so it matches the minified markup; it warns if that markup stops matching.
+const TOC_NAV = /<nav class="toc">[\s\S]*?<\/nav>/g;
+
+function tocLabels(html) {
+  return html.replace(TOC_NAV, (nav) => nav.replace(WIKILINK, linkLabel).replace(CALLOUT_MARKER, ""));
+}
+
+// ---- page descriptions ----
+// <meta name="description"> for notes without dg-metatags. The head sees the note body before the
+// layout's filters run: wikilinks are raw and callouts are still "<p>[!note]+ Title\nBody</p>".
+// Order: a hub description from _data/rgBanners.json; "Reading notes on <title> by <author>" for
+// books (their frontmatter `description` is the publisher's blurb); the note's own `description`;
+// its first real paragraph; its list items. Template scaffolding, drafts' housekeeping and
+// rendering leftovers are skipped, and a page with nothing real left gets no description.
+const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", mdash: "—", ndash: "–", hellip: "…",
+  lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", middot: "·", rarr: "→", larr: "←" };
+const decode = (s) =>
+  s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
+    if (e[0] === "#") {
+      const n = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      return n > 0 && n < 0x110000 ? String.fromCodePoint(n) : m;
+    }
+    return NAMED[e.toLowerCase()] ?? m;
+  }); // one pass, so "&amp;lt;" becomes the text "&lt;", never "<"
+
+// Tags out, text kept. A character scan rather than regex replaces, so nested or broken markup
+// ("<scr<em>ipt>", an unclosed "<iframe") can never leave or rebuild a tag. Inline tags vanish
+// without a space ("<em>City</em>." stays "City."); script and style bodies are dropped whole.
+const INLINE = new Set(["em", "strong", "b", "i", "a", "span", "code", "mark", "sup", "sub"]);
+function stripTags(html) {
+  const s = String(html);
+  const lower = s.toLowerCase();
+  let out = "";
+  let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (c === ">") { out += " "; i++; continue; }
+    if (c !== "<") { out += c; i++; continue; }
+    const end = s.indexOf(">", i + 1);
+    if (end === -1) { out += " "; i++; continue; }      // stray "<": drop it, keep the text
+    const tag = s.slice(i + 1, end);
+    const name = (/^\/?\s*([a-z][a-z0-9]*)/i.exec(tag) || [])[1]?.toLowerCase();
+    i = end + 1;
+    if ((name === "script" || name === "style") && tag[0] !== "/") {
+      const close = lower.indexOf(`</${name}`, i);
+      const closeEnd = close === -1 ? -1 : s.indexOf(">", close);
+      i = closeEnd === -1 ? s.length : closeEnd + 1;
+      out += " ";
+      continue;
+    }
+    out += INLINE.has(name) ? "" : " ";
+  }
+  return out;
+}
+
+const textOf = (html) =>
+  decode(stripTags(html))
+    .replace(WIKILINK, linkLabel)
+    .replace(/\s+/g, " ")
+    .trim();
+
+// Template prompts, stubs and housekeeping that must never stand in for a page in search results.
+const JUNK = [
+  /\{\{|<%|p\.__/,                              // unfilled template fields
+  /^</,                                         // "<Brief bio in your words…>"-style prompts
+  /^\[!|^\|/,                                   // callout markup or a markdown table row left raw
+  /^[a-z]/,                                     // a fragment cut loose from a broken table
+  /^(Revision|Indexed in|Used in|Molecule|Atoms?|Status|Tags):/i, // note housekeeping
+  /Home\s*·|^Progress:/,                        // the note nav row, the reading bar
+  /Not yet written|Add your 1–2 sentence|1–2 sentences in your words|One line per thought|Core idea in one line/i,
+  /What problems did they tackle|Who\/what influenced them|throughline across periods|Typical forms \(novel|How this touches RDD\/PKM|Where it plugs in: link/i, // author + source templates
+];
+const isJunk = (t) => JUNK.some((re) => re.test(t));
+
+const tidy = (t) =>
+  t.replace(/https?:\/\/\S*[^\s.,;:!?)]/g, "")                // URLs read badly in a snippet and get cut mid-token
+    // Close the gap a removed URL leaves ("see ." -> "see.") and the doubled mark it can leave
+    // ("ed:." -> "ed:"). Only touch a mark that ends a word, and never a run that starts with a
+    // period, so "C. A., Mermin", "to .NET" and "wait..." keep their punctuation.
+    .replace(/\s+([.,;:])(?=\s|$)/g, "$1").replace(/([,;:])[.,;:]+(?=\s|$)/g, "$1")
+    .replace(/\s+/g, " ").trim()
+    .replace(/\s*External link:$/, "");            // label left behind once its URL is gone
+
+function shorten(text, max = 160) {
+  const chars = Array.from(text);                // whole code points, never half an emoji
+  if (chars.length <= max) return text;
+  let cut = chars.slice(0, max - 1).join("");
+  const space = cut.lastIndexOf(" ");
+  if (space > 0) cut = cut.slice(0, space);
+  return cut.replace(/[\s,;:.–—-]+$/, "") + "…";
+}
+
+const names = (v) =>
+  (Array.isArray(v) ? v : v ? [v] : [])
+    .map((a) => textOf(String(a)))
+    .filter(Boolean);
+
+function rgDescription(content, data = {}) {
+  const { banner, description, title, author, authors, tags, type } = data || {};
+  if (banner && banner.description) return shorten(tidy(banner.description));
+
+  const tagList = (Array.isArray(tags) ? tags : [tags]).map((t) => String(t || "").replace(/^#/, ""));
+  if (String(type || "").toLowerCase() === "book" || tagList.includes("booknotes")) {
+    const who = names(authors).length ? names(authors) : names(author);
+    const by = who.length > 1 ? `${who.slice(0, -1).join(", ")} and ${who.at(-1)}` : who[0];
+    return title ? shorten(`Reading notes on ${textOf(String(title))}${by ? ` by ${by}` : ""}.`) : "";
+  }
+
+  if (typeof description === "string") {
+    const own = tidy(textOf(description));
+    if (own.length >= 40 && !isJunk(own)) return shorten(own);
+  }
+
+  const body = String(content || "").replace(/(<p[^>]*>)\s*\[![\w-]+\][+-]?[^\n<]*/g, "$1");
+  const ok = (t) => t.length >= 40 && !isJunk(t);
+  for (const m of body.matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/g)) {
+    const text = tidy(textOf(m[1]));
+    if (ok(text)) return shorten(text);
+  }
+  const items = [...body.matchAll(/<li(?:\s[^>]*)?>([\s\S]*?)<\/li>/g)]
+    .map((m) => tidy(textOf(m[1])).replace(/[.;:,]+$/, ""))
+    .filter(Boolean);
+  if (items.some(isJunk)) return "";               // one scaffold item means the list is a template
+  const list = items.join("; ");
+  return ok(list) ? shorten(list) : "";
+}
+
 function userMarkdownSetup(md) {
   // The md parameter stands for the markdown-it instance used throughout the site generator.
   md.core.ruler.before("block", "rg-strip-dataview-errors", (state) => {
-    state.src = state.src.replace(DATAVIEW_ERROR, "");
+    state.src = tidyDataview(state.src.replace(DATAVIEW_ERROR, ""));
   });
 }
 
@@ -33,7 +215,17 @@ function unresolvedLinksToText(html) {
 
 function userEleventySetup(eleventyConfig) {
   // The eleventyConfig parameter stands for the the config instantiated in /.eleventy.js.
-  // Feel free to add any plugin you want here instead of /.eleventy.js
+  eleventyConfig.addFilter("rgDescription", rgDescription);
+  eleventyConfig.addTransform("rg-toc-labels", function (str) {
+    const out = this.page && this.page.outputPath;
+    if (!out || !out.endsWith(".html")) return str;
+    if (str.includes('<nav class="toc">')) return tocLabels(str);
+    if (/class=["']?toc\b/.test(str)) {
+      console.warn(`[rg-toc-labels] TOC markup changed, labels not cleaned: ${this.page.url}`);
+    }
+    return str;
+  });
+
   eleventyConfig.addTransform("rg-unresolved-links", function (content) {
     if (!(this.page.outputPath || "").endsWith(".html")) return content;
     return unresolvedLinksToText(content);
@@ -53,4 +245,4 @@ function userEleventySetup(eleventyConfig) {
   }
 }
 
-module.exports = { userMarkdownSetup, userEleventySetup, unresolvedLinksToText };
+module.exports = { userMarkdownSetup, userEleventySetup, tocLabels, rgDescription, shorten, decode, tidyDataview, unresolvedLinksToText };

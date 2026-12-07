@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { unresolvedLinksToText, userEleventySetup } from './userSetup.js';
+import { tocLabels, rgDescription, shorten, decode, tidyDataview, unresolvedLinksToText, userEleventySetup } from './userSetup.js';
 
 describe('unresolvedLinksToText', () => {
   it('turns a link to a missing or unpublished note into plain text', () => {
@@ -66,5 +66,201 @@ describe('userEleventySetup registration', () => {
       .toBe('<span class="rg-unresolved">Bit</span>');
     // HTML pages are left to the transform
     expect(link.call({ page: { outputPath: 'dist/notes/x/index.html' } }, '[[Bit|Bit]]')).toBe(unresolved);
+  });
+});
+
+describe('tocLabels', () => {
+  const nav = (inner) => `<nav class="toc"><ol><li><a href="#x">${inner}</a></li></ol></nav>`;
+
+  it('turns wikilinks into their labels', () => {
+    expect(tocLabels(nav('1. Extraction ([[OT Layer|OT Layer]] → [[Edge]])')))
+      .toContain('>1. Extraction (OT Layer → Edge)<');
+  });
+
+  it('handles escaped pipes, folders and heading anchors', () => {
+    expect(tocLabels(nav('[[N\\|Al]] [[Fold/Note]] [[a#h|x]]'))).toContain('>Al Note x<');
+  });
+
+  it('drops callout markers', () => {
+    expect(tocLabels(nav('[!fail]- Anti-patterns'))).toContain('>Anti-patterns<');
+  });
+
+  it('leaves text outside the TOC alone', () => {
+    const html = '<p>[[Keep|me]]</p>' + nav('[[A|B]]');
+    expect(tocLabels(html)).toContain('<p>[[Keep|me]]</p>');
+  });
+});
+
+describe('decode', () => {
+  it('decodes named and numeric entities in one pass', () => {
+    expect(decode('a &mdash; b &#8217; c &#x2026; &amp;')).toBe('a — b ’ c … &');
+  });
+
+  it('never turns &amp;lt; into a tag', () => {
+    expect(decode('&amp;lt;script&amp;gt;')).toBe('&lt;script&gt;');
+  });
+});
+
+describe('shorten', () => {
+  it('keeps short text', () => {
+    expect(shorten('short text')).toBe('short text');
+  });
+
+  it('cuts at a space and adds an ellipsis', () => {
+    const out = shorten('word '.repeat(60));
+    expect(out.endsWith('word…')).toBe(true);
+    expect(Array.from(out).length).toBeLessThanOrEqual(160);
+  });
+
+  it('never splits an emoji', () => {
+    const out = shorten('x'.repeat(150) + '😀'.repeat(20));
+    expect(out).not.toMatch(/[\ud800-\udbff](?![\udc00-\udfff])/);
+  });
+});
+
+describe('rgDescription', () => {
+  it('uses a hub description first', () => {
+    expect(rgDescription('<p>whatever body text that is long enough to qualify here</p>',
+      { banner: { description: 'Hub page for the reading notes and their sources.' } }))
+      .toBe('Hub page for the reading notes and their sources.');
+  });
+
+  it('describes books neutrally instead of using the publisher blurb', () => {
+    expect(rgDescription('<p>body</p>', {
+      type: 'book', title: 'Ishmael', authors: ['[[Daniel-Quinn|Daniel Quinn]]'],
+      description: 'One of the most beloved and bestselling novels ever published.',
+    })).toBe('Reading notes on Ishmael by Daniel Quinn.');
+  });
+
+  it('joins several book authors', () => {
+    expect(rgDescription('', { tags: ['#booknotes'], title: 'T', authors: ['A', 'B', 'C'] }))
+      .toBe('Reading notes on T by A, B and C.');
+  });
+
+  it('skips template prompts and takes the real paragraph', () => {
+    const body = '<p>&lt;Brief bio in your words. 3–6 sentences max. Key life events.&gt;</p>' +
+      '<p>Cal Newport is an associate professor of computer science at Georgetown University.</p>';
+    expect(rgDescription(body)).toBe('Cal Newport is an associate professor of computer science at Georgetown University.');
+  });
+
+  it('strips a callout marker and keeps the callout body', () => {
+    expect(rgDescription('<p>[!note]+ Summary\nThis note explains how persistent records shape recursion.</p>'))
+      .toBe('This note explains how persistent records shape recursion.');
+  });
+
+  it('skips housekeeping, table rows, fragments and placeholders', () => {
+    for (const p of [
+      'Revision: rewritten 2026-11-16 after the adversarial review, archived elsewhere.',
+      '| | Book | Author | Year | Summary | | | ---- | ------ | ---- |',
+      'transforming raw logs into clean datasets with Glue or Databricks pipelines.',
+      'I have {{X hours}} for deep work on {{PROJECT}} today, design a plan.',
+      'Not yet written. This author has no public biography to draw from yet.',
+      'Why it matters: how this touches RDD/PKM/agentic work; Where it plugs in: link atoms.',
+    ]) {
+      expect(rgDescription(`<p>${p}</p>`)).toBe('');
+    }
+  });
+
+  it('turns wikilinks into labels and drops URLs', () => {
+    expect(rgDescription('<p>Entropy counts microstates compatible with [[03-DATABANKS/Atoms/Constraint|macroscopic constraints]], see https://example.com/x.</p>'))
+      .toBe('Entropy counts microstates compatible with macroscopic constraints, see.');
+  });
+
+  it('skips author-template questions in the list fallback', () => {
+    expect(rgDescription('<ul><li>What problems did they tackle?</li><li>Who/what influenced them?</li>' +
+      '<li>What’s the throughline across periods?</li><li>Typical forms (novel, essay, lecture)?</li></ul>')).toBe('');
+  });
+
+  it('drops a link label whose URL was stripped', () => {
+    expect(rgDescription('<p>Heath, Brian. Consciousness in Practice. 1st ed. 2025. External link: https://example.com/book</p>'))
+      .toBe('Heath, Brian. Consciousness in Practice. 1st ed. 2025.');
+  });
+
+  it('falls back to list items without doubled punctuation', () => {
+    expect(rgDescription('<ul><li>Safety and control are non-negotiable.</li><li>Humans keep judgment.</li></ul>'))
+      .toBe('Safety and control are non-negotiable; Humans keep judgment');
+  });
+
+  it('keeps punctuation that belongs to the text', () => {
+    expect(rgDescription('<p>Fuchs, C. A., Mermin, N. D., and Schack, R. (2014). An introduction to QBism.</p>'))
+      .toBe('Fuchs, C. A., Mermin, N. D., and Schack, R. (2014). An introduction to QBism.');
+    expect(rgDescription('<p>We decided to migrate the whole service to .NET this year, and wait... it worked.</p>'))
+      .toBe('We decided to migrate the whole service to .NET this year, and wait... it worked.');
+  });
+
+  it('returns nothing when nothing real is left', () => {
+    expect(rgDescription('')).toBe('');
+    expect(rgDescription('<table><tr><td>only a table</td></tr></table>')).toBe('');
+    expect(rgDescription('<p>★★★★☆</p>')).toBe('');
+  });
+
+  it('leaves no raw tag behind from nested or broken markup', () => {
+    const out = rgDescription('<p>A paragraph long enough to count <scr<iframe>ipt>here and <iframe src=x more text.</p>');
+    expect(out).not.toMatch(/[<>]/);
+    expect(out).toMatch(/^A paragraph long enough to count/);
+  });
+
+  it('does not rebuild a script tag from nested inline tags', () => {
+    const out = rgDescription('<p>A paragraph long enough to count as a description <scr<em>ipt>alert(1)</scr<em>ipt> end.</p>');
+    expect(out).not.toMatch(/[<>]/);
+    expect(out).not.toMatch(/\bscript\b/i);
+    expect(out).toMatch(/^A paragraph long enough to count as a description/);
+  });
+
+  it('ignores script and style text', () => {
+    expect(rgDescription('<p><script>alert(1)</script>A paragraph that is long enough to be a description.</p>'))
+      .toBe('A paragraph that is long enough to be a description.');
+  });
+});
+
+describe('tidyDataview', () => {
+  it('replaces a header-only table inside a callout', () => {
+    const src = '> [!tip]+ Ready to publish\n>  |  | Article | Status |\n> |  | ------- | ------ |\n> \n{ .block-language-dataview}\n';
+    expect(tidyDataview(src)).toBe('> [!tip]+ Ready to publish\n>  *Nothing here yet.*\n> \n{ .block-language-dataview}\n');
+  });
+
+  it('replaces a header-only table outside a callout', () => {
+    expect(tidyDataview('| A | B |\n| --- | --- |\n\nnext')).toBe('*Nothing here yet.*\n\nnext');
+  });
+
+  it('keeps tables that have rows', () => {
+    const src = '> | A | B |\n> | --- | --- |\n> | 1 | 2 |\n';
+    expect(tidyDataview(src)).toBe(src);
+  });
+
+  it('replaces a header-only table at the very end of a file', () => {
+    expect(tidyDataview('| A |\n| --- |')).toBe('*Nothing here yet.*\n');
+  });
+
+  it('drops the dataview attribute line before a divider so no empty heading forms', () => {
+    expect(tidyDataview('> | A |\n> | --- |\n> | 1 |\n> \n{ .block-language-dataview}\n---\n'))
+      .toBe('> | A |\n> | --- |\n> | 1 |\n> \n\n---\n');
+    expect(tidyDataview('{ .block-language-dataview}\n ---\n')).toBe('\n ---\n');
+  });
+
+  it('leaves fenced code untouched', () => {
+    const table = '```\n| A | B |\n| --- | --- |\n```\n';
+    expect(tidyDataview(table)).toBe(table);
+    const attr = '~~~md\n{ .block-language-dataview}\n---\n~~~\n';
+    expect(tidyDataview(attr)).toBe(attr);
+    const quoted = '> ```\n> | A |\n> | - |\n> ```\n';
+    expect(tidyDataview(quoted)).toBe(quoted);
+  });
+
+  it('still fixes tables before and after a fence', () => {
+    expect(tidyDataview('| A |\n| - |\n```\n| B |\n| - |\n```\n| C |\n| - |\n'))
+      .toBe('*Nothing here yet.*\n```\n| B |\n| - |\n```\n*Nothing here yet.*\n');
+  });
+
+  it('keeps a blank line before a fence', () => {
+    expect(tidyDataview('text\n\n```\ncode\n```\n')).toBe('text\n\n```\ncode\n```\n');
+  });
+
+  it('keeps a list-nested table inside its list item', () => {
+    expect(tidyDataview('- item\n\n  | A |\n  | - |\n\nafter')).toBe('- item\n\n  *Nothing here yet.*\n\nafter');
+  });
+
+  it('leaves the attribute line alone when no divider follows', () => {
+    expect(tidyDataview('{ .block-language-dataview}\n\n## Next\n')).toBe('{ .block-language-dataview}\n\n## Next\n');
   });
 });

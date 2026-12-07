@@ -6,33 +6,24 @@
 # Freethinkers
 [[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]
 
-![Cover]()
+![Cover](https://books.google.com/books/content?id=dj_BPwOrOn8C&printsec=frontcover&img=1&zoom=1&source=gbs_api)
 
 > [!quote]- Citation
-> 
+> Jacoby, Susan (2005). *Freethinkers: A History of American Secularism*. Holt Paperbacks.
 ---
 
 > [!abstract]- Summary
-> *1–2 sentences in your words.*
+> Susan Jacoby's history of American secularism, from the fight over leaving God out of the Constitution through abolition, suffrage, and twentieth-century civil-rights movements. Not read yet.
 ---
 
 > [!note]- Notes
-> - 2025-11-09 — p.__ — …
-> - One line per thought. Use `p.n` for page marks. Tags: #insight #question #xref
-> ---
-> **Prompts**
-> - Core idea in one line
-> - Why it matters / stakes
-> - Who wants what / conflict
-> - Evidence or motif you noticed
-> - One quote to keep (p.n)
-> - Next connection to your work/life
+> 
 ---
 
 
 ---
 > [!cite]- Quotes
-> - “…” p._n_
+> 
 ---
 
 > [!info]- Links
