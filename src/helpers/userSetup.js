@@ -101,6 +101,12 @@ function stripTags(html) {
     const c = s[i];
     if (c === ">") { out += " "; i++; continue; }
     if (c !== "<") { out += c; i++; continue; }
+    if (s.startsWith("<!--", i)) {                     // a comment may hold ">", so skip to "-->"
+      const close = s.indexOf("-->", i + 2);           // from i + 2, so "<!-->" and "<!--->" end at once
+      i = close === -1 ? s.length : close + 3;
+      out += " ";
+      continue;
+    }
     const end = s.indexOf(">", i + 1);
     if (end === -1) { out += " "; i++; continue; }      // stray "<": drop it, keep the text
     const tag = s.slice(i + 1, end);
@@ -118,6 +124,19 @@ function stripTags(html) {
   return out;
 }
 
+// Comments out, by index rather than regex (same reason as stripTags), so a commented-out
+// "<p>draft</p>" is never found by the paragraph search below. An unclosed one runs to the end.
+function dropComments(html) {
+  let out = "";
+  let i = 0;
+  for (let open = html.indexOf("<!--"); open !== -1; open = html.indexOf("<!--", i)) {
+    out += html.slice(i, open);
+    const close = html.indexOf("-->", open + 2);
+    i = close === -1 ? html.length : close + 3;
+  }
+  return out + html.slice(i);
+}
+
 const textOf = (html) =>
   decode(stripTags(html))
     .replace(WIKILINK, linkLabel)
@@ -129,7 +148,7 @@ const JUNK = [
   /\{\{|<%|p\.__/,                              // unfilled template fields
   /^</,                                         // "<Brief bio in your words…>"-style prompts
   /^\[!|^\|/,                                   // callout markup or a markdown table row left raw
-  /^[a-z]/,                                     // a fragment cut loose from a broken table
+  /^[a-z]+[\s,.;:]/,                            // a fragment cut loose from a broken table ("iOS …" is fine)
   /^(Revision|Indexed in|Used in|Molecule|Atoms?|Status|Tags):/i, // note housekeeping
   /Home\s*·|^Progress:/,                        // the note nav row, the reading bar
   /Not yet written|Add your 1–2 sentence|1–2 sentences in your words|One line per thought|Core idea in one line/i,
@@ -149,34 +168,38 @@ const tidy = (t) =>
 function shorten(text, max = 160) {
   const chars = Array.from(text);                // whole code points, never half an emoji
   if (chars.length <= max) return text;
-  let cut = chars.slice(0, max - 1).join("");
-  const space = cut.lastIndexOf(" ");
-  if (space > 0) cut = cut.slice(0, space);
-  return cut.replace(/[\s,;:.–—-]+$/, "") + "…";
+  let kept = chars.slice(0, max - 1);
+  const space = kept.lastIndexOf(" ");             // counted in code points, like max
+  if (space > max / 2) kept = kept.slice(0, space); // a word break, unless it would throw away most of the text
+  return kept.join("").replace(/[\s,;:.–—-]+$/, "") + "…";
 }
 
 const names = (v) =>
   (Array.isArray(v) ? v : v ? [v] : [])
-    .map((a) => textOf(String(a)))
-    .filter(Boolean);
+    .filter((a) => typeof a === "string")          // a number, date or object never reads as a name
+    .map((a) => textOf(a))
+    .filter((a) => a && !isJunk(a));
 
 function rgDescription(content, data = {}) {
   const { banner, description, title, author, authors, tags, type } = data || {};
-  if (banner && banner.description) return shorten(tidy(banner.description));
+  if (banner && typeof banner.description === "string") return shorten(tidy(banner.description));
 
-  const tagList = (Array.isArray(tags) ? tags : [tags]).map((t) => String(t || "").replace(/^#/, ""));
-  if (String(type || "").toLowerCase() === "book" || tagList.includes("booknotes")) {
+  const tagList = (Array.isArray(tags) ? tags : [tags]).map((t) => String(t || "").replace(/^#/, "").toLowerCase());
+  const isBook = String(type || "").toLowerCase() === "book" || tagList.includes("booknotes") || tagList.includes("book");
+  const name = typeof title === "string" ? textOf(title) : "";
+  if (isBook && name && !isJunk(name)) {
     const who = names(authors).length ? names(authors) : names(author);
     const by = who.length > 1 ? `${who.slice(0, -1).join(", ")} and ${who.at(-1)}` : who[0];
-    return title ? shorten(`Reading notes on ${textOf(String(title))}${by ? ` by ${by}` : ""}.`) : "";
+    return shorten(`Reading notes on ${name}${by ? ` by ${by}` : ""}.`);
   }
 
-  if (typeof description === "string") {
+  // A book's own `description` is the publisher's blurb: without a title, use the body instead.
+  if (!isBook && typeof description === "string") {
     const own = tidy(textOf(description));
     if (own.length >= 40 && !isJunk(own)) return shorten(own);
   }
 
-  const body = String(content || "").replace(/(<p[^>]*>)\s*\[![\w-]+\][+-]?[^\n<]*/g, "$1");
+  const body = dropComments(String(content || "")).replace(/(<p[^>]*>)\s*\[![\w-]+\][+-]?[^\n<]*/g, "$1");
   const ok = (t) => t.length >= 40 && !isJunk(t);
   for (const m of body.matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/g)) {
     const text = tidy(textOf(m[1]));
