@@ -13,13 +13,45 @@ const DATAVIEW_ERROR = /<pre class="dataview dataview-error">[\s\S]*?<\/pre>/g;
 // - The plugin ends each query with a "{ .block-language-dataview}" line. When the note's next line
 //   is a "---" divider, the pair reads as a setext heading and renders an empty <h2>. There the
 //   line has no block to attach its class to, so it is dropped and the "---" stays a divider.
-const EMPTY_TABLE = /^((?:>[ \t]?)*)[ \t]*\|.*\|[ \t]*\n\1[ \t]*\|[ \t:|-]*-[ \t:|-]*\|[ \t]*(?:\n|(?![\s\S]))(?!\1[ \t]*\|)/gm;
+const EMPTY_TABLE = /^((?:>[ \t]?)*)([ \t]*)\|.*\|[ \t]*\n\1[ \t]*\|[ \t:|-]*-[ \t:|-]*\|[ \t]*(?:\n|(?![\s\S]))(?!\1[ \t]*\|)/gm;
 const DATAVIEW_ATTR_BEFORE_RULE = /^\{ ?\.block-language-dataview ?\}[ \t]*\n(?=[ \t]*-{3,}[ \t]*$)/gm;
+const FENCE = /^((?:>[ \t]?)*)[ \t]{0,3}(`{3,}|~{3,})(.*)$/;
 
-function tidyDataview(src) {
-  return src
-    .replace(EMPTY_TABLE, (m, quote) => `${quote}*Nothing here yet.*\n`)
+function repairTables(text) {
+  return text
+    .replace(EMPTY_TABLE, (m, quote, indent) => `${quote}${indent}*Nothing here yet.*\n`) // indent keeps it in its list item
     .replace(DATAVIEW_ATTR_BEFORE_RULE, "\n");
+}
+
+// Repair only text outside fenced code, so a note that shows table or Dataview syntax in a code
+// block keeps it as written. Indented (4-space) code blocks are not detected.
+function tidyDataview(src) {
+  const out = [];
+  let text = [];
+  let open = null;
+  const flush = (beforeFence) => {
+    if (!text.length) return;
+    const chunk = text.join("\n");
+    const fixed = repairTables(chunk);
+    // A table replaced at the chunk's end gains a newline the join below already supplies.
+    out.push(beforeFence && fixed.endsWith("\n") && !chunk.endsWith("\n") ? fixed.slice(0, -1) : fixed);
+    text = [];
+  };
+  for (const line of src.split("\n")) {
+    const f = line.match(FENCE);
+    if (open) {
+      out.push(line);
+      if (f && f[2][0] === open[0] && f[2].length >= open.length && !f[3].trim()) open = null;
+    } else if (f && !(f[2][0] === "`" && f[3].includes("`"))) {
+      flush(true);
+      out.push(line);
+      open = f[2];
+    } else {
+      text.push(line);
+    }
+  }
+  flush();
+  return out.join("\n");
 }
 
 const WIKILINK = /\[\[([^\]|\\]*)(?:\\?\|([^\]]*))?\]\]/g;
@@ -106,7 +138,10 @@ const isJunk = (t) => JUNK.some((re) => re.test(t));
 
 const tidy = (t) =>
   t.replace(/https?:\/\/\S*[^\s.,;:!?)]/g, "")                // URLs read badly in a snippet and get cut mid-token
-    .replace(/\s+([.,;:])/g, "$1").replace(/([.,;:])(?:[.,;:])+/g, "$1")
+    // Close the gap a removed URL leaves ("see ." -> "see.") and the doubled mark it can leave
+    // ("ed:." -> "ed:"). Only touch a mark that ends a word, and never a run that starts with a
+    // period, so "C. A., Mermin", "to .NET" and "wait..." keep their punctuation.
+    .replace(/\s+([.,;:])(?=\s|$)/g, "$1").replace(/([,;:])[.,;:]+(?=\s|$)/g, "$1")
     .replace(/\s+/g, " ").trim()
     .replace(/\s*External link:$/, "");            // label left behind once its URL is gone
 

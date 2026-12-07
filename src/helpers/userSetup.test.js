@@ -113,6 +113,13 @@ describe('rgDescription', () => {
       .toBe('Safety and control are non-negotiable; Humans keep judgment');
   });
 
+  it('keeps punctuation that belongs to the text', () => {
+    expect(rgDescription('<p>Fuchs, C. A., Mermin, N. D., and Schack, R. (2014). An introduction to QBism.</p>'))
+      .toBe('Fuchs, C. A., Mermin, N. D., and Schack, R. (2014). An introduction to QBism.');
+    expect(rgDescription('<p>We decided to migrate the whole service to .NET this year, and wait... it worked.</p>'))
+      .toBe('We decided to migrate the whole service to .NET this year, and wait... it worked.');
+  });
+
   it('returns nothing when nothing real is left', () => {
     expect(rgDescription('')).toBe('');
     expect(rgDescription('<table><tr><td>only a table</td></tr></table>')).toBe('');
@@ -141,7 +148,7 @@ describe('rgDescription', () => {
 describe('tidyDataview', () => {
   it('replaces a header-only table inside a callout', () => {
     const src = '> [!tip]+ Ready to publish\n>  |  | Article | Status |\n> |  | ------- | ------ |\n> \n{ .block-language-dataview}\n';
-    expect(tidyDataview(src)).toBe('> [!tip]+ Ready to publish\n> *Nothing here yet.*\n> \n{ .block-language-dataview}\n');
+    expect(tidyDataview(src)).toBe('> [!tip]+ Ready to publish\n>  *Nothing here yet.*\n> \n{ .block-language-dataview}\n');
   });
 
   it('replaces a header-only table outside a callout', () => {
@@ -161,6 +168,28 @@ describe('tidyDataview', () => {
     expect(tidyDataview('> | A |\n> | --- |\n> | 1 |\n> \n{ .block-language-dataview}\n---\n'))
       .toBe('> | A |\n> | --- |\n> | 1 |\n> \n\n---\n');
     expect(tidyDataview('{ .block-language-dataview}\n ---\n')).toBe('\n ---\n');
+  });
+
+  it('leaves fenced code untouched', () => {
+    const table = '```\n| A | B |\n| --- | --- |\n```\n';
+    expect(tidyDataview(table)).toBe(table);
+    const attr = '~~~md\n{ .block-language-dataview}\n---\n~~~\n';
+    expect(tidyDataview(attr)).toBe(attr);
+    const quoted = '> ```\n> | A |\n> | - |\n> ```\n';
+    expect(tidyDataview(quoted)).toBe(quoted);
+  });
+
+  it('still fixes tables before and after a fence', () => {
+    expect(tidyDataview('| A |\n| - |\n```\n| B |\n| - |\n```\n| C |\n| - |\n'))
+      .toBe('*Nothing here yet.*\n```\n| B |\n| - |\n```\n*Nothing here yet.*\n');
+  });
+
+  it('keeps a blank line before a fence', () => {
+    expect(tidyDataview('text\n\n```\ncode\n```\n')).toBe('text\n\n```\ncode\n```\n');
+  });
+
+  it('keeps a list-nested table inside its list item', () => {
+    expect(tidyDataview('- item\n\n  | A |\n  | - |\n\nafter')).toBe('- item\n\n  *Nothing here yet.*\n\nafter');
   });
 
   it('leaves the attribute line alone when no divider follows', () => {
