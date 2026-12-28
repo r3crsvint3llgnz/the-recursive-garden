@@ -32,8 +32,9 @@
 ---
 
 > [!summary]+ Now Reading
->  |  | Title | Author | Year |
-> |  | ----- | ------ | ---- |
+>  |                                                                                                                           | Title                                                                | Author                           | Year |
+> | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------- | ---- |
+> | <img src='https://covers.openlibrary.org/b/id/15142854-L.jpg' height='120' style='border-radius:6px;object-fit:contain'/> | [[03-DATABANKS/Books/Dungeon-Crawler-Carl\|Dungeon-Crawler-Carl]] | [[Matt-Dinniman\|Matt Dinniman]] | 2020 |
 > 
 { .block-language-dataview}
  ---
