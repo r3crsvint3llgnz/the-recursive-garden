@@ -39,6 +39,8 @@
 > [!example]+ Latest Changes
 >  | Note                                                                                                                                                                                     | status       | Updated    |
 > | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ---------- |
+> | [[03-DATABANKS/Molecules/Qualia and Recursion\|Qualia and Recursion]]                                                                                                                 | draft        | 2026-12-06 |
+> | [[03-DATABANKS/Atoms/Potential\|Potential]]                                                                                                                                           | draft        | 2026-12-06 |
 > | [[03-DATABANKS/Atoms/Recursion\|Recursion]]                                                                                                                                           | draft        | 2026-12-06 |
 > | [[03-DATABANKS/Atoms/Distinction\|Distinction]]                                                                                                                                       | draft        | 2026-12-06 |
 > | [[03-DATABANKS/Molecules/What is Reality under RDD\|What is Reality under RDD]]                                                                                                       | intermediate | 2026-11-16 |
@@ -49,8 +51,6 @@
 > | [[01_ACTIVE/Recursive Distinction Dynamics/Experiments/Bistable potential and Kramers escape\|Bistable potential and Kramers escape]]                                                 | draft        | 2026-07-26 |
 > | [[01_ACTIVE/Recursive Distinction Dynamics/Claims and Hypotheses/Records require readable persistence\|Records require readable persistence]]                                         | draft        | 2026-07-26 |
 > | [[01_ACTIVE/Recursive Distinction Dynamics/Claims and Hypotheses/Persistent distinction equals suppressed transition rate\|Persistent distinction equals suppressed transition rate]] | draft        | 2026-07-26 |
-> | [[01_ACTIVE/Recursive Distinction Dynamics/Claims and Hypotheses/Coarse graining determines which distinctions exist\|Coarse graining determines which distinctions exist]]           | draft        | 2026-07-26 |
-> | [[03-DATABANKS/Atoms/Persistence Bias\|Persistence Bias]]                                                                                                                             | draft        | 2026-07-26 |
 > 
 { .block-language-dataview}
 ---
@@ -78,9 +78,9 @@
 ---
 
 > [!example]+ Molecules
->  - [[03-DATABANKS/Molecules/What is Reality under RDD\|What is Reality under RDD]]
+>  - [[03-DATABANKS/Molecules/Qualia and Recursion\|Qualia and Recursion]]
+> - [[03-DATABANKS/Molecules/What is Reality under RDD\|What is Reality under RDD]]
 > - [[03-DATABANKS/Molecules/Qualia\|Qualia]]
-> - [[03-DATABANKS/Molecules/Qualia and Recursion\|Qualia and Recursion]]
 > - [[03-DATABANKS/Molecules/Recursion in RDD: Mechanisms and Implications\|Recursion in RDD: Mechanisms and Implications]]
 > 
 { .block-language-dataview}
@@ -151,6 +151,8 @@
 
 | Changed                                                                                                                                                                                  | When             |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| [[03-DATABANKS/Molecules/Qualia and Recursion\|Qualia and Recursion]]                                                                                                                 | 2026-12-06 20:47 |
+| [[03-DATABANKS/Atoms/Potential\|Potential]]                                                                                                                                           | 2026-12-06 20:47 |
 | [[03-DATABANKS/Atoms/Recursion\|Recursion]]                                                                                                                                           | 2026-12-06 14:47 |
 | [[03-DATABANKS/Atoms/Distinction\|Distinction]]                                                                                                                                       | 2026-12-06 13:26 |
 | [[03-DATABANKS/Molecules/What is Reality under RDD\|What is Reality under RDD]]                                                                                                       | 2026-11-16 22:17 |
@@ -164,8 +166,6 @@
 | [[01_ACTIVE/Recursive Distinction Dynamics/Claims and Hypotheses/Coarse graining determines which distinctions exist\|Coarse graining determines which distinctions exist]]           | 2026-07-26 18:00 |
 | [[03-DATABANKS/Atoms/Persistence Bias\|Persistence Bias]]                                                                                                                             | 2026-07-26 13:44 |
 | [[03-DATABANKS/Atoms/Persistence (Metastable State Property)\|Persistence (Metastable State Property)]]                                                                               | 2026-07-26 13:44 |
-| [[03-DATABANKS/Atoms/Ontic\|Ontic]]                                                                                                                                                   | 2026-07-26 13:44 |
-| [[03-DATABANKS/Atoms/Noise\|Noise]]                                                                                                                                                   | 2026-07-26 13:44 |
 
 { .block-language-dataview}
 -----

@@ -77,7 +77,7 @@ References to “Qualia” and “What is Reality under RDD” from the original
   - **Key:** [[03-DATABANKS/Sources/Literature Sources/@wienerCyberneticsControlCommunication2000\|@wienerCyberneticsControlCommunication2000]]
   - **Use here:** Feedback as physically implemented control and communication.
 - **Source:** Maturana, H. R., Varela, F. J., Beer, S., & Maturana, H. R. (1980). _Autopoiesis and cognition: The realization of the living_. D. Reidel Publishing Company.
-  - **Key:** [[03-DATABANKS/Sources/Literature Sources/@maturanaAutopoiesisCognitionRealization1980\|@maturanaAutopoiesisCognitionRealization1980]]
+  - **Key:** [[03-DATABANKS/Sources/Literature Sources/maturanaAutopoiesisCognitionRealization1980\|maturanaAutopoiesisCognitionRealization1980]]
   - **Use here:** Self-maintaining systems via recursive organization.
 - **Source:** Crutchfield, J. P. (1994). The calculi of emergence: Computation, dynamics and induction. _Physica D: Nonlinear Phenomena_, 75(1–3), 11–54. [https://doi.org/10.1016/0167-2789(94)90273-9](<https://doi.org/10.1016/0167-2789(94)90273-9>)
   - **Key:** [[03-DATABANKS/Sources/Literature Sources/@crutchfieldCalculiEmergenceComputation1994\|@crutchfieldCalculiEmergenceComputation1994]]

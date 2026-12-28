@@ -26,12 +26,20 @@
 ---
 
 > [!abstract]+ Novel folders
->  - [[01_ACTIVE/Wake Novel/06_Chapters/Chapter One\|Chapter One]]
+>  - [[01_ACTIVE/Wake Novel/04_Research/2026-12-07_Wake-Physics-and-Routes\|2026-12-07_Wake-Physics-and-Routes]]
+> - [[01_ACTIVE/Wake Novel/06_Chapters/Chapter One\|Chapter One]]
 > - [[01_ACTIVE/Wake Novel/06_Chapters/Chapter One - Notes\|Chapter One - Notes]]
 > - [[01_ACTIVE/Wake Novel/06_Chapters/Chapter Three\|Chapter Three]]
 > - [[01_ACTIVE/Wake Novel/06_Chapters/Chapter Two\|Chapter Two]]
+> - [[01_ACTIVE/Wake Novel/04_Research/2026-12-07_Wake-Physics-and-Routes/I_Loop-Network-and-Timelines\|I_Loop-Network-and-Timelines]]
 > - [[01_ACTIVE/Ixchel Novel\|Ixchel Novel]]
+> - [[01_ACTIVE/Wake Novel/04_Research/2026-12-07_Wake-Physics-and-Routes/J_Turn-Physics-and-Detection\|J_Turn-Physics-and-Detection]]
+> - [[01_ACTIVE/Wake Novel/04_Research/2026-12-07_Wake-Physics-and-Routes/K_Loop-Inference-and-Operations\|K_Loop-Inference-and-Operations]]
+> - [[01_ACTIVE/Wake Novel/04_Research/2026-12-07_Wake-Physics-and-Routes/L_Deep-Time-Loops\|L_Deep-Time-Loops]]
+> - [[01_ACTIVE/Wake Novel/04_Research/2026-12-07_Wake-Physics-and-Routes/M_Gardener-Purpose\|M_Gardener-Purpose]]
+> - [[01_ACTIVE/Wake Novel/04_Research/2026-12-07_Wake-Physics-and-Routes/N_HD-44821-Star-Profile\|N_HD-44821-Star-Profile]]
 > - [[01_ACTIVE/Novels\|Novels]]
+> - [[01_ACTIVE/Wake Novel/04_Research/2026-12-07_Wake-Physics-and-Routes/O_Imperial-Naming-Language-Sketch\|O_Imperial-Naming-Language-Sketch]]
 > - [[01_ACTIVE/Wake Novel/Wake Novel\|Wake Novel]]
 > - [[01_ACTIVE/Wake Novel/Wake-Novel_Lyra-Kade-Version\|Wake-Novel_Lyra-Kade-Version]]
 > 

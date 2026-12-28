@@ -67,19 +67,19 @@
 ---
 
 > [!abstract]+ Literature sources
->  - [[03-DATABANKS/Sources/Literature Sources/volodith1000HoursPrompt2025\|volodith1000HoursPrompt2025]]
+>  - [[03-DATABANKS/Sources/Literature Sources/maturanaAutopoiesisCognitionRealization1980\|maturanaAutopoiesisCognitionRealization1980]]
+> - [[03-DATABANKS/Sources/Literature Sources/bohmWholenessImplicateOrder2002\|bohmWholenessImplicateOrder2002]]
+> - [[03-DATABANKS/Sources/Literature Sources/volodith1000HoursPrompt2025\|volodith1000HoursPrompt2025]]
 > - [[03-DATABANKS/Sources/Literature Sources/hofstadterGodelEscherBach\|hofstadterGodelEscherBach]]
 > - [[03-DATABANKS/Sources/Literature Sources/heathConsciousnessPractice2025\|heathConsciousnessPractice2025]]
 > - [[03-DATABANKS/Sources/Literature Sources/@fuchsIntroductionQBismApplication2014\|@fuchsIntroductionQBismApplication2014]]
 > - [[03-DATABANKS/Sources/Literature Sources/leeDeltaLakeDefinitive\|leeDeltaLakeDefinitive]]
-> - [[03-DATABANKS/Sources/Literature Sources/maturanaAutopoiesisCognitionRealization1980\|maturanaAutopoiesisCognitionRealization1980]]
 > - [[03-DATABANKS/Sources/Literature Sources/newportSlowProductivityLost2024\|newportSlowProductivityLost2024]]
 > - [[03-DATABANKS/Sources/Literature Sources/popperObjectiveKnowledgeEvolutionary1995\|popperObjectiveKnowledgeEvolutionary1995]]
 > - [[03-DATABANKS/Sources/Literature Sources/spencer-brownLawsForm1994\|spencer-brownLawsForm1994]]
 > - [[03-DATABANKS/Sources/Literature Sources/vonnegut2022017\|vonnegut2022017]]
 > - [[03-DATABANKS/Sources/Literature Sources/woodillUnderstandingUnderstandingEssays2005\|woodillUnderstandingUnderstandingEssays2005]]
 > - [[03-DATABANKS/Sources/Literature Sources/batesonStepsEcologyMind1978\|batesonStepsEcologyMind1978]]
-> - [[03-DATABANKS/Sources/Literature Sources/bohmWholenessImplicateOrder2002\|bohmWholenessImplicateOrder2002]]
 > - [[03-DATABANKS/Sources/Literature Sources/deutschBeginningInfinityExplanations2012\|deutschBeginningInfinityExplanations2012]]
 > - [[03-DATABANKS/Sources/Literature Sources/ferryBriefHistoryThought2011\|ferryBriefHistoryThought2011]]
 > 

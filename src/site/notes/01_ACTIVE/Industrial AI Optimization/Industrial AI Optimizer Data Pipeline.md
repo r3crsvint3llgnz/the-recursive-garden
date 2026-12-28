@@ -32,7 +32,7 @@
 
 ### **4. Final Storage (The "Replica Store")**
 
-- **The Location:** **Amazon S3** (The "[[03-DATABANKS/Atoms/Medallion Architecture Layer - Silver\|Silver]]" or "[[03-DATABANKS/Atoms/Medallion Architecture Layer - Gold 1\|Gold]]" Layer).
+- **The Location:** **Amazon S3** (The "[[03-DATABANKS/Atoms/Medallion Architecture Layer - Silver\|Silver]]" or "[[03-DATABANKS/Atoms/Medallion Architecture Layer - Gold\|Gold]]" Layer).
 - **The Format:** **Delta Lake** or **[[Parquet\|Parquet]]**.
 - _Why:_ These formats are compressed and optimized for fast reading by machine learning models.
 - **The Role:** Automated by the pipeline.

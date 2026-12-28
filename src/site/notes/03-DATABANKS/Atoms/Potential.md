@@ -59,7 +59,7 @@ Potential is what exists before anything is ruled out.
 ## Sources (contextual anchors)
 
 - **Source:** Bohm, D. (2002). _Wholeness and the implicate order_ (Online-Ausg). Routledge.
-	  - **Key:** [[03-DATABANKS/Sources/Literature Sources/@bohmWholenessImplicateOrder2002a\|@bohmWholenessImplicateOrder2002a]]
+	  - **Key:** [[03-DATABANKS/Sources/Literature Sources/bohmWholenessImplicateOrder2002\|bohmWholenessImplicateOrder2002]]
 	  - **Use here:** Illustrative analogy for unpartitioned possibility without claiming physical identity.
 
 - **Source:** Rovelli, C. (2019). _The order of time_ (E. Segre & S. Carnell, Trans.; First Riverhead trade paperback edition). Riverhead Books.
