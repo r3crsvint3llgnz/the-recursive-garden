@@ -32,11 +32,8 @@
 ---
 
 > [!summary]+ Now Reading
->  |                                                                                                                           | Title                                                                  | Author                                               | Year |
-> | ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------- | ---- |
-> | <img src='https://covers.openlibrary.org/b/id/9343911-L.jpg' height='120' style='border-radius:6px;object-fit:contain'/>  | [[03-DATABANKS/Books/No-One-Gets-Out-Alive\|No-One-Gets-Out-Alive]] | [[03-DATABANKS/Authors/Adam-Nevill\|Adam Nevill]] | 2014 |
-> | <img src='https://covers.openlibrary.org/b/id/1000639-L.jpg' height='120' style='border-radius:6px;object-fit:contain'/>  | [[03-DATABANKS/Books/Permutation-City\|Permutation-City]]           | [[03-DATABANKS/Authors/Greg-Egan\|Greg Egan]]     | 1994 |
-> | <img src='https://covers.openlibrary.org/b/id/12384344-L.jpg' height='120' style='border-radius:6px;object-fit:contain'/> | [[03-DATABANKS/Books/Startide-Rising\|Startide-Rising]]             | [[03-DATABANKS/Authors/David-Brin\|David Brin]]   | 1983 |
+>  |  | Title | Author | Year |
+> |  | ----- | ------ | ---- |
 > 
 { .block-language-dataview}
  ---
