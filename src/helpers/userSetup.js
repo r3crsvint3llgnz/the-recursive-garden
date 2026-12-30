@@ -8,14 +8,17 @@ const { parse } = require("node-html-parser");
 // Strip those blocks from the source before rendering; the fix for the query itself is in the vault.
 const DATAVIEW_ERROR = /<pre class="dataview dataview-error">[\s\S]*?<\/pre>/g;
 
-// Published Dataview tables need two repairs before rendering:
+// Published Dataview tables need three repairs before rendering:
 // - A query with no results is published as a header row and a separator row only. markdown-it
 //   renders that as raw "| | Book | Author |" text, so it becomes a short "Nothing here yet." line.
 // - The plugin ends each query with a "{ .block-language-dataview}" line. When the note's next line
 //   is a "---" divider, the pair reads as a setext heading and renders an empty <h2>. There the
 //   line has no block to attach its class to, so it is dropped and the "---" stays a divider.
+// - A query that builds an <img> from a note with no cover publishes src='\-', a broken picture; the
+//   tag is dropped (anywhere outside fenced code), which leaves the cell empty.
 const EMPTY_TABLE = /^((?:>[ \t]?)*)([ \t]*)\|.*\|[ \t]*\n\1[ \t]*\|[ \t:|-]*-[ \t:|-]*\|[ \t]*(?:\n|(?![\s\S]))(?!\1[ \t]*\|)/gm;
 const DATAVIEW_ATTR_BEFORE_RULE = /^\{ ?\.block-language-dataview ?\}[ \t]*\n(?=[ \t]*-{3,}[ \t]*$)/gm;
+const PLACEHOLDER_IMG = /<img\b[^>]*\ssrc=(['"])\\?-?\1[^>]*>/gi;
 
 // Notes carry a hand-typed "🏠 Home · 📚 Reading Notes · …" link row (some without the emoji). The
 // site menu (components/user/filetree/afterTitle/rg-nav.njk) replaces it, so the row is dropped here
@@ -27,6 +30,7 @@ const FENCE = /^((?:>[ \t]?)*)[ \t]{0,3}(`{3,}|~{3,})(.*)$/;
 function repairTables(text) {
   return text
     .replace(NAV_ROW, "")
+    .replace(PLACEHOLDER_IMG, "")
     .replace(EMPTY_TABLE, (m, quote, indent) => `${quote}${indent}*Nothing here yet.*\n`) // indent keeps it in its list item
     .replace(DATAVIEW_ATTR_BEFORE_RULE, "\n");
 }

@@ -471,18 +471,22 @@ pre.dataview-error,
   top: 14px;
   right: 14px;
   z-index: 1001;
-  font-family: var(--rg-mono);
-  font-size: 12px;
-  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
   color: var(--rg-muted);
   background: var(--rg-bg) !important;
   border: 1px solid var(--rg-line-hi);
   border-radius: 0;
-  padding: 6px 9px;
+  padding: 0;
   cursor: pointer;
   box-shadow: none;
 }
 .rg-theme-toggle:hover { color: var(--rg-accent); border-color: var(--rg-accent-line); background: var(--rg-bg) !important; }
+html:not(.rg-light) .rg-theme-toggle .rg-moon,
+html.rg-light .rg-theme-toggle .rg-sun { display: none; }
 
 @media (max-width: 600px) {
   main.content p,
@@ -493,7 +497,7 @@ pre.dataview-error,
 /* pinned to the corner only where the right-hand panel leaves it room; narrower, it covered the
    note's text or the search button */
 @media (max-width: 1400.98px) {
-  .rg-theme-toggle { position: static; display: block; width: fit-content; margin: 0 0 0.8rem auto; }
+  .rg-theme-toggle { position: static; margin: 0 0 0.8rem auto; }
 }
 
 /* ---- review fixes (PR 150) ---- */
@@ -513,11 +517,18 @@ html.rg-light main.content pre code { background: transparent !important; }
 /* graph fits its column (the base sets a fixed 250px in a narrower sidebar) */
 body .sidebar .graph { width: 100%; max-width: 100%; overflow: hidden; }
 
-/* images never force sideways scrolling */
 /* images never force sideways scrolling; sizes set in the note (height="80", inline max-width) stand */
 main.content img { max-width: 100%; }
+/* a picture with a set height in a table keeps its whole shape; squeezed to the column, it lost its sides */
+main.content td img[height] { max-width: 240px; object-fit: contain !important; }  /* notes set object-fit inline */
+@media (max-width: 999.98px) {
+  main.content table:has(td img[height]) { display: block; overflow-x: auto; }
+}
 @media (max-width: 600px) {
   main.content img[style*="max-width"] { max-width: 100% !important; }  /* covers carry max-width:440px inline */
+  /* an unlabeled first column of pictures only repeats the title beside it, and left no room for the text. One that
+     also holds links or other markup stays; CSS can't see plain text */
+  main.content table:has(th:first-child:empty):has(td:first-child > img[height]):not(:has(td:first-child > :not(img))) :is(th, td):first-child { display: none; }
 }
 
 /* collapsed callouts are one line, not an empty box */
@@ -704,7 +715,9 @@ button.rg-menu-button {
 button.rg-menu-button:hover { color: var(--rg-accent); background: none; box-shadow: none; }
 .filetree-sidebar .home-link { display: none; }  /* the menu's first item is Home */
 .rg-nav a {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding: 5px 10px;
   font-size: 13px;
   color: var(--rg-text);
@@ -713,6 +726,8 @@ button.rg-menu-button:hover { color: var(--rg-accent); background: none; box-sha
 }
 .rg-nav a:hover { color: var(--rg-accent); }
 .rg-nav a[aria-current] { color: var(--rg-accent); border-left-color: var(--rg-accent); }
+.rg-nav .rg-icon { flex: none; width: 16px; height: 16px; color: var(--rg-muted); }
+.rg-nav a:is(:hover, [aria-current]) .rg-icon { color: inherit; }
 
 /* ---- home: featured panel (components/user/index/beforeContent/rg-featured.njk) ---- */
 main.content .rg-featured {

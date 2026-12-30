@@ -627,6 +627,30 @@ describe('rgDescription', () => {
   });
 });
 
+describe('tidyDataview: placeholder pictures', () => {
+  it('drops a picture whose address is only the placeholder for "no cover"', () => {
+    for (const img of ["<img src='\\-' height='80'/>", '<img src="-" height="80">', '<img height=80 src="">']) {
+      expect(tidyDataview(`> | ${img} | [[Library]] |`)).toBe('> |  | [[Library]] |');
+    }
+  });
+
+  it('keeps real pictures, and placeholder ones shown in a code block', () => {
+    const real = "| <img src='https://x.org/a-b.png' height='80'/> | <img src='-.png'/> | - |";
+    const code = "```\n<img src='-'/>\n```";
+    for (const src of [real, code]) expect(tidyDataview(src)).toBe(src);
+  });
+});
+
+describe('icon data', () => {
+  it('has an icon for every menu entry and for the light/dark button', async () => {
+    const { readFileSync } = await import('node:fs');
+    const data = (name) => JSON.parse(readFileSync(new URL(`../site/_data/${name}.json`, import.meta.url), 'utf8'));
+    const icons = data('rgIcons');
+    expect(data('rgNav').filter((item) => !icons[item.icon])).toEqual([]);
+    expect([icons.sun, icons.moon].every(Boolean)).toBe(true);
+  });
+});
+
 describe('tidyDataview', () => {
   it('replaces a header-only table inside a callout', () => {
     const src = '> [!tip]+ Ready to publish\n>  |  | Article | Status |\n> |  | ------- | ------ |\n> \n{ .block-language-dataview}\n';

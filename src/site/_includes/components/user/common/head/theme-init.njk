@@ -7,8 +7,8 @@
     root.classList.toggle('rg-light', light);
     var b = document.querySelector('.rg-theme-toggle');
     if (b) {
-      b.setAttribute('aria-pressed', light ? 'true' : 'false');
-      b.setAttribute('aria-label', 'light / dark theme, now ' + (light ? 'light' : 'dark'));
+      b.title = 'Switch to ' + (light ? 'dark' : 'light') + ' mode';
+      b.setAttribute('aria-label', b.title);
     }
   }
   function apply() { set(chosen ? chosen === 'light' : !!(mq && mq.matches)); }

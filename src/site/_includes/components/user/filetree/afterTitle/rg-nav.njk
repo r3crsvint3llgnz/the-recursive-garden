@@ -1,7 +1,8 @@
 {# Site menu, in the side panel above the folder tree (on phones, inside the menu). Edit _data/rgNav.json.
-   A page that isn't published is left out until it is, so the menu never links to a 404. #}
+   A page that isn't published is left out until it is, so the menu never links to a 404. "icon" is a name from _data/rgIcons.json. #}
+{%- from "components/user/common/rg-icon.njk" import rgIcon %}
 <ul class="rg-nav">
   {%- for item in rgNav | rgPublished(collections.note) %}
-  <li><a href="{{ item.url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+  <li><a href="{{ item.url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ rgIcon(rgIcons[item.icon]) }}{{ item.label }}</a></li>
   {%- endfor %}
 </ul>
