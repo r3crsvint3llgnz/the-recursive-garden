@@ -603,9 +603,9 @@ main.content .rg-banner .rg-banner-sub {
 }
 
 /* ---- section drawings (components/user/scenes/), in the banner and as thumbnails ----
-   Every scene uses the same few classes. Lines: g gray, d dim, w white, k and kk black, rbk the thick
-   white R books. Fills: f black (hides what is behind it), gf gray, wf white, of orange. Line widths are
-   in screen pixels, so a drawing stays crisp at any size. */
+   Every scene uses the same few classes. Lines: g gray, d dim, w white, k black, rbk the thick white
+   R books, rg-hot orange. Fills: f black (hides what is behind it), gf gray, wf white, of orange. Line
+   widths are in screen pixels, so a drawing stays crisp at any size; only the home tree's scale. */
 /* Hidden unless it has its black backing: link previews copy a page's content without these wrappers. */
 .rg-scene { display: none; }
 main.content :is(.rg-banner, .rg-thumb) .rg-scene { display: block; }
@@ -620,12 +620,16 @@ main.content :is(.rg-banner, .rg-thumb) .rg-scene { display: block; }
 .rg-scene .wf { fill: #ececee; stroke: none; }
 .rg-scene .of { fill: #ff6600; }
 .rg-scene .k { stroke: #000; stroke-width: calc(var(--rg-line-w) * 3); }
-.rg-scene .kk { stroke: #000; }
 .rg-scene .rbk { fill: #000; stroke: #ececee; stroke-width: calc(var(--rg-line-w) * 2); }
 .rg-scene .rg-beam { fill: rgba(255, 255, 255, 0.06); }
-.rg-scene :is(.ty, .rg-spin, .rg-bub circle) { transform-box: fill-box; }
+.rg-scene :is(.ty, .rg-spin, .rg-node, .rg-ship, .rg-star) { transform-box: fill-box; }
 .rg-scene .ty { transform-origin: left; }
-.rg-scene .rg-spin { transform-origin: center; }
+.rg-scene :is(.rg-spin, .rg-node, .rg-star) { transform-origin: center; }
+.rg-scene .rg-ship { transform-origin: bottom; }
+/* The home tree: branches taper (--w) and are drawn in order of depth (--d). Their widths scale with the
+   drawing, because browsers measure a non-scaling stroke's dashes in screen pixels and would misdraw them. */
+.rg-scene .rg-link { vector-effect: none; stroke-width: var(--w); }
+.rg-scene .rg-hot { stroke: #ff6600; }
 .rg-scene .rg-it { transform-box: fill-box; transform-origin: bottom; }
 
 main.content .rg-thumb { position: relative; display: block; width: 240px; padding: 10px 10px 9px; overflow: hidden; background: #000; }
@@ -843,14 +847,19 @@ main.content .rg-banner:has(+ .rg-featured) { margin-bottom: 1.4rem; }
   main.content :is(.rg-shelf a, a.rg-book):hover:not(:focus-visible) img { transform: translateY(-4px); }  /* the focus ring stays put */
 
   /* Banner scenes assemble themselves, then hold still: anything over five seconds would need a pause
-     button (WCAG 2.2.2). Pointing at an object makes it swell, and replays orbits, bubbles and drips. */
+     button (WCAG 2.2.2). Pointing at a standing object makes it swell; pointing at the scene
+     replays the orbits, the tree's growth, and the ship and waves. */
   .rg-banner .rg-it { animation: rg-rise 520ms cubic-bezier(0.2, 0.8, 0.3, 1) calc(var(--i) * 90ms) backwards; }
-  .rg-banner .rg-it.grow { animation: rg-grow 1.1s cubic-bezier(0.2, 0.8, 0.3, 1) calc(var(--i) * 160ms) backwards; }
   .rg-banner .rg-feed { animation: rg-feed 2.4s steps(6) 700ms backwards; }
   .rg-banner .ty { animation: rg-type 380ms steps(12) backwards; }
   .rg-banner .rg-spin { animation: rg-turn 4s ease-out 300ms backwards; }
-  .rg-banner .rg-bub circle { animation: rg-bubble 1.4s ease-out 600ms 3 backwards; }
-  .rg-banner .rg-drip { animation: rg-drip 700ms linear 1.2s 5; }
+  .rg-banner .rg-link { animation: rg-branch 520ms ease-out calc(var(--d) * 260ms) backwards; }
+  .rg-banner .rg-node { animation: rg-pop 420ms cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--d) * 260ms) backwards; }
+  .rg-banner .rg-star { animation: rg-pop 420ms cubic-bezier(0.3, 1.6, 0.5, 1) calc(900ms + var(--d) * 160ms) backwards; }
+  .rg-banner .rg-planet { animation: rg-rise 1.4s ease-out 600ms backwards; }
+  .rg-banner .rg-ship { animation: rg-sway 2.2s ease-in-out 2; }
+  .rg-banner .rg-sea > * { animation: rg-swell 2.2s ease-in-out 2; }
+  .rg-banner .rg-sea > :nth-child(even) { --rg-drift: -6px; }   /* neighboring waves move against each other */
   .rg-banner .rg-beam { animation: rg-lamp 700ms steps(1) 900ms backwards; }
   .rg-banner .ty:nth-child(2) { animation-delay: 700ms; }
   .rg-banner .ty:nth-child(3) { animation-delay: 1100ms; }
@@ -865,19 +874,27 @@ main.content .rg-banner:has(+ .rg-featured) { margin-bottom: 1.4rem; }
   .rg-banner .rg-it:hover { scale: 1.06; }
   /* the entrance stays listed first, so it neither restarts on hover nor replays when the mouse leaves */
   .rg-banner .rg-scene:hover .rg-spin { animation: rg-turn 4s ease-out 300ms backwards, rg-turn-again 4s ease-out; }
-  .rg-banner .rg-scene:hover .rg-bub circle { animation: rg-bubble 1.4s ease-out 600ms 3 backwards, rg-bubble-again 1.4s ease-out 3; }
-  .rg-banner .rg-scene:hover .rg-drip { animation: rg-drip 700ms linear 1.2s 5, rg-drip-again 700ms linear 5; }
+  .rg-banner .rg-scene:hover .rg-link { animation: rg-branch 520ms ease-out calc(var(--d) * 260ms) backwards, rg-branch-again 520ms ease-out calc(var(--d) * 260ms) backwards; }
+  .rg-banner .rg-scene:hover .rg-node { animation: rg-pop 420ms cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--d) * 260ms) backwards, rg-pop-again 420ms cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--d) * 260ms) backwards; }
+  .rg-banner .rg-scene:hover .rg-ship { animation: rg-sway 2.2s ease-in-out 2, rg-sway-again 2.2s ease-in-out 2; }
+  .rg-banner .rg-scene:hover .rg-sea > * { animation: rg-swell 2.2s ease-in-out 2, rg-swell-again 2.2s ease-in-out 2; }
+  main.content tr:hover .rg-thumb .rg-link { animation: rg-branch 420ms ease-out calc(var(--d) * 160ms) backwards; }
+  main.content tr:hover .rg-thumb .rg-node { animation: rg-pop 300ms ease-out calc(var(--d) * 160ms) backwards; }
+  main.content tr:hover .rg-thumb .rg-ship { animation: rg-sway 2.2s ease-in-out 2; }
   main.content tr:hover .rg-thumb .rg-it { animation: rg-hop 420ms ease calc(var(--i) * 45ms); }
 }
 @keyframes rg-rise { from { transform: translateY(40px); opacity: 0; } }
-@keyframes rg-grow { from { transform: scale(0.2); opacity: 0; } }
 @keyframes rg-feed { from { transform: translateY(150px); } }
 @keyframes rg-type { from { transform: scaleX(0); } }
 @keyframes rg-turn { from { transform: rotate(-180deg); } }
 @keyframes rg-turn-again { from { transform: rotate(-180deg); } }   /* same motion under a second name, for hover */
-@keyframes rg-bubble { from { transform: translateY(60px); opacity: 0; } 70% { opacity: 1; } }
-@keyframes rg-bubble-again { from { transform: translateY(60px); opacity: 0; } 70% { opacity: 1; } }
-@keyframes rg-drip { from { transform: translateY(-8px); } to { transform: translateY(14px); opacity: 0; } }
-@keyframes rg-drip-again { from { transform: translateY(-8px); } to { transform: translateY(14px); opacity: 0; } }
+@keyframes rg-branch { from { opacity: 0; stroke-dasharray: 1 1; stroke-dashoffset: 1; } 1% { opacity: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+@keyframes rg-branch-again { from { opacity: 0; stroke-dasharray: 1 1; stroke-dashoffset: 1; } 1% { opacity: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+@keyframes rg-pop { from { transform: scale(0); } }
+@keyframes rg-pop-again { from { transform: scale(0); } }
+@keyframes rg-sway { 25% { transform: rotate(-2.5deg); } 75% { transform: rotate(2.5deg); } }
+@keyframes rg-sway-again { 25% { transform: rotate(-2.5deg); } 75% { transform: rotate(2.5deg); } }
+@keyframes rg-swell { 25% { transform: translateX(calc(-1 * var(--rg-drift, 6px))); } 75% { transform: translateX(var(--rg-drift, 6px)); } }
+@keyframes rg-swell-again { 25% { transform: translateX(calc(-1 * var(--rg-drift, 6px))); } 75% { transform: translateX(var(--rg-drift, 6px)); } }
 @keyframes rg-lamp { 0%, 40%, 55% { opacity: 0; } 25%, 50%, 60% { opacity: 1; } }
 @keyframes rg-hop { 40% { transform: translateY(-22px); } }
