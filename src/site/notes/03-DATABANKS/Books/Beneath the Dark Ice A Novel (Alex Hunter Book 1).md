@@ -1,0 +1,13 @@
+---
+{"title":"Beneath the Dark Ice","author":"[[Greig-Beck|Greig Beck]]","isbn":"1429929308","isbn13":"9781429929301","publisher":"Macmillan + ORM","year":2010,"pages":321,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":3,"year_read":null,"format":null,"goodreads_rating":3.91,"goodreads_id":"7736474","categories":["Horror","Thriller"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/6736330-L.jpg","in_kindle":true,"in_audible":false,"in_library":false,"acquired":null,"series":"Alex Hunter","series_number":1,"first_published":null,"url":"https://openlibrary.org/works/OL15718775W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/beneath-the-dark-ice-a-novel-alex-hunter-book-1/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Beneath the Dark Ice","author":"[[03-DATABANKS/Authors/Greig-Beck|Greig Beck]]","isbn":"1429929308","isbn13":"9781429929301","publisher":"Macmillan + ORM","year":2010,"pages":321,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":3,"year_read":null,"format":null,"goodreads_rating":3.91,"goodreads_id":"7736474","categories":["Horror","Thriller"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/6736330-L.jpg","in_kindle":true,"in_audible":false,"in_library":false,"acquired":null,"series":"Alex Hunter","series_number":1,"first_published":null,"url":"https://openlibrary.org/works/OL15718775W","summary":null}}
+---
+
+# Beneath the Dark Ice
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/6736330-L.jpg" alt="Cover of Beneath the Dark Ice" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Greig Beck</span></p><p><strong>Series: </strong><span>Alex Hunter, book 1</span></p><p><strong>Published: </strong><span>2010</span></p><p><strong>Genre: </strong><span>Horror, Thriller</span></p><p><strong>Pages: </strong><span>321</span></p><p><strong>My rating: </strong><span>★★★ (3 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Greig-Beck\|Greig Beck]] (2010). *Beneath the Dark Ice*. Macmillan + ORM. https://openlibrary.org/works/OL15718775W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

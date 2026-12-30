@@ -1,0 +1,13 @@
+---
+{"title":"Infinite","author":"[[Jeremy-Robinson|Jeremy Robinson]]","isbn":null,"isbn13":"9781941539330","publisher":"Breakneck Media","year":2017,"pages":398,"status":"read","date_added":"2026-12-29","date_started":"2019-08-09","date_finished":"2019-08-13","my_rating":5,"year_read":2019,"format":["audio"],"goodreads_rating":null,"goodreads_id":null,"categories":["Science fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/8541527-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"Infinite","series_number":1,"first_published":null,"url":"https://openlibrary.org/works/OL19633641W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/infinite-jeremy-robinson/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Infinite","author":"[[Jeremy-Robinson|Jeremy Robinson]]","isbn":null,"isbn13":"9781941539330","publisher":"Breakneck Media","year":2017,"pages":398,"status":"read","date_added":"2026-12-29","date_started":"2019-08-09","date_finished":"2019-08-13","my_rating":5,"year_read":2019,"format":["audio"],"goodreads_rating":null,"goodreads_id":null,"categories":["Science fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/8541527-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"Infinite","series_number":1,"first_published":null,"url":"https://openlibrary.org/works/OL19633641W","summary":null}}
+---
+
+# Infinite
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/8541527-L.jpg" alt="Cover of Infinite" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Jeremy Robinson</span></p><p><strong>Series: </strong><span>Infinite, book 1</span></p><p><strong>Published: </strong><span>2017</span></p><p><strong>Genre: </strong><span>Science fiction</span></p><p><strong>Pages: </strong><span>398</span></p><p><strong>Started: </strong><span>August 9, 2019</span></p><p><strong>Finished: </strong><span>August 13, 2019</span></p><p><strong>Format: </strong><span>Audiobook</span></p><p><strong>My rating: </strong><span>★★★★★ (5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[Jeremy-Robinson\|Jeremy Robinson]] (2017). *Infinite*. Breakneck Media. https://openlibrary.org/works/OL19633641W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

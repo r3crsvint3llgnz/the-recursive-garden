@@ -1,0 +1,13 @@
+---
+{"title":"Caliban’s War","author":"[[James-SA-Corey|James S.A. Corey]]","isbn":"1841499900","isbn13":"9781841499901","publisher":"Orbit/Little, Brown Book Group","year":2012,"pages":624,"status":"read","date_added":"2015-02-04","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":4.39,"goodreads_id":"12591698","categories":["Science fiction"],"tags":["book","fiction","imaginary-wars-and-battles"],"cover":"https://covers.openlibrary.org/b/id/7992547-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"The Expanse","series_number":2,"first_published":null,"url":"https://openlibrary.org/works/OL16117275W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/calibans-war/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Caliban’s War","author":"[[03-DATABANKS/Authors/James-SA-Corey|James S.A. Corey]]","isbn":"1841499900","isbn13":"9781841499901","publisher":"Orbit/Little, Brown Book Group","year":2012,"pages":624,"status":"read","date_added":"2015-02-04","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":4.39,"goodreads_id":"12591698","categories":["Science fiction"],"tags":["book","fiction","imaginary-wars-and-battles"],"cover":"https://covers.openlibrary.org/b/id/7992547-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"The Expanse","series_number":2,"first_published":null,"url":"https://openlibrary.org/works/OL16117275W","summary":null}}
+---
+
+# Caliban’s War
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/7992547-L.jpg" alt="Cover of Caliban’s War" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>James S.A. Corey</span></p><p><strong>Series: </strong><span>The Expanse, book 2</span></p><p><strong>Published: </strong><span>2012</span></p><p><strong>Genre: </strong><span>Science fiction</span></p><p><strong>Pages: </strong><span>624</span></p><p><strong>My rating: </strong><span>★★★★★ (5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/James-SA-Corey\|James S.A. Corey]] (2012). *Caliban’s War*. Orbit/Little, Brown Book Group. https://openlibrary.org/works/OL16117275W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

@@ -1,0 +1,13 @@
+---
+{"title":"Final Theory","author":"[[Mark-Alpert|Mark Alpert]]","isbn":"1416572872","isbn13":"9781416572879","publisher":"Touchstone","year":2008,"pages":359,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":4,"year_read":null,"format":null,"goodreads_rating":3.4,"goodreads_id":"2301215","categories":["Science fiction","Thriller"],"tags":["book","fiction","physics-teachers"],"cover":"https://covers.openlibrary.org/b/id/6500775-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Final Theory","series_number":1,"first_published":null,"url":"https://openlibrary.org/works/OL9478523W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/final-theory/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Final Theory","author":"[[03-DATABANKS/Authors/Mark-Alpert|Mark Alpert]]","isbn":"1416572872","isbn13":"9781416572879","publisher":"Touchstone","year":2008,"pages":359,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":4,"year_read":null,"format":null,"goodreads_rating":3.4,"goodreads_id":"2301215","categories":["Science fiction","Thriller"],"tags":["book","fiction","physics-teachers"],"cover":"https://covers.openlibrary.org/b/id/6500775-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Final Theory","series_number":1,"first_published":null,"url":"https://openlibrary.org/works/OL9478523W","summary":null}}
+---
+
+# Final Theory
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/6500775-L.jpg" alt="Cover of Final Theory" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Mark Alpert</span></p><p><strong>Series: </strong><span>Final Theory, book 1</span></p><p><strong>Published: </strong><span>2008</span></p><p><strong>Genre: </strong><span>Science fiction, Thriller</span></p><p><strong>Pages: </strong><span>359</span></p><p><strong>My rating: </strong><span>★★★★ (4 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Mark-Alpert\|Mark Alpert]] (2008). *Final Theory*. Touchstone. https://openlibrary.org/works/OL9478523W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

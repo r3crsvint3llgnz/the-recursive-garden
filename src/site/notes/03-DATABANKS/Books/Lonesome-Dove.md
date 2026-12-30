@@ -1,0 +1,13 @@
+---
+{"title":"Lonesome Dove","author":"[[Larry-McMurtry|Larry McMurtry]]","isbn":"067168390X","isbn13":"9780671683900","publisher":"Pocket Books","year":1999,"pages":960,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":4.57,"goodreads_id":"256008","categories":["Historical fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/8376342-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Lonesome Dove","series_number":1,"first_published":1985,"url":"https://openlibrary.org/works/OL134601W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/lonesome-dove/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Lonesome Dove","author":"[[03-DATABANKS/Authors/Larry-McMurtry|Larry McMurtry]]","isbn":"067168390X","isbn13":"9780671683900","publisher":"Pocket Books","year":1999,"pages":960,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":4.57,"goodreads_id":"256008","categories":["Historical fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/8376342-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Lonesome Dove","series_number":1,"first_published":1985,"url":"https://openlibrary.org/works/OL134601W","summary":null}}
+---
+
+# Lonesome Dove
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/8376342-L.jpg" alt="Cover of Lonesome Dove" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Larry McMurtry</span></p><p><strong>Series: </strong><span>Lonesome Dove, book 1</span></p><p><strong>First published: </strong><span>1985</span></p><p><strong>Genre: </strong><span>Historical fiction</span></p><p><strong>Pages: </strong><span>960</span></p><p><strong>My rating: </strong><span>★★★★★ (5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Larry-McMurtry\|Larry McMurtry]] (1999). *Lonesome Dove*. Pocket Books. https://openlibrary.org/works/OL134601W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

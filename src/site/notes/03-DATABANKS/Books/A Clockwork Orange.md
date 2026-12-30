@@ -1,0 +1,13 @@
+---
+{"title":"A Clockwork Orange","author":"[[Anthony-Burgess|Anthony Burgess]]","isbn":"0141182601","isbn13":"9780141182605","publisher":"W. W. Norton & Company","year":1986,"pages":192,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":4,"year_read":null,"format":null,"goodreads_rating":4,"goodreads_id":"227463","categories":["Science fiction","Classics"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/14346710-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":null,"series_number":null,"first_published":1962,"url":"https://openlibrary.org/works/OL261794W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/a-clockwork-orange/","dgPassFrontmatter":true,"dg-note-properties":{"title":"A Clockwork Orange","author":"[[03-DATABANKS/Authors/Anthony-Burgess|Anthony Burgess]]","isbn":"0141182601","isbn13":"9780141182605","publisher":"W. W. Norton & Company","year":1986,"pages":192,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":4,"year_read":null,"format":null,"goodreads_rating":4,"goodreads_id":"227463","categories":["Science fiction","Classics"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/14346710-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":null,"series_number":null,"first_published":1962,"url":"https://openlibrary.org/works/OL261794W","summary":null}}
+---
+
+# A Clockwork Orange
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/14346710-L.jpg" alt="Cover of A Clockwork Orange" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Anthony Burgess</span></p><p><strong>First published: </strong><span>1962</span></p><p><strong>Genre: </strong><span>Science fiction, Classics</span></p><p><strong>Pages: </strong><span>192</span></p><p><strong>My rating: </strong><span>★★★★ (4 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Anthony-Burgess\|Anthony Burgess]] (1986). *A Clockwork Orange*. W. W. Norton & Company. https://openlibrary.org/works/OL261794W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

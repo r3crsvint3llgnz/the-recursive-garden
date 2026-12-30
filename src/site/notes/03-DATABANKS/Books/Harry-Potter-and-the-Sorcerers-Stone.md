@@ -1,0 +1,13 @@
+---
+{"title":"Harry Potter and the Sorcerer's Stone","author":"[[JK-Rowling|J.K. Rowling]]","isbn":"0439554934","isbn13":"9780439554930","publisher":"Scholastic Inc","year":2003,"pages":309,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":3,"year_read":null,"format":null,"goodreads_rating":4.47,"goodreads_id":"3","categories":["Fantasy"],"tags":["book","fiction","england"],"cover":"https://covers.openlibrary.org/b/id/15235364-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Harry Potter","series_number":1,"first_published":1997,"url":null,"dg-publish":true,"summary":null,"permalink":"/03-databanks/books/harry-potter-and-the-sorcerers-stone/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Harry Potter and the Sorcerer's Stone","author":"[[03-DATABANKS/Authors/JK-Rowling|J.K. Rowling]]","isbn":"0439554934","isbn13":"9780439554930","publisher":"Scholastic Inc","year":2003,"pages":309,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":3,"year_read":null,"format":null,"goodreads_rating":4.47,"goodreads_id":"3","categories":["Fantasy"],"tags":["book","fiction","england"],"cover":"https://covers.openlibrary.org/b/id/15235364-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Harry Potter","series_number":1,"first_published":1997,"url":null,"summary":null}}
+---
+
+# Harry Potter and the Sorcerer's Stone
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/15235364-L.jpg" alt="Cover of Harry Potter and the Sorcerer's Stone" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>J.K. Rowling</span></p><p><strong>Series: </strong><span>Harry Potter, book 1</span></p><p><strong>First published: </strong><span>1997</span></p><p><strong>Genre: </strong><span>Fantasy</span></p><p><strong>Pages: </strong><span>309</span></p><p><strong>My rating: </strong><span>★★★ (3 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/JK-Rowling\|J.K. Rowling]] (2003). *Harry Potter and the Sorcerer's Stone*. Scholastic Inc.
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

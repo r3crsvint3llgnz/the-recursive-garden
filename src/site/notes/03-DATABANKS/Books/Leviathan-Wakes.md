@@ -1,0 +1,13 @@
+---
+{"title":"Leviathan Wakes","author":"[[James-SA-Corey|James S.A. Corey]]","isbn":"1841499889","isbn13":"9781841499888","publisher":"Orbit","year":2011,"pages":561,"status":"read","date_added":"2015-02-04","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":4.31,"goodreads_id":"8855321","categories":["Science fiction"],"tags":["book","fiction","interplanetary-voyages"],"cover":"https://covers.openlibrary.org/b/id/8536288-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"The Expanse","series_number":1,"first_published":null,"url":"https://openlibrary.org/works/OL16114008W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/leviathan-wakes/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Leviathan Wakes","author":"[[03-DATABANKS/Authors/James-SA-Corey|James S.A. Corey]]","isbn":"1841499889","isbn13":"9781841499888","publisher":"Orbit","year":2011,"pages":561,"status":"read","date_added":"2015-02-04","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":4.31,"goodreads_id":"8855321","categories":["Science fiction"],"tags":["book","fiction","interplanetary-voyages"],"cover":"https://covers.openlibrary.org/b/id/8536288-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"The Expanse","series_number":1,"first_published":null,"url":"https://openlibrary.org/works/OL16114008W","summary":null}}
+---
+
+# Leviathan Wakes
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/8536288-L.jpg" alt="Cover of Leviathan Wakes" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>James S.A. Corey</span></p><p><strong>Series: </strong><span>The Expanse, book 1</span></p><p><strong>Published: </strong><span>2011</span></p><p><strong>Genre: </strong><span>Science fiction</span></p><p><strong>Pages: </strong><span>561</span></p><p><strong>My rating: </strong><span>★★★★★ (5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/James-SA-Corey\|James S.A. Corey]] (2011). *Leviathan Wakes*. Orbit. https://openlibrary.org/works/OL16114008W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

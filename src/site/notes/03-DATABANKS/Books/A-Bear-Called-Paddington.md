@@ -1,0 +1,13 @@
+---
+{"title":"A Bear Called Paddington","author":"[[Michael-Bond|Michael Bond]]","isbn":"0007174160","isbn13":"9780007174164","publisher":"Harpercollins Childs","year":2003,"pages":159,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":4,"year_read":null,"format":null,"goodreads_rating":4.24,"goodreads_id":"160629","categories":["Children's fiction"],"tags":["book","fiction","juvenile-fiction"],"cover":"https://covers.openlibrary.org/b/id/12118-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Paddington","series_number":1,"first_published":1958,"url":"https://openlibrary.org/works/OL10490647W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/a-bear-called-paddington/","dgPassFrontmatter":true,"dg-note-properties":{"title":"A Bear Called Paddington","author":"[[03-DATABANKS/Authors/Michael-Bond|Michael Bond]]","isbn":"0007174160","isbn13":"9780007174164","publisher":"Harpercollins Childs","year":2003,"pages":159,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":4,"year_read":null,"format":null,"goodreads_rating":4.24,"goodreads_id":"160629","categories":["Children's fiction"],"tags":["book","fiction","juvenile-fiction"],"cover":"https://covers.openlibrary.org/b/id/12118-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Paddington","series_number":1,"first_published":1958,"url":"https://openlibrary.org/works/OL10490647W","summary":null}}
+---
+
+# A Bear Called Paddington
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/12118-L.jpg" alt="Cover of A Bear Called Paddington" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Michael Bond</span></p><p><strong>Series: </strong><span>Paddington, book 1</span></p><p><strong>First published: </strong><span>1958</span></p><p><strong>Genre: </strong><span>Children's fiction</span></p><p><strong>Pages: </strong><span>159</span></p><p><strong>My rating: </strong><span>★★★★ (4 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Michael-Bond\|Michael Bond]] (2003). *A Bear Called Paddington*. Harpercollins Childs. https://openlibrary.org/works/OL10490647W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

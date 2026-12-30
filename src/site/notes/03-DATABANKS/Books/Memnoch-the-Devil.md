@@ -1,0 +1,13 @@
+---
+{"title":"Memnoch the Devil","author":"[[Anne-Rice|Anne Rice]]","isbn":"096319254X","isbn13":"9780963192547","publisher":"B E Trice Pub","year":1999,"pages":354,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":4.5,"year_read":null,"format":null,"goodreads_rating":3.76,"goodreads_id":"31338","categories":["Horror"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/9255819-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"The Vampire Chronicles","series_number":5,"first_published":1995,"url":"https://openlibrary.org/works/OL26236136W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/memnoch-the-devil/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Memnoch the Devil","author":"[[03-DATABANKS/Authors/Anne-Rice|Anne Rice]]","isbn":"096319254X","isbn13":"9780963192547","publisher":"B E Trice Pub","year":1999,"pages":354,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":4.5,"year_read":null,"format":null,"goodreads_rating":3.76,"goodreads_id":"31338","categories":["Horror"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/9255819-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"The Vampire Chronicles","series_number":5,"first_published":1995,"url":"https://openlibrary.org/works/OL26236136W","summary":null}}
+---
+
+# Memnoch the Devil
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/9255819-L.jpg" alt="Cover of Memnoch the Devil" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Anne Rice</span></p><p><strong>Series: </strong><span>The Vampire Chronicles, book 5</span></p><p><strong>First published: </strong><span>1995</span></p><p><strong>Genre: </strong><span>Horror</span></p><p><strong>Pages: </strong><span>354</span></p><p><strong>My rating: </strong><span>★★★★½ (4.5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Anne-Rice\|Anne Rice]] (1999). *Memnoch the Devil*. B E Trice Pub. https://openlibrary.org/works/OL26236136W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

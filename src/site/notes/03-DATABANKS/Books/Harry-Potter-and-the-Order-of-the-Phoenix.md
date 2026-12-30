@@ -1,0 +1,13 @@
+---
+{"title":"Harry Potter and the Order of the Phoenix","author":"[[JK-Rowling|J.K. Rowling]]","isbn":null,"isbn13":null,"publisher":"Scholastic Inc.","year":2004,"pages":870,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":3,"year_read":null,"format":null,"goodreads_rating":4.5,"goodreads_id":"2","categories":["Fantasy"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/15158666-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Harry Potter","series_number":5,"first_published":2003,"url":"https://openlibrary.org/works/OL82548W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/harry-potter-and-the-order-of-the-phoenix/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Harry Potter and the Order of the Phoenix","author":"[[03-DATABANKS/Authors/JK-Rowling|J.K. Rowling]]","isbn":null,"isbn13":null,"publisher":"Scholastic Inc.","year":2004,"pages":870,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":3,"year_read":null,"format":null,"goodreads_rating":4.5,"goodreads_id":"2","categories":["Fantasy"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/15158666-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Harry Potter","series_number":5,"first_published":2003,"url":"https://openlibrary.org/works/OL82548W","summary":null}}
+---
+
+# Harry Potter and the Order of the Phoenix
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/15158666-L.jpg" alt="Cover of Harry Potter and the Order of the Phoenix" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>J.K. Rowling</span></p><p><strong>Series: </strong><span>Harry Potter, book 5</span></p><p><strong>First published: </strong><span>2003</span></p><p><strong>Genre: </strong><span>Fantasy</span></p><p><strong>Pages: </strong><span>870</span></p><p><strong>My rating: </strong><span>★★★ (3 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/JK-Rowling\|J.K. Rowling]] (2004). *Harry Potter and the Order of the Phoenix*. Scholastic Inc.. https://openlibrary.org/works/OL82548W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

@@ -1,0 +1,13 @@
+---
+{"title":"Harry Potter and the Deathly Hallows","author":"[[JK-Rowling|J.K. Rowling]]","isbn":"1606868829","isbn13":"9781606868829","publisher":"Arthur A. Levine Books","year":2007,"pages":759,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":3,"year_read":null,"format":null,"goodreads_rating":4.62,"goodreads_id":"136251","categories":["Fantasy"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/15156458-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Harry Potter","series_number":7,"first_published":null,"url":"https://openlibrary.org/works/OL82586W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/harry-potter-and-the-deathly-hallows/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Harry Potter and the Deathly Hallows","author":"[[03-DATABANKS/Authors/JK-Rowling|J.K. Rowling]]","isbn":"1606868829","isbn13":"9781606868829","publisher":"Arthur A. Levine Books","year":2007,"pages":759,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":3,"year_read":null,"format":null,"goodreads_rating":4.62,"goodreads_id":"136251","categories":["Fantasy"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/15156458-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Harry Potter","series_number":7,"first_published":null,"url":"https://openlibrary.org/works/OL82586W","summary":null}}
+---
+
+# Harry Potter and the Deathly Hallows
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/15156458-L.jpg" alt="Cover of Harry Potter and the Deathly Hallows" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>J.K. Rowling</span></p><p><strong>Series: </strong><span>Harry Potter, book 7</span></p><p><strong>Published: </strong><span>2007</span></p><p><strong>Genre: </strong><span>Fantasy</span></p><p><strong>Pages: </strong><span>759</span></p><p><strong>My rating: </strong><span>★★★ (3 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/JK-Rowling\|J.K. Rowling]] (2007). *Harry Potter and the Deathly Hallows*. Arthur A. Levine Books. https://openlibrary.org/works/OL82586W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

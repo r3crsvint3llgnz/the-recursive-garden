@@ -1,0 +1,13 @@
+---
+{"title":"Gone with the Wind","author":"[[Margaret-Mitchell|Margaret Mitchell]]","isbn":"0446365386","isbn13":"9780446365383","publisher":"Warner Books","year":1993,"pages":1037,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":4.31,"goodreads_id":"18405","categories":["Historical fiction"],"tags":["book","fiction","georgia"],"cover":"https://covers.openlibrary.org/b/id/285397-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":null,"series_number":null,"first_published":1936,"url":"https://openlibrary.org/works/OL267933W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/gone-with-the-wind/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Gone with the Wind","author":"[[03-DATABANKS/Authors/Margaret-Mitchell|Margaret Mitchell]]","isbn":"0446365386","isbn13":"9780446365383","publisher":"Warner Books","year":1993,"pages":1037,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":4.31,"goodreads_id":"18405","categories":["Historical fiction"],"tags":["book","fiction","georgia"],"cover":"https://covers.openlibrary.org/b/id/285397-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":null,"series_number":null,"first_published":1936,"url":"https://openlibrary.org/works/OL267933W","summary":null}}
+---
+
+# Gone with the Wind
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/285397-L.jpg" alt="Cover of Gone with the Wind" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Margaret Mitchell</span></p><p><strong>First published: </strong><span>1936</span></p><p><strong>Genre: </strong><span>Historical fiction</span></p><p><strong>Pages: </strong><span>1037</span></p><p><strong>My rating: </strong><span>★★★★★ (5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Margaret-Mitchell\|Margaret Mitchell]] (1993). *Gone with the Wind*. Warner Books. https://openlibrary.org/works/OL267933W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

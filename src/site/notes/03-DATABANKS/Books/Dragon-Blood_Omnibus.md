@@ -1,0 +1,13 @@
+---
+{"title":"Dragon Blood Omnibus","author":"[[Lindsay-Buroker|Lindsay Buroker]]","isbn":null,"isbn13":null,"publisher":null,"year":2014,"pages":null,"status":"read","date_added":"2026-12-29","date_started":"2021-05-07","date_finished":"2021-05-19","my_rating":4,"year_read":2021,"format":["audio"],"goodreads_rating":null,"goodreads_id":null,"categories":["Fantasy"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/14828736-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"Dragon Blood","series_number":1,"first_published":null,"url":"https://openlibrary.org/works/OL41941563W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/dragon-blood-omnibus/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Dragon Blood Omnibus","author":"[[Lindsay-Buroker|Lindsay Buroker]]","isbn":null,"isbn13":null,"publisher":null,"year":2014,"pages":null,"status":"read","date_added":"2026-12-29","date_started":"2021-05-07","date_finished":"2021-05-19","my_rating":4,"year_read":2021,"format":["audio"],"goodreads_rating":null,"goodreads_id":null,"categories":["Fantasy"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/14828736-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"Dragon Blood","series_number":1,"first_published":null,"url":"https://openlibrary.org/works/OL41941563W","summary":null}}
+---
+
+# Dragon Blood Omnibus
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/14828736-L.jpg" alt="Cover of Dragon Blood Omnibus" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Lindsay Buroker</span></p><p><strong>Series: </strong><span>Dragon Blood, book 1</span></p><p><strong>Published: </strong><span>2014</span></p><p><strong>Genre: </strong><span>Fantasy</span></p><p><strong>Started: </strong><span>May 7, 2021</span></p><p><strong>Finished: </strong><span>May 19, 2021</span></p><p><strong>Format: </strong><span>Audiobook</span></p><p><strong>My rating: </strong><span>★★★★ (4 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[Lindsay-Buroker\|Lindsay Buroker]] (2014). *Dragon Blood Omnibus*. https://openlibrary.org/works/OL41941563W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

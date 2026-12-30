@@ -1,0 +1,13 @@
+---
+{"title":"Dragonflight","author":"[[Anne-McCaffrey|Anne McCaffrey]]","isbn":"0345484266","isbn13":"9780345484260","publisher":"Del Rey","year":2005,"pages":299,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":4.08,"goodreads_id":"61975","categories":["Science fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/14821636-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Dragonriders of Pern","series_number":1,"first_published":1968,"url":"https://openlibrary.org/works/OL73387W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/dragonflight/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Dragonflight","author":"[[03-DATABANKS/Authors/Anne-McCaffrey|Anne McCaffrey]]","isbn":"0345484266","isbn13":"9780345484260","publisher":"Del Rey","year":2005,"pages":299,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":4.08,"goodreads_id":"61975","categories":["Science fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/14821636-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Dragonriders of Pern","series_number":1,"first_published":1968,"url":"https://openlibrary.org/works/OL73387W","summary":null}}
+---
+
+# Dragonflight
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/14821636-L.jpg" alt="Cover of Dragonflight" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Anne McCaffrey</span></p><p><strong>Series: </strong><span>Dragonriders of Pern, book 1</span></p><p><strong>First published: </strong><span>1968</span></p><p><strong>Genre: </strong><span>Science fiction</span></p><p><strong>Pages: </strong><span>299</span></p><p><strong>My rating: </strong><span>★★★★★ (5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Anne-McCaffrey\|Anne McCaffrey]] (2005). *Dragonflight*. Del Rey. https://openlibrary.org/works/OL73387W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

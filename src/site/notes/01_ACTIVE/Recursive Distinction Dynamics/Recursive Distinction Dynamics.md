@@ -39,13 +39,13 @@
 > [!example]+ Latest Changes
 >  | Note                                                                                                                                                                                     | status       | Updated    |
 > | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ---------- |
+> | [[01_ACTIVE/Recursive Distinction Dynamics/Recursive Distinction Dynamics\|Recursive Distinction Dynamics]]                                                                           | Active       | 2026-12-30 |
 > | [[03-DATABANKS/Molecules/Qualia and Recursion\|Qualia and Recursion]]                                                                                                                 | draft        | 2026-12-06 |
 > | [[03-DATABANKS/Atoms/Potential\|Potential]]                                                                                                                                           | draft        | 2026-12-06 |
 > | [[03-DATABANKS/Atoms/Recursion\|Recursion]]                                                                                                                                           | draft        | 2026-12-06 |
 > | [[03-DATABANKS/Atoms/Distinction\|Distinction]]                                                                                                                                       | draft        | 2026-12-06 |
 > | [[03-DATABANKS/Molecules/What is Reality under RDD\|What is Reality under RDD]]                                                                                                       | intermediate | 2026-11-16 |
 > | [[03-DATABANKS/Molecules/Qualia\|Qualia]]                                                                                                                                             | intermediate | 2026-11-16 |
-> | [[01_ACTIVE/Recursive Distinction Dynamics/Recursive Distinction Dynamics\|Recursive Distinction Dynamics]]                                                                           | Active       | 2026-11-16 |
 > | [[01_ACTIVE/Recursive Distinction Dynamics/Experiments/Coarse graining erases distinctions\|Coarse graining erases distinctions]]                                                     | draft        | 2026-07-26 |
 > | [[01_ACTIVE/Recursive Distinction Dynamics/Experiments/Readout-induced decay of records\|Readout-induced decay of records]]                                                           | draft        | 2026-07-26 |
 > | [[01_ACTIVE/Recursive Distinction Dynamics/Experiments/Bistable potential and Kramers escape\|Bistable potential and Kramers escape]]                                                 | draft        | 2026-07-26 |
@@ -111,53 +111,17 @@
 
 { .block-language-dataview}
 
-## Tasks
-
-# [[01_ACTIVE/Recursive Distinction Dynamics/Reviews/2026-11-16_Adversarial-Review/2026-11-16_Review-Order\|2026-11-16_Review-Order]]
-
-    - [ ] [[01_ACTIVE/Recursive Distinction Dynamics/Reviews/2026-11-16_Adversarial-Review/2026-11-16_RDD-Claiborne-Provenance\|2026-11-16_RDD-Claiborne-Provenance]]: timeline, what is yours, what came via AI, open questions only you can answer
-    - [ ] [[01_ACTIVE/Recursive Distinction Dynamics/Reviews/2026-11-16_Adversarial-Review/2026-11-16_Claiborne-Preprints_Reading-Notes\|2026-11-16_Claiborne-Preprints_Reading-Notes]]: one correction from the provenance writer. The 2025-06-28 citation was in pasted AI text, not the assistant's reply.
-    - [ ] [[03-DATABANKS/Molecules/rdd-vs-claiborne-rdt\|rdd-vs-claiborne-rdt]], [[03-DATABANKS/Molecules/rdd-revision-history\|rdd-revision-history]], [[03-DATABANKS/Molecules/rdd-lineage-and-prior-art\|rdd-lineage-and-prior-art]]
-    - [ ] [[01_ACTIVE/Recursive Distinction Dynamics/Recursive Distinction Dynamics\|Recursive Distinction Dynamics]] (Hub): subtitle wording is still a working draft
-    - [ ] [[03-DATABANKS/Molecules/Qualia\|Qualia]]
-    - [ ] [[03-DATABANKS/Molecules/What is Reality under RDD\|What is Reality under RDD]]: conflicts with the Existence draft on whether mathematical objects exist (see §4)
-    - [ ] M1 [[03-DATABANKS/Molecules/symmetry-to-asymmetry-under-rdd\|symmetry-to-asymmetry-under-rdd]]
-    - [ ] M2 [[03-DATABANKS/Molecules/energy-from-distinction\|energy-from-distinction]]
-    - [ ] M4 [[03-DATABANKS/Molecules/bit-genesis-thermodynamic-cost\|bit-genesis-thermodynamic-cost]] and the experiment note [[01_ACTIVE/Recursive Distinction Dynamics/Experiments/distinction-genesis-and-persistence-cost\|distinction-genesis-and-persistence-cost]]
-    - [ ] M3 [[03-DATABANKS/Molecules/rdd-cosmology-hypotheses\|rdd-cosmology-hypotheses]]: **its kill condition triggered** (D3 filed as physics-context). Retire it or park it?
-    - [ ] Revised in place: [[03-DATABANKS/Molecules/rdd-and-machine-consciousness\|rdd-and-machine-consciousness]], [[03-DATABANKS/Molecules/rdd-gravity-as-recursive-field\|rdd-gravity-as-recursive-field]], [[03-DATABANKS/Molecules/from-first-cut-to-conscious-now\|from-first-cut-to-conscious-now]], [[03-DATABANKS/Molecules/distinction-pipeline\|distinction-pipeline]], [[03-DATABANKS/Molecules/adaptation-as-recursive-bayesian-updating\|adaptation-as-recursive-bayesian-updating]] (needs your voice), [[03-DATABANKS/Atoms/group-level-distinction-dynamics\|group-level-distinction-dynamics]]
-    - [ ] New: [[03-DATABANKS/Atoms/record-conditioned-update\|record-conditioned-update]], [[03-DATABANKS/Atoms/meta-distinction-recursion\|meta-distinction-recursion]], [[03-DATABANKS/Atoms/boundary-as-proto-perspective\|boundary-as-proto-perspective]], [[03-DATABANKS/Atoms/frame-tick-as-new-record\|frame-tick-as-new-record]], [[03-DATABANKS/Atoms/identity-as-record-graph-continuity\|identity-as-record-graph-continuity]], [[03-DATABANKS/Atoms/generative-vs-compositional-distinction\|generative-vs-compositional-distinction]]
-    - [ ] Added later: D2 now has a "Free in work, not lossless" section; new hypothesis [[03-DATABANKS/Atoms/persistence-requires-substrate-and-decoder\|persistence-requires-substrate-and-decoder]] (software entropy as decoder drift)
-    - [ ] Full list: [[99_META/MOCs/RDD-MOC\|RDD-MOC]] reading order
-    - [ ] Publish the new notes (which ones, and when)
-    - [ ] Swap in each staged draft (per file)
-    - [ ] Merge [[03-DATABANKS/Atoms/persistence-as-asymmetric-response\|persistence-as-asymmetric-response]] into Persistent Distinction (absorbed in the draft; not yet archived)
-    - [ ] Rename `Recursion in RDD: Mechanisms and Implications` (the ":" is invalid)
-    - [ ] Subtitle wording ("What it costs to make a difference last")
-    - [ ] Mathematical objects under the Eleatic criterion (Existence draft vs What is Reality)
-    - [ ] Gravity molecule vs Persistence Bias conflict
-    - [ ] M3: retire or park
-    - [ ] Auto Note Mover rule: leave it (drafts are retagged) or exclude the Drafts folder (plugin config change)
-    - [ ] Separate your words from the AI scaffolding in `LLMs do make distinctions.md` and `First Distinction → First Perspective.md`
-    - [ ] Ghost-link policy: `01_ACTIVE/Digital Garden/Decide-Ghost-Link-Policy-For-Atoms-And-Molecules.md`
-    - [ ] Zotero fixes: `ladymanEveryThingMust2009` → 2007, `uexkullForayWorldsAnimals1934` → 2010 [1934], Bohm duplicate, Maturana duplicated author
-    - [ ] M1 extended: [[03-DATABANKS/Atoms/nothing-is-unstable\|nothing-is-unstable]], [[03-DATABANKS/Atoms/permanent-symmetry-breaking-requires-infinite-limit\|permanent-symmetry-breaking-requires-infinite-limit]], [[03-DATABANKS/Atoms/first-distinction-is-first-irreversible-event\|first-distinction-is-first-irreversible-event]]. **Decide the warning callout in [[03-DATABANKS/Molecules/symmetry-to-asymmetry-under-rdd\|symmetry-to-asymmetry-under-rdd]]**: is the "nothing" axiom zero with a dynamics, or absolute nothing?
-    - [ ] New molecule [[03-DATABANKS/Molecules/potential-at-the-boundary-cosmology\|potential-at-the-boundary-cosmology]] (7 atoms). Independent of M3.
-    - [ ] New molecule [[03-DATABANKS/Molecules/distinction-potential-ethic\|distinction-potential-ethic]] (4 atoms). Five decisions are listed in its body.
-
-{ .block-language-dataview}
-
 ## Changelog
 
 | Changed                                                                                                                                                                                  | When             |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| [[01_ACTIVE/Recursive Distinction Dynamics/Recursive Distinction Dynamics\|Recursive Distinction Dynamics]]                                                                           | 2026-12-30 13:57 |
 | [[03-DATABANKS/Molecules/Qualia and Recursion\|Qualia and Recursion]]                                                                                                                 | 2026-12-06 20:47 |
 | [[03-DATABANKS/Atoms/Potential\|Potential]]                                                                                                                                           | 2026-12-06 20:47 |
 | [[03-DATABANKS/Atoms/Recursion\|Recursion]]                                                                                                                                           | 2026-12-06 14:47 |
 | [[03-DATABANKS/Atoms/Distinction\|Distinction]]                                                                                                                                       | 2026-12-06 13:26 |
 | [[03-DATABANKS/Molecules/What is Reality under RDD\|What is Reality under RDD]]                                                                                                       | 2026-11-16 22:17 |
 | [[03-DATABANKS/Molecules/Qualia\|Qualia]]                                                                                                                                             | 2026-11-16 22:16 |
-| [[01_ACTIVE/Recursive Distinction Dynamics/Recursive Distinction Dynamics\|Recursive Distinction Dynamics]]                                                                           | 2026-11-16 22:14 |
 | [[01_ACTIVE/Recursive Distinction Dynamics/Experiments/Coarse graining erases distinctions\|Coarse graining erases distinctions]]                                                     | 2026-07-26 18:00 |
 | [[01_ACTIVE/Recursive Distinction Dynamics/Experiments/Readout-induced decay of records\|Readout-induced decay of records]]                                                           | 2026-07-26 18:00 |
 | [[01_ACTIVE/Recursive Distinction Dynamics/Experiments/Bistable potential and Kramers escape\|Bistable potential and Kramers escape]]                                                 | 2026-07-26 18:00 |

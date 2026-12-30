@@ -1,0 +1,13 @@
+---
+{"title":"Hamlet","author":"[[William-Shakespeare|William Shakespeare]]","isbn":"0521618746","isbn13":"9780521618748","publisher":"Cambridge University Press","year":2005,"pages":289,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":4,"year_read":null,"format":null,"goodreads_rating":4.03,"goodreads_id":"1420","categories":["Drama","Classics"],"tags":["book","fiction","juvenile-nonfiction"],"cover":"https://covers.openlibrary.org/b/id/349855-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":null,"series_number":null,"first_published":1603,"url":"https://openlibrary.org/works/OL9170454W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/hamlet/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Hamlet","author":"[[03-DATABANKS/Authors/William-Shakespeare|William Shakespeare]]","isbn":"0521618746","isbn13":"9780521618748","publisher":"Cambridge University Press","year":2005,"pages":289,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":4,"year_read":null,"format":null,"goodreads_rating":4.03,"goodreads_id":"1420","categories":["Drama","Classics"],"tags":["book","fiction","juvenile-nonfiction"],"cover":"https://covers.openlibrary.org/b/id/349855-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":null,"series_number":null,"first_published":1603,"url":"https://openlibrary.org/works/OL9170454W","summary":null}}
+---
+
+# Hamlet
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/349855-L.jpg" alt="Cover of Hamlet" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>William Shakespeare</span></p><p><strong>First published: </strong><span>1603</span></p><p><strong>Genre: </strong><span>Drama, Classics</span></p><p><strong>Pages: </strong><span>289</span></p><p><strong>My rating: </strong><span>★★★★ (4 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/William-Shakespeare\|William Shakespeare]] (2005). *Hamlet*. Cambridge University Press. https://openlibrary.org/works/OL9170454W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

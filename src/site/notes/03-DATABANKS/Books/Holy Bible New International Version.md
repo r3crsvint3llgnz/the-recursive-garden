@@ -1,0 +1,13 @@
+---
+{"title":"Holy Bible: New International Version","author":"[[Anonymous]]","isbn":"0310902711","isbn13":"9780310902713","publisher":"Zondervan Publishing","year":1985,"pages":1213,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":4.63,"goodreads_id":"280111","categories":["Religion"],"tags":["book","nonfiction","bibles"],"cover":"http://books.google.com/books/content?id=xoLLRQAACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":null,"series_number":null,"first_published":null,"url":null,"dg-publish":true,"summary":null,"permalink":"/03-databanks/books/holy-bible-new-international-version/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Holy Bible: New International Version","author":"[[03-DATABANKS/Authors/Anonymous]]","isbn":"0310902711","isbn13":"9780310902713","publisher":"Zondervan Publishing","year":1985,"pages":1213,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":4.63,"goodreads_id":"280111","categories":["Religion"],"tags":["book","nonfiction","bibles"],"cover":"http://books.google.com/books/content?id=xoLLRQAACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":null,"series_number":null,"first_published":null,"url":null,"summary":null}}
+---
+
+# Holy Bible: New International Version
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://books.google.com/books/content?id=xoLLRQAACAAJ&amp;printsec=frontcover&amp;img=1&amp;zoom=1&amp;source=gbs_api" alt="Cover of Holy Bible: New International Version" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Anonymous</span></p><p><strong>Published: </strong><span>1985</span></p><p><strong>Genre: </strong><span>Religion</span></p><p><strong>Pages: </strong><span>1213</span></p><p><strong>My rating: </strong><span>★★★★★ (5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Anonymous\|Anonymous]] (1985). *Holy Bible: New International Version*. Zondervan Publishing.
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

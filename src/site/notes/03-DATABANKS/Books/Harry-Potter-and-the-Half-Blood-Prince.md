@@ -1,0 +1,13 @@
+---
+{"title":"Harry Potter and the Half-Blood Prince","author":"[[JK-Rowling|J.K. Rowling]]","isbn":"1781100543","isbn13":"9781781100547","publisher":"Scholastic Inc","year":2006,"pages":652,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":3,"year_read":null,"format":null,"goodreads_rating":4.58,"goodreads_id":"1","categories":["Fantasy"],"tags":["book","fiction","juvenile-fiction"],"cover":"https://covers.openlibrary.org/b/id/8131706-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Harry Potter","series_number":6,"first_published":2005,"url":"https://openlibrary.org/works/OL82565W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/harry-potter-and-the-half-blood-prince/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Harry Potter and the Half-Blood Prince","author":"[[03-DATABANKS/Authors/JK-Rowling|J.K. Rowling]]","isbn":"1781100543","isbn13":"9781781100547","publisher":"Scholastic Inc","year":2006,"pages":652,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":3,"year_read":null,"format":null,"goodreads_rating":4.58,"goodreads_id":"1","categories":["Fantasy"],"tags":["book","fiction","juvenile-fiction"],"cover":"https://covers.openlibrary.org/b/id/8131706-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Harry Potter","series_number":6,"first_published":2005,"url":"https://openlibrary.org/works/OL82565W","summary":null}}
+---
+
+# Harry Potter and the Half-Blood Prince
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/8131706-L.jpg" alt="Cover of Harry Potter and the Half-Blood Prince" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>J.K. Rowling</span></p><p><strong>Series: </strong><span>Harry Potter, book 6</span></p><p><strong>First published: </strong><span>2005</span></p><p><strong>Genre: </strong><span>Fantasy</span></p><p><strong>Pages: </strong><span>652</span></p><p><strong>My rating: </strong><span>★★★ (3 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/JK-Rowling\|J.K. Rowling]] (2006). *Harry Potter and the Half-Blood Prince*. Scholastic Inc. https://openlibrary.org/works/OL82565W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

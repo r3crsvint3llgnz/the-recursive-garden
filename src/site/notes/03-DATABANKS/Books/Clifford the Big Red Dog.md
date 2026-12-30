@@ -1,0 +1,13 @@
+---
+{"title":"Clifford the Big Red Dog","author":"[[Norman-Bridwell|Norman Bridwell]]","isbn":"059044297X","isbn13":"9780590442978","publisher":"Scholastic","year":1995,"pages":32,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":4,"year_read":null,"format":null,"goodreads_rating":4.18,"goodreads_id":"858719","categories":["Children's fiction"],"tags":["book","fiction","juvenile-fiction"],"cover":"https://covers.openlibrary.org/b/id/10675535-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":null,"series_number":null,"first_published":1963,"url":"https://openlibrary.org/works/OL73128W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/clifford-the-big-red-dog/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Clifford the Big Red Dog","author":"[[03-DATABANKS/Authors/Norman-Bridwell|Norman Bridwell]]","isbn":"059044297X","isbn13":"9780590442978","publisher":"Scholastic","year":1995,"pages":32,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":4,"year_read":null,"format":null,"goodreads_rating":4.18,"goodreads_id":"858719","categories":["Children's fiction"],"tags":["book","fiction","juvenile-fiction"],"cover":"https://covers.openlibrary.org/b/id/10675535-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":null,"series_number":null,"first_published":1963,"url":"https://openlibrary.org/works/OL73128W","summary":null}}
+---
+
+# Clifford the Big Red Dog
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/10675535-L.jpg" alt="Cover of Clifford the Big Red Dog" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Norman Bridwell</span></p><p><strong>First published: </strong><span>1963</span></p><p><strong>Genre: </strong><span>Children's fiction</span></p><p><strong>Pages: </strong><span>32</span></p><p><strong>My rating: </strong><span>★★★★ (4 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Norman-Bridwell\|Norman Bridwell]] (1995). *Clifford the Big Red Dog*. Scholastic. https://openlibrary.org/works/OL73128W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

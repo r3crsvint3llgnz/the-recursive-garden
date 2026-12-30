@@ -1,0 +1,13 @@
+---
+{"title":"Infinite 2","author":"[[Jeremy-Robinson|Jeremy Robinson]]","isbn":null,"isbn13":"9781941539583","publisher":"Breakneck Media","year":2021,"pages":380,"status":"read","date_added":"2026-12-29","date_started":"2021-05-02","date_finished":"2021-05-05","my_rating":5,"year_read":2021,"format":["audio"],"goodreads_rating":null,"goodreads_id":null,"categories":["Science fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/10708944-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"Infinite","series_number":2,"first_published":null,"url":"https://openlibrary.org/works/OL24233060W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/infinite-2/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Infinite 2","author":"[[Jeremy-Robinson|Jeremy Robinson]]","isbn":null,"isbn13":"9781941539583","publisher":"Breakneck Media","year":2021,"pages":380,"status":"read","date_added":"2026-12-29","date_started":"2021-05-02","date_finished":"2021-05-05","my_rating":5,"year_read":2021,"format":["audio"],"goodreads_rating":null,"goodreads_id":null,"categories":["Science fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/10708944-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"Infinite","series_number":2,"first_published":null,"url":"https://openlibrary.org/works/OL24233060W","summary":null}}
+---
+
+# Infinite 2
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/10708944-L.jpg" alt="Cover of Infinite 2" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Jeremy Robinson</span></p><p><strong>Series: </strong><span>Infinite, book 2</span></p><p><strong>Published: </strong><span>2021</span></p><p><strong>Genre: </strong><span>Science fiction</span></p><p><strong>Pages: </strong><span>380</span></p><p><strong>Started: </strong><span>May 2, 2021</span></p><p><strong>Finished: </strong><span>May 5, 2021</span></p><p><strong>Format: </strong><span>Audiobook</span></p><p><strong>My rating: </strong><span>★★★★★ (5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[Jeremy-Robinson\|Jeremy Robinson]] (2021). *Infinite 2*. Breakneck Media. https://openlibrary.org/works/OL24233060W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

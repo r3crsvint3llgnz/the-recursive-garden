@@ -1,0 +1,13 @@
+---
+{"title":"Interview with the Vampire","author":"[[Anne-Rice|Anne Rice]]","isbn":"0345476875","isbn13":"9780345476876","publisher":"Ballantine Books","year":2004,"pages":346,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":4.5,"year_read":null,"format":null,"goodreads_rating":4.02,"goodreads_id":"43763","categories":["Horror"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/6954770-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"The Vampire Chronicles","series_number":1,"first_published":1976,"url":"https://openlibrary.org/works/OL77826W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/interview-with-the-vampire/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Interview with the Vampire","author":"[[03-DATABANKS/Authors/Anne-Rice|Anne Rice]]","isbn":"0345476875","isbn13":"9780345476876","publisher":"Ballantine Books","year":2004,"pages":346,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":4.5,"year_read":null,"format":null,"goodreads_rating":4.02,"goodreads_id":"43763","categories":["Horror"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/6954770-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"The Vampire Chronicles","series_number":1,"first_published":1976,"url":"https://openlibrary.org/works/OL77826W","summary":null}}
+---
+
+# Interview with the Vampire
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/6954770-L.jpg" alt="Cover of Interview with the Vampire" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Anne Rice</span></p><p><strong>Series: </strong><span>The Vampire Chronicles, book 1</span></p><p><strong>First published: </strong><span>1976</span></p><p><strong>Genre: </strong><span>Horror</span></p><p><strong>Pages: </strong><span>346</span></p><p><strong>My rating: </strong><span>★★★★½ (4.5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Anne-Rice\|Anne Rice]] (2004). *Interview with the Vampire*. Ballantine Books. https://openlibrary.org/works/OL77826W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

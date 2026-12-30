@@ -1,0 +1,13 @@
+---
+{"title":"Flowers in the Attic","author":"[[VC-Andrews|V.C. Andrews]]","isbn":"0743496310","isbn13":"9780743496315","publisher":"Pocket Books","year":1979,"pages":389,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":3.85,"goodreads_id":"43448","categories":["Horror"],"tags":["book","fiction","abused-children"],"cover":"https://covers.openlibrary.org/b/id/14598487-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Dollanganger","series_number":1,"first_published":null,"url":"https://openlibrary.org/works/OL134834W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/flowers-in-the-attic/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Flowers in the Attic","author":"[[03-DATABANKS/Authors/VC-Andrews|V.C. Andrews]]","isbn":"0743496310","isbn13":"9780743496315","publisher":"Pocket Books","year":1979,"pages":389,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":3.85,"goodreads_id":"43448","categories":["Horror"],"tags":["book","fiction","abused-children"],"cover":"https://covers.openlibrary.org/b/id/14598487-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Dollanganger","series_number":1,"first_published":null,"url":"https://openlibrary.org/works/OL134834W","summary":null}}
+---
+
+# Flowers in the Attic
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/14598487-L.jpg" alt="Cover of Flowers in the Attic" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>V.C. Andrews</span></p><p><strong>Series: </strong><span>Dollanganger, book 1</span></p><p><strong>Published: </strong><span>1979</span></p><p><strong>Genre: </strong><span>Horror</span></p><p><strong>Pages: </strong><span>389</span></p><p><strong>My rating: </strong><span>★★★★★ (5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/VC-Andrews\|V.C. Andrews]] (1979). *Flowers in the Attic*. Pocket Books. https://openlibrary.org/works/OL134834W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]
