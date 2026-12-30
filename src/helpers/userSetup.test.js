@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { parse } from 'node-html-parser';
-import { tocLabels, rgDescription, shorten, decode, tidyDataview, unresolvedLinksToText, userEleventySetup, rgPublished, rgFeatured, bookTablesToGrids } from './userSetup.js';
+import { tocLabels, rgDescription, shorten, decode, tidyDataview, unresolvedLinksToText, userEleventySetup, rgPublished, rgFeatured, bookTablesToGrids, rgScene, sectionThumbs } from './userSetup.js';
+import rgBanners from '../site/_data/rgBanners.json';
 
 describe('bookTablesToGrids', () => {
   const cover = '<img src="https://covers.openlibrary.org/b/id/1-L.jpg" height="120">';
@@ -147,6 +148,87 @@ describe('bookTablesToGrids', () => {
     expect(card.querySelector('.rg-book-by').text).toBe('Ann');
     expect(cards(table(['', 'Book', '★'], [cover, link('x', 'X'), '★★½']))[0].querySelector('.rg-book-stars').text).toBe('★★½');
     expect(cards(table(['', 'Book'], [cover, link('x', 'X'), 'extra']))[0].querySelector('.rg-book-meta').text).toBe('extra');
+  });
+});
+
+describe('section scenes', () => {
+  const banners = { '/library/': { scene: 'library' }, '/plain/': {} };
+  const table = (head, ...rows) =>
+    `<table><tr><th>${head}</th><th>Area</th></tr>${rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>`;
+  const link = (url) => `<a class="internal-link" href="${url}">Area</a>`;
+  const thumbs = (html) => parse(sectionThumbs(html, banners)).querySelectorAll('.rg-thumb');
+
+  it('has a drawing for every section banner', () => {
+    for (const [url, banner] of Object.entries(rgBanners)) {
+      expect(rgScene(banner.scene), url).toMatch(/^<svg class="rg-scene"/);
+    }
+  });
+
+  it('stops the build when a drawing is missing', () => {
+    expect(() => rgScene('no-such-scene')).toThrow(/no-such-scene/);
+  });
+
+  it('fills an empty picture cell and replaces an old banner picture', () => {
+    const found = thumbs(table('', ['', link('/library/')], ['<img src="old.png">', link('/library/')]));
+    expect(found.length).toBe(2);
+    expect(found[0].getAttribute('href')).toBe('/library/');
+    expect(found[0].querySelector('svg')).not.toBeNull();
+    expect(sectionThumbs(table('', ['<img src="old.png">', link('/library/')]), banners)).not.toContain('old.png');
+  });
+
+  it('keeps the picture of a page with no drawing', () => {
+    const html = table('', ['<img src="me.jpg">', link('/about/')], ['<img src="p.png">', link('/plain/')]);
+    expect(sectionThumbs(html, banners)).toBe(html);
+  });
+
+  describe('row order', () => {
+    const listed = { '/about/': { scene: 'about' }, '/library/': { scene: 'library' }, '/novels/': { scene: 'fiction' } };
+    const row = (url) => `<tr><td></td><td>${link(url)}</td><td>about ${url}</td></tr>`;
+    const list = (...urls) => `<table><tr><th></th><th>Area</th><th>What</th></tr>${urls.map(row).join('')}</table>`;
+    const rowsOf = (html) => parse(sectionThumbs(html, listed)).querySelectorAll('tr').slice(1).map((tr) => {
+      const [picture, name, what] = tr.querySelectorAll('td');
+      return [picture.querySelector('a')?.getAttribute('href'), name.querySelector('a').getAttribute('href'), what.text];
+    });
+    const whole = (url) => [url, url, `about ${url}`];
+
+    it('follows the banner list, moving each row whole', () => {
+      expect(rowsOf(list('/library/', '/novels/', '/about/'))).toEqual(['/about/', '/library/', '/novels/'].map(whole));
+    });
+
+    it('puts pages without a banner after the sections, in the order they came', () => {
+      expect(rowsOf(list('/x/', '/library/', '/b/', '/about/')).map(([, url]) => url)).toEqual(['/about/', '/library/', '/x/', '/b/']);
+    });
+
+    it('leaves a table that mentions only one section in its own order', () => {
+      expect(rowsOf(list('/x/', '/library/', '/b/')).map(([, url]) => url)).toEqual(['/x/', '/library/', '/b/']);
+    });
+  });
+
+  it('keeps the thumbnail link out of the tab order and away from screen readers', () => {
+    const [thumb] = thumbs(table('', ['', link('/library/')]));
+    expect(thumb.getAttribute('tabindex')).toBe('-1');
+    expect(thumb.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('leaves a table alone when any first cell holds more than a picture', () => {
+    const html = table('', ['', link('/library/')], ['<a href="/x/"><img src="a.png"></a>', link('/about/')]);
+    expect(sectionThumbs(html, banners)).toBe(html);
+  });
+
+  it('leaves a table with no header row alone', () => {
+    const html = `<table><tr><td></td><td>x</td></tr><tr><td></td><td>${link('/library/')}</td></tr></table>`;
+    expect(sectionThumbs(html, banners)).toBe(html);
+  });
+
+  it('says what is wrong when a banner names no drawing', () => {
+    expect(() => rgScene(undefined)).toThrow(/rgBanners\.json.*"scene"/);
+  });
+
+  it('leaves a table alone when its first column is labeled or holds text', () => {
+    const labeled = table('Cover', ['<img src="a.png">', link('/library/')]);
+    const text = table('', ['2026', link('/library/')]);
+    expect(sectionThumbs(labeled, banners)).toBe(labeled);
+    expect(sectionThumbs(text, banners)).toBe(text);
   });
 });
 
