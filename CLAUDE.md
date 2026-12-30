@@ -44,7 +44,9 @@ Obsidian plugin compatibility.
   Orange marks what is live or clickable, not decoration.
 - **Garden register:** interface chrome in mono, `//` labels (no `##` marks on
   headings: Seth removed them 2026-12-06), square hairline panels, one caution-stripe band at the top of every page.
-- **Light mode:** warm paper `#f6f4ef`, text orange `#b8460b` (passes WCAG AA). Set by
+- **Light mode:** neutral near-white page `#fafafa` with white panels, text orange `#c2410c`
+  (passes WCAG AA; bright `#ff6600` is too light for text here). Section banners stay black in
+  both modes. Replaced the warm-paper palette 2026-12-30: Seth found it dated. Set by
   `html.rg-light` from `components/user/common/head/theme-init.njk` (saved choice, else
   the system setting); the button is `components/user/common/header/theme-toggle.njk`.
 - All of it lives in `src/site/styles/custom.css` (loaded last) plus those two user
