@@ -40,6 +40,7 @@ Novella's style is **direct, analytical, and highly structured**, prioritizing l
 > [!info]+ Books in vault
 >  | File                                                                                               | Title                               | Year | Status                 | Rating |
 > | -------------------------------------------------------------------------------------------------- | ----------------------------------- | ---- | ---------------------- | ------ |
+> | [[03-DATABANKS/Books/The-Skeptics-Guide-to-the-Future\|The-Skeptics-Guide-to-the-Future]]       | The Skeptics' Guide to the Future   | \-   | read                   | \-     |
 > | [[03-DATABANKS/Books/The Skeptics' Guide to the Universe\|The Skeptics' Guide to the Universe]] | The Skeptics' Guide to the Universe | 2018 | <ul><li>read</li></ul> | 5      |
 > 
 { .block-language-dataview}
