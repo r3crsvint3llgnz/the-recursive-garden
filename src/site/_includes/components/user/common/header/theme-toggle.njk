@@ -1,2 +1,3 @@
-{# light/dark switch; theme-init.njk keeps aria-pressed and the label in sync #}
-<button type="button" class="rg-theme-toggle" onclick="rgToggleTheme()" aria-pressed="false" title="Toggle light / dark">[ light / dark ]</button>
+{# light/dark switch: a sun in dark mode, a moon in light mode (custom.css picks); theme-init.njk keeps the label in sync #}
+{%- from "components/user/common/rg-icon.njk" import rgIcon %}
+<button type="button" class="rg-theme-toggle" onclick="rgToggleTheme()" aria-label="Switch between light and dark mode" title="Switch between light and dark mode">{{ rgIcon(rgIcons.sun, "rg-sun") }}{{ rgIcon(rgIcons.moon, "rg-moon") }}</button>

@@ -1,0 +1,7 @@
+{# Line icon drawn into the page: {{ rgIcon(rgIcons.home) }}. Shapes are in _data/rgIcons.json, in the style of
+   recursiveintelligence.io's menu (24x24 grid, 1.8 stroke). Decorative, so the text beside it is what gets read out. #}
+{%- macro rgIcon(shape, class="") -%}
+{%- if shape -%}
+<svg class="rg-icon{{ " " + class if class }}" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{{ shape | safe }}</svg>
+{%- endif -%}
+{%- endmacro -%}

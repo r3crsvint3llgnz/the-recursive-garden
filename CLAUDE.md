@@ -55,7 +55,8 @@ Obsidian plugin compatibility.
   stylesheet name the stock plugin templates link (`404.njk`, and `pageheader.njk` if a template
   update reverts its hand edit) gets the same styles; it is plugin `filesToAdd`, never overwritten. Fonts are self-hosted in `src/site/img/rg-fonts/` (OFL, same files
   as the RI site) because `img/` is already a passthrough copy.
-- **Site menu:** `components/user/filetree/afterTitle/rg-nav.njk`, entries in `_data/rgNav.json`. A page that isn't
+- **Site menu:** `components/user/filetree/afterTitle/rg-nav.njk`, entries in `_data/rgNav.json`, each
+  with an `icon` named in `_data/rgIcons.json` (line icons like the RI site's, drawn by `components/user/common/rg-icon.njk`, which the light/dark button also uses). A page that isn't
   published is left out until it is. It replaces the hand-typed "Home · Reading Notes · …" rows, which
   `src/helpers/userSetup.js` strips at build time, so it needs `dgShowFileTree` on. Below 1000px it sits in the side
   panel, opened by `components/user/filetree/beforeTitle/rg-menu-button.njk`.

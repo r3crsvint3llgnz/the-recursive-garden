@@ -1,9 +1,9 @@
 [
-  { "label": "Home", "url": "/" },
-  { "label": "Library", "url": "/03-databanks/library/" },
-  { "label": "Reading", "url": "/03-databanks/reading-notes/" },
-  { "label": "RDD", "url": "/01-active/recursive-distinction-dynamics/recursive-distinction-dynamics/" },
-  { "label": "Articles", "url": "/03-databanks/articles/articles/" },
-  { "label": "Fiction", "url": "/01-active/novels/" },
-  { "label": "About", "url": "/01-active/the-recursive-garden/about/" }
+  { "label": "Home", "icon": "home", "url": "/" },
+  { "label": "Library", "icon": "library", "url": "/03-databanks/library/" },
+  { "label": "Reading", "icon": "reading", "url": "/03-databanks/reading-notes/" },
+  { "label": "RDD", "icon": "rdd", "url": "/01-active/recursive-distinction-dynamics/recursive-distinction-dynamics/" },
+  { "label": "Articles", "icon": "articles", "url": "/03-databanks/articles/articles/" },
+  { "label": "Fiction", "icon": "fiction", "url": "/01-active/novels/" },
+  { "label": "About", "icon": "about", "url": "/01-active/the-recursive-garden/about/" }
 ]
