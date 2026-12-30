@@ -257,7 +257,7 @@ const shelfCover = (url) =>
 
 function shelfBooks(notes) {
   return notes
-    .filter((n) => vaultPath(n).includes("/Books/") && /^https?:/.test(first(n.data.cover) || ""))
+    .filter((n) => /(^|\/)Books\//.test(vaultPath(n)) && /^https?:/.test(first(n.data.cover) || ""))
     .map(({ url, fileSlug, data }) => {
       const status = first(data.status);
       const reading = status === "reading";
@@ -350,6 +350,7 @@ function bookRow(row) {
   const imgs = cover?.querySelectorAll("img") || [];
   const links = name?.querySelectorAll("a, .rg-unresolved") || [];
   if (imgs.length > 1 || links.length !== 1 || !["", "-"].includes(cover.text.trim())) return null;
+  if (cover.querySelector("input, svg, iframe, audio, video")) return null;   // no text, but not an empty cover
   const [link] = links;
   const text = link.text.trim();
   if (name.text.trim() !== text || name.querySelector("img")) return null;
@@ -392,7 +393,7 @@ function bookTablesToGrids(html, titles = new Map()) {
     const [headRow, ...rows] = table.querySelectorAll("tr");
     const books = rows.map(bookRow);
     const headed = headRow && cellsOf(headRow).every((c) => c.rawTagName === "th");
-    if (!headed || !books.some((b) => b?.src && b.url)) continue;
+    if (!headed || !books.some((b) => b?.url)) continue;
     if (books.includes(null)) {
       const odd = rows[books.indexOf(null)].text.trim().replace(/\s+/g, " ");
       warnOnce(`[rg-books] book table left as a table, this row is not a cover and a book link: ${odd}`);
