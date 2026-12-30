@@ -1,0 +1,13 @@
+---
+{"title":"2061: Odyssey Three","author":"[[Arthur-C-Clarke|Arthur C. Clarke]]","isbn":"0345358791","isbn13":"9780345358790","publisher":"Del Rey","year":1989,"pages":290,"status":"read","date_added":null,"date_started":null,"date_finished":"2022-09-06","my_rating":4,"goodreads_rating":null,"goodreads_id":"","categories":["Science fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/9513634-L.jpg","in_kindle":true,"in_audible":false,"in_library":false,"acquired":null,"series":"Space Odyssey","series_number":3,"first_published":1987,"url":"https://openlibrary.org/isbn/9780345358790","dg-publish":true,"summary":"Pure fun.","permalink":"/03-databanks/books/2061-odyssey-three/","dgPassFrontmatter":true,"dg-note-properties":{"title":"2061: Odyssey Three","author":"[[03-DATABANKS/Authors/Arthur-C-Clarke|Arthur C. Clarke]]","isbn":"0345358791","isbn13":"9780345358790","publisher":"Del Rey","year":1989,"pages":290,"status":"read","date_added":null,"date_started":null,"date_finished":"2022-09-06","my_rating":4,"goodreads_rating":null,"goodreads_id":"","categories":["Science fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/9513634-L.jpg","in_kindle":true,"in_audible":false,"in_library":false,"acquired":null,"series":"Space Odyssey","series_number":3,"first_published":1987,"url":"https://openlibrary.org/isbn/9780345358790","summary":"Pure fun."}}
+---
+
+# 2061: Odyssey Three
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/9513634-L.jpg" alt="Cover of 2061: Odyssey Three" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Arthur C. Clarke</span></p><p><strong>Series: </strong><span>Space Odyssey, book 3</span></p><p><strong>First published: </strong><span>1987</span></p><p><strong>Genre: </strong><span>Science fiction</span></p><p><strong>Pages: </strong><span>290</span></p><p><strong>Finished: </strong><span>September 6, 2022</span></p><p><strong>My rating: </strong><span>★★★★ (4 out of 5)</span></p><p>Pure fun.</p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Arthur-C-Clarke\|Arthur C. Clarke]] (1989). *2061: Odyssey Three*. Del Rey. https://openlibrary.org/isbn/9780345358790
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

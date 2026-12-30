@@ -1,0 +1,13 @@
+---
+{"title":"Pale Blue Dot: A Vision of the Human Future in Space","author":"[[Carl-Sagan|Carl Sagan]]","isbn":"0345376595","isbn13":"9780345376596","publisher":"Ballantine Books","year":1997,"pages":384,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":5,"goodreads_rating":4.34,"goodreads_id":"61663","categories":["Science"],"tags":["book","science"],"cover":"https://covers.openlibrary.org/b/isbn/9780345376596-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"first_published":1994,"url":"https://openlibrary.org/works/OL2950948W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/pale-blue-dot-a-vision-of-the-human-future-in-space/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Pale Blue Dot: A Vision of the Human Future in Space","author":"[[03-DATABANKS/Authors/Carl-Sagan|Carl Sagan]]","isbn":"0345376595","isbn13":"9780345376596","publisher":"Ballantine Books","year":1997,"pages":384,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":5,"goodreads_rating":4.34,"goodreads_id":"61663","categories":["Science"],"tags":["book","science"],"cover":"https://covers.openlibrary.org/b/isbn/9780345376596-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"first_published":1994,"url":"https://openlibrary.org/works/OL2950948W","summary":null}}
+---
+
+# Pale Blue Dot: A Vision of the Human Future in Space
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/isbn/9780345376596-L.jpg" alt="Cover of Pale Blue Dot: A Vision of the Human Future in Space" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Carl Sagan</span></p><p><strong>First published: </strong><span>1994</span></p><p><strong>Genre: </strong><span>Science</span></p><p><strong>Pages: </strong><span>384</span></p><p><strong>My rating: </strong><span>★★★★★ (5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Carl-Sagan\|Carl Sagan]] (1997). *Pale Blue Dot: A Vision of the Human Future in Space*. Ballantine Books. https://openlibrary.org/works/OL2950948W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]
