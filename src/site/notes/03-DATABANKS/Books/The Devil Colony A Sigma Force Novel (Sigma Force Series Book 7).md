@@ -1,0 +1,13 @@
+---
+{"title":"The Devil Colony: A Sigma Force Novel","author":"[[James-Rollins|James Rollins]]","isbn":"0061784788","isbn13":"9780061784781","publisher":"William Morrow","year":2011,"pages":496,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":4.19,"goodreads_id":"7202829","categories":["Thriller"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/6788959-L.jpg","in_kindle":true,"in_audible":false,"in_library":false,"acquired":null,"series":"Sigma Force","series_number":7,"first_published":null,"url":"https://openlibrary.org/works/OL15824377W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/the-devil-colony-a-sigma-force-novel-sigma-force-series-book-7/","dgPassFrontmatter":true,"dg-note-properties":{"title":"The Devil Colony: A Sigma Force Novel","author":"[[03-DATABANKS/Authors/James-Rollins|James Rollins]]","isbn":"0061784788","isbn13":"9780061784781","publisher":"William Morrow","year":2011,"pages":496,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":4.19,"goodreads_id":"7202829","categories":["Thriller"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/6788959-L.jpg","in_kindle":true,"in_audible":false,"in_library":false,"acquired":null,"series":"Sigma Force","series_number":7,"first_published":null,"url":"https://openlibrary.org/works/OL15824377W","summary":null}}
+---
+
+# The Devil Colony: A Sigma Force Novel
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/6788959-L.jpg" alt="Cover of The Devil Colony: A Sigma Force Novel" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>James Rollins</span></p><p><strong>Series: </strong><span>Sigma Force, book 7</span></p><p><strong>Published: </strong><span>2011</span></p><p><strong>Genre: </strong><span>Thriller</span></p><p><strong>Pages: </strong><span>496</span></p><p><strong>My rating: </strong><span>★★★★★ (5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/James-Rollins\|James Rollins]] (2011). *The Devil Colony: A Sigma Force Novel*. William Morrow. https://openlibrary.org/works/OL15824377W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

@@ -1,0 +1,13 @@
+---
+{"title":"Quantum Space","author":"[[Douglas-Phillips|Douglas Phillips]]","isbn":null,"isbn13":null,"publisher":null,"year":2017,"pages":null,"status":"read","date_added":"2026-12-29","date_started":"2021-04-19","date_finished":null,"my_rating":4,"year_read":2021,"format":["audio"],"goodreads_rating":null,"goodreads_id":null,"categories":["Science fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/8290914-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"Quantum Series","series_number":1,"first_published":null,"url":"https://openlibrary.org/works/OL18021958W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/quantum-space/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Quantum Space","author":"[[Douglas-Phillips|Douglas Phillips]]","isbn":null,"isbn13":null,"publisher":null,"year":2017,"pages":null,"status":"read","date_added":"2026-12-29","date_started":"2021-04-19","date_finished":null,"my_rating":4,"year_read":2021,"format":["audio"],"goodreads_rating":null,"goodreads_id":null,"categories":["Science fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/8290914-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"Quantum Series","series_number":1,"first_published":null,"url":"https://openlibrary.org/works/OL18021958W","summary":null}}
+---
+
+# Quantum Space
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/8290914-L.jpg" alt="Cover of Quantum Space" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Douglas Phillips</span></p><p><strong>Series: </strong><span>Quantum Series, book 1</span></p><p><strong>Published: </strong><span>2017</span></p><p><strong>Genre: </strong><span>Science fiction</span></p><p><strong>Started: </strong><span>April 19, 2021</span></p><p><strong>Finished: </strong><span>2021</span></p><p><strong>Format: </strong><span>Audiobook</span></p><p><strong>My rating: </strong><span>★★★★ (4 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[Douglas-Phillips\|Douglas Phillips]] (2017). *Quantum Space*. https://openlibrary.org/works/OL18021958W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

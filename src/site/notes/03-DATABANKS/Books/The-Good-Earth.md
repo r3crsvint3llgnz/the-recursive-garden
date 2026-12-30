@@ -1,0 +1,13 @@
+---
+{"title":"The Good Earth","author":"[[Pearl-S-Buck|Pearl S. Buck]]","isbn":"1416500189","isbn13":"9781416500186","publisher":"Howard Publishing Co","year":2005,"pages":418,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":4.01,"goodreads_id":"1078","categories":["Classics"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/6870506-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"House of Earth","series_number":1,"first_published":1931,"url":"https://openlibrary.org/works/OL1140109W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/the-good-earth/","dgPassFrontmatter":true,"dg-note-properties":{"title":"The Good Earth","author":"[[03-DATABANKS/Authors/Pearl-S-Buck|Pearl S. Buck]]","isbn":"1416500189","isbn13":"9781416500186","publisher":"Howard Publishing Co","year":2005,"pages":418,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":4.01,"goodreads_id":"1078","categories":["Classics"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/6870506-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"House of Earth","series_number":1,"first_published":1931,"url":"https://openlibrary.org/works/OL1140109W","summary":null}}
+---
+
+# The Good Earth
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/6870506-L.jpg" alt="Cover of The Good Earth" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Pearl S. Buck</span></p><p><strong>Series: </strong><span>House of Earth, book 1</span></p><p><strong>First published: </strong><span>1931</span></p><p><strong>Genre: </strong><span>Classics</span></p><p><strong>Pages: </strong><span>418</span></p><p><strong>My rating: </strong><span>★★★★★ (5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Pearl-S-Buck\|Pearl S. Buck]] (2005). *The Good Earth*. Howard Publishing Co. https://openlibrary.org/works/OL1140109W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

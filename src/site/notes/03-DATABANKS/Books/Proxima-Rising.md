@@ -1,0 +1,13 @@
+---
+{"title":"Proxima Rising","author":"[[Brandon-Q-Morris|Brandon Q. Morris]]","isbn":null,"isbn13":"9783947283576","publisher":"Hard-SF.com","year":2019,"pages":374,"status":"read","date_added":"2026-12-29","date_started":"2021-04-05","date_finished":"2021-04-11","my_rating":5,"year_read":2021,"format":["audio"],"goodreads_rating":null,"goodreads_id":null,"categories":["Science fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/10252201-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"Proxima","series_number":1,"first_published":null,"url":"https://openlibrary.org/works/OL20908566W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/proxima-rising/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Proxima Rising","author":"[[Brandon-Q-Morris|Brandon Q. Morris]]","isbn":null,"isbn13":"9783947283576","publisher":"Hard-SF.com","year":2019,"pages":374,"status":"read","date_added":"2026-12-29","date_started":"2021-04-05","date_finished":"2021-04-11","my_rating":5,"year_read":2021,"format":["audio"],"goodreads_rating":null,"goodreads_id":null,"categories":["Science fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/10252201-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"Proxima","series_number":1,"first_published":null,"url":"https://openlibrary.org/works/OL20908566W","summary":null}}
+---
+
+# Proxima Rising
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/10252201-L.jpg" alt="Cover of Proxima Rising" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Brandon Q. Morris</span></p><p><strong>Series: </strong><span>Proxima, book 1</span></p><p><strong>Published: </strong><span>2019</span></p><p><strong>Genre: </strong><span>Science fiction</span></p><p><strong>Pages: </strong><span>374</span></p><p><strong>Started: </strong><span>April 5, 2021</span></p><p><strong>Finished: </strong><span>April 11, 2021</span></p><p><strong>Format: </strong><span>Audiobook</span></p><p><strong>My rating: </strong><span>★★★★★ (5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[Brandon-Q-Morris\|Brandon Q. Morris]] (2019). *Proxima Rising*. Hard-SF.com. https://openlibrary.org/works/OL20908566W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

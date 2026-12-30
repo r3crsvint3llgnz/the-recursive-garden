@@ -1,0 +1,13 @@
+---
+{"title":"The Fold","author":"[[Peter-Clines|Peter Clines]]","isbn":null,"isbn13":"9780553418293","publisher":"Crown","year":2015,"pages":384,"status":"read","date_added":"2026-12-28","date_started":"2026-09-07","date_finished":"2026-09-25","my_rating":5,"year_read":2026,"format":["audio"],"goodreads_rating":null,"goodreads_id":null,"categories":["Science fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/10209098-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"Threshold","series_number":2,"first_published":null,"url":"https://openlibrary.org/works/OL20883367W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/the-fold/","dgPassFrontmatter":true,"dg-note-properties":{"title":"The Fold","author":"[[Peter-Clines|Peter Clines]]","isbn":null,"isbn13":"9780553418293","publisher":"Crown","year":2015,"pages":384,"status":"read","date_added":"2026-12-28","date_started":"2026-09-07","date_finished":"2026-09-25","my_rating":5,"year_read":2026,"format":["audio"],"goodreads_rating":null,"goodreads_id":null,"categories":["Science fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/10209098-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"Threshold","series_number":2,"first_published":null,"url":"https://openlibrary.org/works/OL20883367W","summary":null}}
+---
+
+# The Fold
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/10209098-L.jpg" alt="Cover of The Fold" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Peter Clines</span></p><p><strong>Series: </strong><span>Threshold, book 2</span></p><p><strong>Published: </strong><span>2015</span></p><p><strong>Genre: </strong><span>Science fiction</span></p><p><strong>Pages: </strong><span>384</span></p><p><strong>Started: </strong><span>September 7, 2026</span></p><p><strong>Finished: </strong><span>September 25, 2026</span></p><p><strong>Format: </strong><span>Audiobook</span></p><p><strong>My rating: </strong><span>★★★★★ (5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[Peter-Clines\|Peter Clines]] (2015). *The Fold*. Crown. https://openlibrary.org/works/OL20883367W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

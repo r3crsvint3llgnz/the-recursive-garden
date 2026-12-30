@@ -1,0 +1,13 @@
+---
+{"title":"The Island of Dr. Moreau","author":"[[HG-Wells|H.G. Wells]]","isbn":"0553214322","isbn13":"9780553214321","publisher":"Bantam Classic & Loveswept","year":1999,"pages":160,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":4,"year_read":null,"format":null,"goodreads_rating":3.73,"goodreads_id":"29981","categories":["Science fiction","Classics"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/368564-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":null,"series_number":null,"first_published":1896,"url":"https://openlibrary.org/works/OL7966658W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/the-island-of-dr-moreau/","dgPassFrontmatter":true,"dg-note-properties":{"title":"The Island of Dr. Moreau","author":"[[03-DATABANKS/Authors/HG-Wells|H.G. Wells]]","isbn":"0553214322","isbn13":"9780553214321","publisher":"Bantam Classic & Loveswept","year":1999,"pages":160,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":4,"year_read":null,"format":null,"goodreads_rating":3.73,"goodreads_id":"29981","categories":["Science fiction","Classics"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/368564-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":null,"series_number":null,"first_published":1896,"url":"https://openlibrary.org/works/OL7966658W","summary":null}}
+---
+
+# The Island of Dr. Moreau
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/368564-L.jpg" alt="Cover of The Island of Dr. Moreau" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>H.G. Wells</span></p><p><strong>First published: </strong><span>1896</span></p><p><strong>Genre: </strong><span>Science fiction, Classics</span></p><p><strong>Pages: </strong><span>160</span></p><p><strong>My rating: </strong><span>★★★★ (4 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/HG-Wells\|H.G. Wells]] (1999). *The Island of Dr. Moreau*. Bantam Classic & Loveswept. https://openlibrary.org/works/OL7966658W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

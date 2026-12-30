@@ -1,0 +1,13 @@
+---
+{"title":"The Clan of the Cave Bear","author":"[[Jean-M-Auel|Jean M. Auel]]","isbn":"0553381679","isbn13":"9780553381672","publisher":"Bantam","year":2002,"pages":512,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":4,"year_read":null,"format":null,"goodreads_rating":4.1,"goodreads_id":"1295","categories":["Historical fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/12524519-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Earth's Children","series_number":1,"first_published":1980,"url":"https://openlibrary.org/works/OL2746369W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/the-clan-of-the-cave-bear/","dgPassFrontmatter":true,"dg-note-properties":{"title":"The Clan of the Cave Bear","author":"[[03-DATABANKS/Authors/Jean-M-Auel|Jean M. Auel]]","isbn":"0553381679","isbn13":"9780553381672","publisher":"Bantam","year":2002,"pages":512,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":4,"year_read":null,"format":null,"goodreads_rating":4.1,"goodreads_id":"1295","categories":["Historical fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/12524519-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Earth's Children","series_number":1,"first_published":1980,"url":"https://openlibrary.org/works/OL2746369W","summary":null}}
+---
+
+# The Clan of the Cave Bear
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/12524519-L.jpg" alt="Cover of The Clan of the Cave Bear" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Jean M. Auel</span></p><p><strong>Series: </strong><span>Earth's Children, book 1</span></p><p><strong>First published: </strong><span>1980</span></p><p><strong>Genre: </strong><span>Historical fiction</span></p><p><strong>Pages: </strong><span>512</span></p><p><strong>My rating: </strong><span>★★★★ (4 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Jean-M-Auel\|Jean M. Auel]] (2002). *The Clan of the Cave Bear*. Bantam. https://openlibrary.org/works/OL2746369W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

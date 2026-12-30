@@ -1,0 +1,13 @@
+---
+{"title":"Red Dice","author":"[[Christopher-Pike|Christopher Pike]]","isbn":"0671872680","isbn13":"9780671872687","publisher":"Pocket Books","year":1995,"pages":208,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":4,"year_read":null,"format":null,"goodreads_rating":3.92,"goodreads_id":"137970","categories":["Horror"],"tags":["book","fiction","juvenile-fiction"],"cover":"http://books.google.com/books/content?id=Syi4TBqpKcUC&printsec=frontcover&img=1&zoom=1&source=gbs_api","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"The Last Vampire","series_number":3,"first_published":null,"url":null,"dg-publish":true,"summary":null,"permalink":"/03-databanks/books/red-dice/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Red Dice","author":"[[03-DATABANKS/Authors/Christopher-Pike|Christopher Pike]]","isbn":"0671872680","isbn13":"9780671872687","publisher":"Pocket Books","year":1995,"pages":208,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":4,"year_read":null,"format":null,"goodreads_rating":3.92,"goodreads_id":"137970","categories":["Horror"],"tags":["book","fiction","juvenile-fiction"],"cover":"http://books.google.com/books/content?id=Syi4TBqpKcUC&printsec=frontcover&img=1&zoom=1&source=gbs_api","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"The Last Vampire","series_number":3,"first_published":null,"url":null,"summary":null}}
+---
+
+# Red Dice
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://books.google.com/books/content?id=Syi4TBqpKcUC&amp;printsec=frontcover&amp;img=1&amp;zoom=1&amp;source=gbs_api" alt="Cover of Red Dice" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Christopher Pike</span></p><p><strong>Series: </strong><span>The Last Vampire, book 3</span></p><p><strong>Published: </strong><span>1995</span></p><p><strong>Genre: </strong><span>Horror</span></p><p><strong>Pages: </strong><span>208</span></p><p><strong>My rating: </strong><span>★★★★ (4 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Christopher-Pike\|Christopher Pike]] (1995). *Red Dice*. Pocket Books.
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

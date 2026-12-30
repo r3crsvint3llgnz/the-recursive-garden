@@ -1,0 +1,13 @@
+---
+{"title":"Patterns in the Dark","author":"[[Lindsay-Buroker|Lindsay Buroker]]","isbn":null,"isbn13":null,"publisher":null,"year":null,"pages":null,"status":"read","date_added":"2026-12-29","date_started":"2021-05-19","date_finished":"2021-05-20","my_rating":4,"year_read":2021,"format":["audio"],"goodreads_rating":null,"goodreads_id":null,"categories":["Fantasy"],"tags":["book","fiction"],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Publication1/v4/13/af/18/13af189a-1ad7-593a-1205-1f97553d9feb/9781310204135.jpg/1200x1200bb.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"Dragon Blood","series_number":4,"first_published":null,"url":null,"dg-publish":true,"summary":null,"permalink":"/03-databanks/books/patterns-in-the-dark/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Patterns in the Dark","author":"[[Lindsay-Buroker|Lindsay Buroker]]","isbn":null,"isbn13":null,"publisher":null,"year":null,"pages":null,"status":"read","date_added":"2026-12-29","date_started":"2021-05-19","date_finished":"2021-05-20","my_rating":4,"year_read":2021,"format":["audio"],"goodreads_rating":null,"goodreads_id":null,"categories":["Fantasy"],"tags":["book","fiction"],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Publication1/v4/13/af/18/13af189a-1ad7-593a-1205-1f97553d9feb/9781310204135.jpg/1200x1200bb.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"Dragon Blood","series_number":4,"first_published":null,"url":null,"summary":null}}
+---
+
+# Patterns in the Dark
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication1/v4/13/af/18/13af189a-1ad7-593a-1205-1f97553d9feb/9781310204135.jpg/1200x1200bb.jpg" alt="Cover of Patterns in the Dark" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Lindsay Buroker</span></p><p><strong>Series: </strong><span>Dragon Blood, book 4</span></p><p><strong>Genre: </strong><span>Fantasy</span></p><p><strong>Started: </strong><span>May 19, 2021</span></p><p><strong>Finished: </strong><span>May 20, 2021</span></p><p><strong>Format: </strong><span>Audiobook</span></p><p><strong>My rating: </strong><span>★★★★ (4 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[Lindsay-Buroker\|Lindsay Buroker]]. *Patterns in the Dark*.
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

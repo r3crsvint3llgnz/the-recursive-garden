@@ -1,0 +1,13 @@
+---
+{"title":"The Blade's Memory","author":"[[Lindsay-Buroker|Lindsay Buroker]]","isbn":null,"isbn13":null,"publisher":null,"year":null,"pages":null,"status":"read","date_added":"2026-12-29","date_started":"2021-05-20","date_finished":"2021-05-24","my_rating":4,"year_read":2021,"format":["audio"],"goodreads_rating":null,"goodreads_id":null,"categories":["Fantasy"],"tags":["book","fiction"],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Publication1/v4/b5/0e/ff/b50eff6f-517d-63de-8c4a-d07443a912e5/9781311284532.jpg/1200x1200bb.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"Dragon Blood","series_number":5,"first_published":null,"url":null,"dg-publish":true,"summary":null,"permalink":"/03-databanks/books/the-blades-memory/","dgPassFrontmatter":true,"dg-note-properties":{"title":"The Blade's Memory","author":"[[Lindsay-Buroker|Lindsay Buroker]]","isbn":null,"isbn13":null,"publisher":null,"year":null,"pages":null,"status":"read","date_added":"2026-12-29","date_started":"2021-05-20","date_finished":"2021-05-24","my_rating":4,"year_read":2021,"format":["audio"],"goodreads_rating":null,"goodreads_id":null,"categories":["Fantasy"],"tags":["book","fiction"],"cover":"https://is1-ssl.mzstatic.com/image/thumb/Publication1/v4/b5/0e/ff/b50eff6f-517d-63de-8c4a-d07443a912e5/9781311284532.jpg/1200x1200bb.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"Dragon Blood","series_number":5,"first_published":null,"url":null,"summary":null}}
+---
+
+# The Blade's Memory
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication1/v4/b5/0e/ff/b50eff6f-517d-63de-8c4a-d07443a912e5/9781311284532.jpg/1200x1200bb.jpg" alt="Cover of The Blade's Memory" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Lindsay Buroker</span></p><p><strong>Series: </strong><span>Dragon Blood, book 5</span></p><p><strong>Genre: </strong><span>Fantasy</span></p><p><strong>Started: </strong><span>May 20, 2021</span></p><p><strong>Finished: </strong><span>May 24, 2021</span></p><p><strong>Format: </strong><span>Audiobook</span></p><p><strong>My rating: </strong><span>★★★★ (4 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[Lindsay-Buroker\|Lindsay Buroker]]. *The Blade's Memory*.
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

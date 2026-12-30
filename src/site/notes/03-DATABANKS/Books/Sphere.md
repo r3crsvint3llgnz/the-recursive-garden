@@ -1,0 +1,13 @@
+---
+{"title":"Sphere","author":"[[Michael-Crichton|Michael Crichton]]","isbn":null,"isbn13":"9780394561103","publisher":"Alfred A. Knopf","year":1987,"pages":385,"status":"read","date_added":"2026-12-29","date_started":"2018-09-28","date_finished":"2018-10-17","my_rating":5,"year_read":2018,"format":["audio"],"goodreads_rating":null,"goodreads_id":null,"categories":["Science fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/12007642-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":null,"series_number":null,"first_published":null,"url":"https://openlibrary.org/works/OL46917W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/sphere/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Sphere","author":"[[03-DATABANKS/Authors/Michael-Crichton|Michael Crichton]]","isbn":null,"isbn13":"9780394561103","publisher":"Alfred A. Knopf","year":1987,"pages":385,"status":"read","date_added":"2026-12-29","date_started":"2018-09-28","date_finished":"2018-10-17","my_rating":5,"year_read":2018,"format":["audio"],"goodreads_rating":null,"goodreads_id":null,"categories":["Science fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/12007642-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":null,"series_number":null,"first_published":null,"url":"https://openlibrary.org/works/OL46917W","summary":null}}
+---
+
+# Sphere
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/12007642-L.jpg" alt="Cover of Sphere" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Michael Crichton</span></p><p><strong>Published: </strong><span>1987</span></p><p><strong>Genre: </strong><span>Science fiction</span></p><p><strong>Pages: </strong><span>385</span></p><p><strong>Started: </strong><span>September 28, 2018</span></p><p><strong>Finished: </strong><span>October 17, 2018</span></p><p><strong>Format: </strong><span>Audiobook</span></p><p><strong>My rating: </strong><span>★★★★★ (5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Michael-Crichton\|Michael Crichton]] (1987). *Sphere*. Alfred A. Knopf. https://openlibrary.org/works/OL46917W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

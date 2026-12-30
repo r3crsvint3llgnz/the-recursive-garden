@@ -1,0 +1,13 @@
+---
+{"title":"Quantum Void","author":"[[Douglas-Phillips|Douglas Phillips]]","isbn":null,"isbn13":"9781973583936","publisher":"Independently published","year":2018,"pages":353,"status":"read","date_added":"2026-12-29","date_started":null,"date_finished":null,"my_rating":4,"year_read":2021,"format":["audio"],"goodreads_rating":null,"goodreads_id":null,"categories":["Science fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/13234751-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"Quantum Series","series_number":2,"first_published":null,"url":"https://openlibrary.org/works/OL27696706W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/quantum-void/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Quantum Void","author":"[[Douglas-Phillips|Douglas Phillips]]","isbn":null,"isbn13":"9781973583936","publisher":"Independently published","year":2018,"pages":353,"status":"read","date_added":"2026-12-29","date_started":null,"date_finished":null,"my_rating":4,"year_read":2021,"format":["audio"],"goodreads_rating":null,"goodreads_id":null,"categories":["Science fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/13234751-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"Quantum Series","series_number":2,"first_published":null,"url":"https://openlibrary.org/works/OL27696706W","summary":null}}
+---
+
+# Quantum Void
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/13234751-L.jpg" alt="Cover of Quantum Void" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Douglas Phillips</span></p><p><strong>Series: </strong><span>Quantum Series, book 2</span></p><p><strong>Published: </strong><span>2018</span></p><p><strong>Genre: </strong><span>Science fiction</span></p><p><strong>Pages: </strong><span>353</span></p><p><strong>Finished: </strong><span>2021</span></p><p><strong>Format: </strong><span>Audiobook</span></p><p><strong>My rating: </strong><span>★★★★ (4 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[Douglas-Phillips\|Douglas Phillips]] (2018). *Quantum Void*. Independently published. https://openlibrary.org/works/OL27696706W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

@@ -1,0 +1,13 @@
+---
+{"title":"The Time Machine / The Invisible Man","author":"[[HG-Wells|H.G. Wells]]","isbn":"1593083254","isbn13":"9781593083250","publisher":"Barnes & Noble Classics","year":2005,"pages":288,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":4.1,"goodreads_id":"17136","categories":["Science fiction","Classics"],"tags":["book","fiction","mentally-ill"],"cover":"https://covers.openlibrary.org/b/id/1983420-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":null,"series_number":null,"first_published":null,"url":null,"dg-publish":true,"summary":null,"permalink":"/03-databanks/books/the-time-machine-the-invisible-man/","dgPassFrontmatter":true,"dg-note-properties":{"title":"The Time Machine / The Invisible Man","author":"[[03-DATABANKS/Authors/HG-Wells|H.G. Wells]]","isbn":"1593083254","isbn13":"9781593083250","publisher":"Barnes & Noble Classics","year":2005,"pages":288,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":4.1,"goodreads_id":"17136","categories":["Science fiction","Classics"],"tags":["book","fiction","mentally-ill"],"cover":"https://covers.openlibrary.org/b/id/1983420-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":null,"series_number":null,"first_published":null,"url":null,"summary":null}}
+---
+
+# The Time Machine / The Invisible Man
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/1983420-L.jpg" alt="Cover of The Time Machine / The Invisible Man" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>H.G. Wells</span></p><p><strong>Published: </strong><span>2005</span></p><p><strong>Genre: </strong><span>Science fiction, Classics</span></p><p><strong>Pages: </strong><span>288</span></p><p><strong>My rating: </strong><span>★★★★★ (5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/HG-Wells\|H.G. Wells]] (2005). *The Time Machine / The Invisible Man*. Barnes & Noble Classics.
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

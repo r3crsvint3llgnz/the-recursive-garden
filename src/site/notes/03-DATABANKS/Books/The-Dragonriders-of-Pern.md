@@ -1,0 +1,13 @@
+---
+{"title":"The Dragonriders of Pern","author":"[[Anne-McCaffrey|Anne McCaffrey]]","isbn":"0785729194","isbn13":"9780785729198","publisher":"Turtleback Books","year":1988,"pages":864,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":4.28,"goodreads_id":"61942","categories":["Science fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/538243-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Dragonriders of Pern","series_number":null,"first_published":null,"url":"https://openlibrary.org/works/OL73344W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/the-dragonriders-of-pern/","dgPassFrontmatter":true,"dg-note-properties":{"title":"The Dragonriders of Pern","author":"[[03-DATABANKS/Authors/Anne-McCaffrey|Anne McCaffrey]]","isbn":"0785729194","isbn13":"9780785729198","publisher":"Turtleback Books","year":1988,"pages":864,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":4.28,"goodreads_id":"61942","categories":["Science fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/538243-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Dragonriders of Pern","series_number":null,"first_published":null,"url":"https://openlibrary.org/works/OL73344W","summary":null}}
+---
+
+# The Dragonriders of Pern
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/538243-L.jpg" alt="Cover of The Dragonriders of Pern" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Anne McCaffrey</span></p><p><strong>Series: </strong><span>Dragonriders of Pern</span></p><p><strong>Published: </strong><span>1988</span></p><p><strong>Genre: </strong><span>Science fiction</span></p><p><strong>Pages: </strong><span>864</span></p><p><strong>My rating: </strong><span>★★★★★ (5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Anne-McCaffrey\|Anne McCaffrey]] (1988). *The Dragonriders of Pern*. Turtleback Books. https://openlibrary.org/works/OL73344W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

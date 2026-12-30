@@ -1,0 +1,13 @@
+---
+{"title":"The Complete Adventures of Curious George","author":"[[Margret-Rey|Margret Rey]]","isbn":"0618164413","isbn13":"9780618164417","publisher":"HMH Books","year":2001,"pages":422,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":4,"year_read":null,"format":null,"goodreads_rating":4.23,"goodreads_id":"808853","categories":["Children's fiction"],"tags":["book","fiction","juvenile-fiction"],"cover":"https://covers.openlibrary.org/b/id/393639-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":null,"series_number":null,"first_published":null,"url":"https://openlibrary.org/works/OL536444W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/the-complete-adventures-of-curious-george/","dgPassFrontmatter":true,"dg-note-properties":{"title":"The Complete Adventures of Curious George","author":"[[03-DATABANKS/Authors/Margret-Rey|Margret Rey]]","isbn":"0618164413","isbn13":"9780618164417","publisher":"HMH Books","year":2001,"pages":422,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":4,"year_read":null,"format":null,"goodreads_rating":4.23,"goodreads_id":"808853","categories":["Children's fiction"],"tags":["book","fiction","juvenile-fiction"],"cover":"https://covers.openlibrary.org/b/id/393639-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":null,"series_number":null,"first_published":null,"url":"https://openlibrary.org/works/OL536444W","summary":null}}
+---
+
+# The Complete Adventures of Curious George
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/393639-L.jpg" alt="Cover of The Complete Adventures of Curious George" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Margret Rey</span></p><p><strong>Published: </strong><span>2001</span></p><p><strong>Genre: </strong><span>Children's fiction</span></p><p><strong>Pages: </strong><span>422</span></p><p><strong>My rating: </strong><span>★★★★ (4 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Margret-Rey\|Margret Rey]] (2001). *The Complete Adventures of Curious George*. HMH Books. https://openlibrary.org/works/OL536444W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]
