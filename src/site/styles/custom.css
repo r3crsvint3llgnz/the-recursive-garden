@@ -8,8 +8,9 @@
    the page marker. Orange means "live": links, the marks, the active item.
 
    Light mode: html.rg-light (set by components/user/common/head/theme-init.njk from the
-   visitor's choice or their system setting) swaps the palette for warm paper; text
-   orange darkens to #b8460b so it passes WCAG AA on the light background. */
+   visitor's choice or their system setting) swaps the palette for a neutral near-white
+   page with white panels. Orange text darkens to #c2410c so it passes WCAG AA; decoration
+   keeps the bright orange, and section banners stay black in both modes. */
 /* self-hosted fonts (img/rg-fonts, OFL; same files as recursiveintelligence.io) */
 /* unique name: obsidian-base.css also declares "Inter", and its weight-400 file 404s, which wins the match */
 @font-face { font-family: "RG Inter"; src: url("/img/rg-fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
@@ -66,8 +67,8 @@ body.theme-dark {
   --h4-color: var(--rg-text-strong);
   --h5-color: var(--rg-text-strong);
   --h6-color: var(--rg-text-strong);
-  --graph-main: #d9570f;           /* 5.3:1 on black, 3.6:1 on paper: the graph reads colors once */
-  --graph-muted: #7c8391;          /* 5.5:1 on black, 3.5:1 on paper */
+  --graph-main: #d9570f;           /* 5.3:1 on black, 3.8:1 on light: the graph reads colors once */
+  --graph-muted: #7c8391;          /* 5.5:1 on black, 3.7:1 on light */
 
   --font-text: var(--rg-sans);
   --font-text-theme: var(--rg-sans);
@@ -87,24 +88,25 @@ body.theme-dark {
 html.rg-light,
 html.rg-light body.theme-dark {
   color-scheme: light;
-  --rg-bg: #f6f4ef;
-  --rg-s1: #efece5;
-  --rg-s2: #e8e4db;
-  --rg-line: rgba(0, 0, 0, 0.1);
-  --rg-line-hi: rgba(0, 0, 0, 0.18);
-  --rg-text: #1f1f1f;
-  --rg-text-strong: #111111;
-  --rg-muted: #5b6270;
-  --rg-faint: #5b6270;
-  --rg-accent: #b8460b;
-  --rg-accent-strong: #9a3412;
-  --rg-accent-line: rgba(184, 70, 11, 0.45);
+  --rg-bg: #fafafa;
+  --rg-s1: #ffffff;
+  --rg-s2: #f1f1f2;
+  --rg-line: rgba(0, 0, 0, 0.09);
+  --rg-line-hi: rgba(0, 0, 0, 0.17);
+  --rg-text: #26272b;
+  --rg-text-strong: #0a0a0a;
+  --rg-muted: #5d6068;
+  --rg-faint: #6b6e76;
+  --rg-accent: #c2410c;            /* 5.0:1 on the page */
+  --rg-accent-strong: #ff6600;     /* 2.8:1: decoration only, never text */
+  --interactive-accent: var(--rg-accent);  /* the base theme sets text in this one */
+  --rg-accent-line: rgba(255, 102, 0, 0.55);
   --rg-stripe-a: #ff6600;
-  --rg-stripe-b: #1a1a1a;
+  --rg-stripe-b: #0a0a0a;
   --rg-selection: rgba(255, 102, 0, 0.22);
-  --rg-callout-primary: 184, 70, 11;
+  --rg-callout-primary: 194, 65, 12;
   --rg-callout-hot: 173, 61, 11;
-  --rg-callout-neutral: 91, 98, 112;
+  --rg-callout-neutral: 93, 96, 104;
   --rg-callout-success: 22, 122, 60;
   --rg-callout-warning: 135, 90, 0;
   --rg-callout-danger: 185, 28, 28;
@@ -157,6 +159,8 @@ main.content {
   min-width: 0;
 }
 
+/* 1401px, not lower: under that the base theme stacks this panel below the note, and pinning it
+   there pushed the graph and backlinks off the bottom of the window */
 @media (min-width: 1401px) {
   .content {
     max-width: min(
@@ -166,13 +170,6 @@ main.content {
     );
   }
 
-  .sidebar {
-    width: var(--dg-right-panel-width);
-    max-width: var(--dg-right-panel-width);
-  }
-}
-
-@media (min-width: 1100px) {
   aside > .sidebar {
     left: auto !important;
     right: 0 !important;
@@ -189,7 +186,12 @@ main.content {
 #tooltip-wrapper {
   max-width: min(400px, calc(100vw - 24px)) !important;
   overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid var(--rg-line-hi);
 }
+/* the stock preview opens with the site's name, not the note's, and copies the light/dark button */
+#tooltip-content > div:first-child,
+#tooltip-content .rg-theme-toggle { display: none; }
 
 /* ---- prose: Inter at a readable measure ---- */
 main.content,
@@ -487,7 +489,11 @@ pre.dataview-error,
   main.content li { font-size: 16px; }
   .callout { padding: 10px 12px; }
   main.content table { display: block; overflow-x: auto; }
-  .rg-theme-toggle { position: static; display: inline-block; margin: 0 0 0.8rem; }
+}
+/* pinned to the corner only where the right-hand panel leaves it room; narrower, it covered the
+   note's text or the search button */
+@media (max-width: 1400.98px) {
+  .rg-theme-toggle { position: static; display: block; width: fit-content; margin: 0 0 0.8rem auto; }
 }
 
 /* ---- review fixes (PR 150) ---- */
@@ -496,7 +502,7 @@ pre.dataview-error,
 main.content :is(h2, h3):empty,
 main.content :is(h2, h3, p).block-language-dataview:not(:has(*)) { display: none; }
 
-/* code in light mode: a paper panel, not a black chip */
+/* code in light mode: a pale panel, not a black chip */
 html.rg-light main.content :is(code, pre, pre[class*="language-"], code[class*="language-"]) {
   background: var(--rg-s2) !important;
   color: var(--rg-text) !important;
@@ -521,11 +527,17 @@ main.content img { max-width: 100%; }
 body :is(.search-button, .search-container, .search-box, .search-box input, kbd,
   .graph-controls, .callout, .youtube-embed iframe, .obsidian-base-card) { border-radius: 0 !important; }
 body .search-container .search-box { box-shadow: none !important; border: 1px solid var(--rg-line-hi) !important; }
+/* and flatten the shadows it puts on controls */
+body #graph-controls { box-shadow: none; border: 1px solid var(--rg-line); border-radius: 0; }
+body button.rg-theme-toggle { box-shadow: none !important; }
 mark { background: var(--rg-selection); color: inherit; }
 
 /* ---- section banners: live text, not images (components/user/common/beforeContent/rg-banner.njk,
    pages and wording in _data/rgBanners.json) ---- */
 main.content .rg-banner {
+  /* black in both modes, so its text keeps the dark-mode colors */
+  --rg-muted: #a5adbb;
+  --rg-accent: #ff8533;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -538,19 +550,22 @@ main.content .rg-banner {
   background: #000;
   border: 1px solid var(--rg-line);
 }
-/* particle field (SVG noise thresholded to specks), densest at the right edge */
-main.content .rg-banner::before {
-  content: "";
+/* particle field (SVG noise thresholded to specks), densest at the right edge: the outer box holds
+   the fade still while the inner layer, one tile wider, drifts under it */
+main.content .rg-banner-specks {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.52 0 0 0 0 0.2 0 0 0 11 -7.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 260px 260px;
+  overflow: hidden;
   -webkit-mask-image: radial-gradient(ellipse 60% 100% at 95% 55%, #000 0%, rgba(0, 0, 0, 0.4) 45%, transparent 78%);
           mask-image: radial-gradient(ellipse 60% 100% at 95% 55%, #000 0%, rgba(0, 0, 0, 0.4) 45%, transparent 78%);
 }
-html.rg-light main.content .rg-banner::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.72 0 0 0 0 0.27 0 0 0 0 0.04 0 0 0 11 -7.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+main.content .rg-banner-specks::before {
+  content: "";
+  position: absolute;
+  inset: 0 -260px 0 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.52 0 0 0 0 0.2 0 0 0 11 -7.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 260px 260px;
 }
 /* warm glow behind the particles */
 main.content .rg-banner::after {
@@ -596,19 +611,14 @@ main.content .rg-banner .rg-banner-sub {
   font-size: clamp(13px, 1.2vw, 15px);
   color: var(--rg-accent);
 }
-html.rg-light main.content .rg-banner {
-  background: var(--rg-s1);
-  border-color: var(--rg-line-hi);
-}
-html.rg-light main.content .rg-banner::after {
-  background: radial-gradient(ellipse 45% 85% at 95% 55%, rgba(255, 102, 0, 0.1), transparent 70%);
-}
-html.rg-light main.content .rg-banner .rg-banner-title { color: var(--rg-text-strong); }
 
 /* the note's own banner image is superseded by the live banner */
 main.content > .rg-banner + p:has(img) { display: none; }
 
-/* the banner is the visible title; the inline-title h1 stays for screen readers */
+/* the banner is the visible title; the inline-title h1, and a "# Title" that opens the note right
+   under the banner, stay for screen readers */
+main.content > .rg-banner + h1,
+main.content > .rg-banner + p:has(img) + h1,
 main.content:has(> .rg-banner) > header > h1 {
   position: absolute !important;
   width: 1px; height: 1px;
@@ -632,3 +642,184 @@ main.content:has(> header ~ h1):not(:has(> header ~ :is(h2, h3, h4, h5, h6) ~ h1
   body main.content { padding-top: calc(var(--rg-nav-h, 64px) + 20px); }
   main.content :is(h1, h2, h3, h4, h5, h6)[id] { scroll-margin-top: calc(var(--rg-nav-h, 64px) + 16px); }
 }
+
+/* the site menu replaced the link row that followed some notes' last divider */
+main.content > hr:last-child { display: none; }
+
+/* ---- book tables shown as cover grids (bookTablesToGrids in src/helpers/userSetup.js) ---- */
+main.content .rg-books {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 24px 16px;
+  max-width: none;
+  margin: 0.4rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+main.content .rg-books > li { min-width: 0; max-width: none; margin: 0; padding: 0; }
+main.content .rg-books > li::before, main.content .rg-books > li::marker { content: none; }
+main.content .rg-books .rg-book { display: block; color: var(--rg-text-strong); text-decoration: none !important; }
+main.content .rg-books a.rg-book:hover { color: var(--rg-accent); }
+main.content .rg-book img,
+main.content .rg-book-nocover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  margin: 0 0 8px;
+  object-fit: contain;   /* some covers are square: show all of them */
+  background: var(--rg-s2);
+  border-radius: 0;
+  outline: 1px solid var(--rg-line-hi);
+  outline-offset: -1px;
+}
+main.content a.rg-book:hover img { outline: 2px solid var(--rg-accent); outline-offset: -2px; }
+.rg-book-title { display: block; overflow-wrap: anywhere; font-size: 14px; font-weight: 600; line-height: 1.35; }
+main.content .rg-books > li > div { margin: 3px 0 0; font-size: 13px; line-height: 1.4; color: var(--rg-muted); }
+main.content .rg-books > li > .rg-book-meta { font-family: var(--rg-mono); font-size: 11px; }
+main.content .rg-books > li > .rg-book-stars { letter-spacing: 1px; color: var(--rg-accent); }
+
+/* ---- site menu (components/user/filetree/afterTitle/rg-nav.njk) ---- */
+nav .rg-nav { margin: 10px 0 16px; padding: 0; list-style: none; }
+nav .rg-nav li { margin: 0; padding: 0; }
+.navbar .rg-nav { display: none; }               /* phones: the menu button opens the panel that has it */
+/* components/user/filetree/beforeTitle/rg-menu-button.njk, in place of the stock opener */
+.filetree-sidebar .rg-menu-button,
+.navbar-inner:has(.rg-menu-button) > span:first-child { display: none; }
+button.rg-menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 4px 0 -10px;
+  padding: 0;
+  font-size: 1.5rem;
+  color: var(--rg-text);
+  background: none;
+  border: 0;
+  box-shadow: none;
+  cursor: pointer;
+}
+button.rg-menu-button:hover { color: var(--rg-accent); background: none; box-shadow: none; }
+.filetree-sidebar .home-link { display: none; }  /* the menu's first item is Home */
+.rg-nav a {
+  display: block;
+  padding: 5px 10px;
+  font-size: 13px;
+  color: var(--rg-text);
+  text-decoration: none;
+  border-left: 2px solid var(--rg-line);
+}
+.rg-nav a:hover { color: var(--rg-accent); }
+.rg-nav a[aria-current] { color: var(--rg-accent); border-left-color: var(--rg-accent); }
+
+/* ---- home: featured panel (components/user/index/beforeContent/rg-featured.njk) ---- */
+main.content .rg-featured {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 2.2rem;
+}
+main.content .rg-featured p { max-width: none; margin: 0; }
+main.content .rg-featured .rg-featured-label {
+  grid-column: 1 / -1;
+  font-family: var(--rg-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rg-muted);
+}
+.rg-feat {
+  position: relative;
+  min-width: 0;
+  padding: 18px;
+  background: var(--rg-s1);
+  border: 1px solid var(--rg-line);
+}
+.rg-feat:not(.rg-feat-lead):hover { border-color: var(--rg-accent-line); }
+.rg-feat-lead { grid-column: 1 / -1; padding-bottom: 10px; }
+.rg-feat:last-of-type:nth-of-type(even) { grid-column: 1 / -1; } /* an odd card out fills its row */
+.rg-feat-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+main.content .rg-feat h2 { margin: 0 0 0.3rem; font-size: 1.15rem; line-height: 1.3; }
+main.content .rg-feat-lead h2 { font-size: 1.45rem; }
+main.content .rg-feat a { color: inherit; text-decoration: none !important; }
+main.content .rg-feat h2 a::after { content: " \2192"; font-family: var(--rg-mono); color: var(--rg-accent); }
+/* a small card is one link: its title link covers the panel */
+main.content .rg-feat:not(.rg-feat-lead) h2 a::before { content: ""; position: absolute; inset: 0; }
+main.content .rg-feat p { font-size: 15px; line-height: 1.55; color: var(--rg-muted); }
+
+main.content .rg-shelf {
+  display: flex;
+  gap: 12px;
+  margin: -4px 0 0;
+  padding: 4px 0 8px;   /* the top 4px is room for a cover to lift without being clipped */
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rg-line-hi) transparent;
+}
+main.content .rg-shelf li { flex: 0 0 112px; max-width: none; margin: 0; padding: 0; scroll-snap-align: start; }
+main.content .rg-shelf li::before, main.content .rg-shelf li::marker { content: none; }
+main.content .rg-shelf a { position: relative; display: block; }
+main.content .rg-shelf img {
+  display: block;
+  width: 112px;
+  height: 168px;
+  margin: 0;
+  object-fit: contain;
+  background: var(--rg-s2);
+  outline: 1px solid var(--rg-line-hi);
+  outline-offset: -1px;
+  font-size: 12px;
+}
+main.content .rg-shelf a:hover img { outline: 2px solid var(--rg-accent); outline-offset: -2px; }
+main.content .rg-shelf a:focus-visible { outline-offset: -2px; z-index: 1; }
+.rg-shelf a span { display: block; margin-top: 6px; font-family: var(--rg-mono); font-size: 11px; line-height: 1.4; color: var(--rg-muted); }
+.rg-shelf a .is-live { color: var(--rg-accent); }
+.rg-shelf-nav { flex: none; display: flex; gap: 6px; }
+.rg-shelf-nav[hidden] { display: none; }
+.rg-shelf-nav button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-family: var(--rg-mono);
+  font-size: 14px;
+  color: var(--rg-text);
+  background: var(--rg-bg);
+  border: 1px solid var(--rg-line-hi);
+  border-radius: 0;
+  box-shadow: none;
+  cursor: pointer;
+}
+.rg-shelf-nav button:hover:not([aria-disabled="true"]) { color: var(--rg-accent); border-color: var(--rg-accent-line); }
+.rg-shelf-nav button[aria-disabled="true"] { color: var(--rg-faint); opacity: 0.5; cursor: default; }
+@media (max-width: 600px) {
+  main.content .rg-featured { grid-template-columns: minmax(0, 1fr); }
+  .rg-shelf-nav { display: none; } /* swipe instead; the text needs the width */
+}
+
+/* the panel sits between the live banner and the note's superseded banner image: keep that hidden */
+main.content > .rg-banner + .rg-featured + p:has(img) { display: none; }
+/* and the banner gives up height so the shelf and the intro move up */
+main.content .rg-banner:has(+ .rg-featured) { min-height: 0; margin-bottom: 1.4rem; padding-block: clamp(22px, 2.4vw, 34px); }
+
+/* ---- motion this file adds: skipped for visitors who ask for reduced motion ---- */
+@media (prefers-reduced-motion: no-preference) {
+  /* pages fade into each other; browsers without support just load the page as before */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 160ms; }
+
+  .rg-shelf { scroll-behavior: smooth; }
+  .rg-feat { transition: border-color 160ms ease; }
+  main.content :is(.rg-shelf, .rg-book) img { transition: transform 160ms ease; }
+  main.content :is(.rg-shelf a, a.rg-book):hover:not(:focus-visible) img { transform: translateY(-4px); }  /* the focus ring stays put */
+
+  /* five seconds, then still: longer needs a pause button (WCAG 2.2.2). Whole-pixel steps, because
+     the specks are a pixel wide and blur when they sit between pixels */
+  main.content .rg-banner-specks::before { animation: rg-drift 5s steps(30) forwards; }
+}
+@keyframes rg-drift { to { transform: translateX(-30px); } }

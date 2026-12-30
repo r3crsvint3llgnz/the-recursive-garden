@@ -3,6 +3,7 @@
 {%- set rgb = rgBanners[page.url] -%}
 {%- if rgb -%}
 <div class="rg-banner">
+  <div class="rg-banner-specks" aria-hidden="true"></div>
   <p class="rg-banner-kicker">// {{ rgb.kicker }}</p>
   {%- if settings.dgShowInlineTitle === true %}
   <p class="rg-banner-title" aria-hidden="true">{{ rgb.title }}</p>

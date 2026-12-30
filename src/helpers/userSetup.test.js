@@ -1,5 +1,298 @@
-import { describe, it, expect } from 'vitest';
-import { tocLabels, rgDescription, shorten, decode, tidyDataview, unresolvedLinksToText, userEleventySetup } from './userSetup.js';
+import { describe, it, expect, vi } from 'vitest';
+import { parse } from 'node-html-parser';
+import { tocLabels, rgDescription, shorten, decode, tidyDataview, unresolvedLinksToText, userEleventySetup, rgPublished, rgFeatured, bookTablesToGrids } from './userSetup.js';
+
+describe('bookTablesToGrids', () => {
+  const cover = '<img src="https://covers.openlibrary.org/b/id/1-L.jpg" height="120">';
+  const link = (slug, text) => `<a class="internal-link" href="/books/${slug}/">${text}</a>`;
+  const table = (heads, ...rows) =>
+    `<table><thead><tr>${heads.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows
+      .map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const cards = (html, titles) => parse(bookTablesToGrids(html, titles)).querySelectorAll('.rg-books > li');
+
+  it('turns each row into a card with the book\'s own title and a smaller cover', () => {
+    const [card] = cards(
+      table(['', 'Book', 'Author', 'Year'], [cover, link('a-b', 'A-B'), 'Ann Lee', '2017']),
+      new Map([['/books/a-b/', 'A & B: "Two"']]));
+    expect(card.querySelector('a').getAttribute('href')).toBe('/books/a-b/');
+    expect(card.querySelector('img').getAttribute('src')).toBe('https://covers.openlibrary.org/b/id/1-M.jpg');
+    expect(card.querySelector('.rg-book-title').innerHTML).toBe('A &amp; B: &quot;Two&quot;');
+    expect(card.querySelector('.rg-book-by').text).toBe('Ann Lee');
+    expect(card.querySelector('.rg-book-meta').text).toBe('2017');
+  });
+
+  it('falls back to the link text when the title is unknown', () => {
+    expect(cards(table(['', 'Book'], [cover, link('x', 'X-Y')]))[0].querySelector('.rg-book-title').text).toBe('X-Y');
+  });
+
+  it('shows ratings as stars, whether typed as a number or as stars', () => {
+    const rated = (v) => cards(table(['', 'Book', '★'], [cover, link('x', 'X'), v]))[0].querySelector('.rg-book-stars');
+    expect(rated('4.5').text).toBe('★★★★½');
+    expect(rated('4.5').getAttribute('aria-label')).toBe('4.5 out of 5');
+    expect(rated('★★★☆☆').text).toBe('★★★');
+    for (const none of ['', '-']) expect(cards(table(['', 'Book', '★'], [cover, link('x', 'X'), none]))[0].querySelectorAll('div')).toHaveLength(0);
+  });
+
+  it('shows a rating it cannot turn into stars as it was written', () => {
+    for (const odd of ['4/5', '4.3', '0', '9']) {
+      const [card] = cards(table(['', 'Book', '★'], [cover, link('x', 'X'), odd]));
+      expect(card.querySelector('.rg-book-stars')).toBeNull();
+      expect(card.querySelector('.rg-book-meta').text).toBe(`★ ${odd}`);
+    }
+  });
+
+  it('keeps a cell that holds only an image, and a list in any column', () => {
+    const [card] = cards(table(['', 'Book', 'Format', 'Status'], [cover, link('x', 'X'), '<img src="audio.png">', '<ul><li>read</li></ul>']));
+    const [format, status] = card.querySelectorAll('.rg-book-meta');
+    expect(format.querySelector('img')).not.toBeNull();
+    expect(status.querySelector('li').text).toBe('read');
+  });
+
+  it('keeps the class the hover preview needs', () => {
+    expect(cards(table(['', 'Book'], [cover, link('x', 'X')]))[0].querySelector('a.internal-link')).not.toBeNull();
+  });
+
+  it('labels other columns, keeps a summary, and skips blank cells', () => {
+    const [full, blank] = cards(table(['', 'Book', 'Year', 'Finished', 'Summary'],
+      [cover, link('x', 'X'), '2015', 'May 1, 2026', 'Good &amp; short.'], [cover, link('y', 'Y'), '', '', '-']));
+    expect(full.querySelectorAll('.rg-book-meta').map((m) => m.text)).toEqual(['2015', 'finished May 1, 2026']);
+    expect(full.querySelector('.rg-book-summary').innerHTML).toBe('Good &amp; short.');
+    expect(blank.querySelectorAll('div')).toHaveLength(0);
+  });
+
+  it('lists several authors and keeps a link to a published one', () => {
+    const [card] = cards(table(['', 'Book', 'Author'],
+      [cover, link('x', 'X'), '<ul><li><a href="/ann/">Ann</a></li><li><span class="rg-unresolved">Bo</span></li></ul>']));
+    expect(card.querySelector('.rg-book-by').innerHTML).toBe('<a href="/ann/">Ann</a>, Bo');
+    const [inline] = cards(table(['', 'Book', 'Author'],
+      [cover, link('x', 'X'), '<span class="rg-unresolved">Bo</span>, <a href="/ann/">Ann</a>']));
+    expect(inline.querySelector('.rg-book-by').innerHTML).toBe('Bo, <a href="/ann/">Ann</a>');
+  });
+
+  it('leaves every other table exactly as it was', () => {
+    const row = [cover, link('x', 'X')];
+    const others = {
+      plain: table(['A', 'B'], ['1', link('x', 'X')]),
+      articles: table(['', 'Article'], [cover, '<a href="/articles/x/">X</a>']) + link('x', 'X'),
+      mixed: table(['', 'Book'], row, ['no cover', link('y', 'Y')]),
+      noLinks: table(['', 'Book'], [cover, '<span class="rg-unresolved">X</span>'], [cover, '<span class="rg-unresolved">Y</span>']),
+      plainName: table(['', 'Book'], row, [cover, 'Y']),
+      linkImage: table(['', 'Book'], [cover, `${link('x', 'X')}<img src="y.png">`]),
+      otherSite: table(['', 'Book'], [cover, '<a href="https://shop.test/books/x/">X</a>']),
+      halfHeader: table(['', 'Book'], row).replace('<th>Book</th>', '<td>Book</td>'),
+      noRows: table(['', 'Book']) + link('x', 'X'),
+      coverText: table(['', 'Book'], [`${cover} signed`, link('x', 'X')]),
+      twoCovers: table(['', 'Book'], [cover + cover, link('x', 'X')]),
+      twoLinks: table(['', 'Book'], [cover, link('x', 'X') + link('y', 'Y')]),
+      extraText: table(['', 'Book'], [cover, `${link('x', 'X')} (reread)`]),
+      noHeader: `<table><tr><td>${cover}</td><td>${link('x', 'X')}</td></tr><tr><td>${cover}</td><td>${link('y', 'Y')}</td></tr></table>`,
+    };
+    for (const [name, html] of Object.entries(others)) expect(bookTablesToGrids(html), name).toBe(html);
+  });
+
+  it('keeps the grid when a book has no published page or no cover', () => {
+    const [ok, unpublished, coverless, dash, emptySrc] = cards(table(['', 'Book', 'Year'],
+      [cover, link('x', 'X'), '2015'],
+      [cover, '<span class="rg-unresolved">Hidden &amp; Co</span>', '2016'],
+      ['', link('y', 'Y'), '2017'], ['-', link('z', 'Z'), ''], ['<img src="">', link('w', 'W'), '']));
+    expect(ok.querySelector('.rg-book-nocover')).toBeNull();
+    expect(unpublished.querySelector('a')).toBeNull();
+    expect(unpublished.querySelector('.rg-book img')).not.toBeNull();
+    expect(unpublished.querySelector('.rg-book-title').innerHTML).toBe('Hidden &amp; Co');
+    expect(unpublished.querySelector('.rg-book-meta').text).toBe('2016');
+    for (const card of [coverless, dash, emptySrc]) {
+      expect(card.querySelector('img')).toBeNull();
+      expect(card.querySelector('.rg-book-nocover')).not.toBeNull();
+    }
+    expect(coverless.querySelector('a.internal-link').getAttribute('href')).toBe('/books/y/');
+  });
+
+  it('says so when one odd row keeps a book table from becoming a grid', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    bookTablesToGrids(table(['', 'Book'], [cover, link('x', 'X')], ['no cover', link('odd', 'Odd Row')]));
+    expect(warn).toHaveBeenCalledWith(expect.stringMatching(/rg-books.*Odd Row/));
+    warn.mockClear();
+    bookTablesToGrids(table(['A', 'B'], ['1', link('x', 'X')]));
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
+  it('escapes text once, whatever the note holds', () => {
+    const [card] = cards(table(['', 'Book', 'a &lt;b&gt;'],
+      ['<img src="https://x.test/a.jpg?a=1&amp;b=%22">', '<a href="/books/x/?a=&quot;b">Use &amp;lt;b&amp;gt; &gt; "tags"</a>', 'v']));
+    expect(card.querySelector('.rg-book-title').innerHTML).toBe('Use &amp;lt;b&amp;gt; &gt; &quot;tags&quot;');
+    expect(card.querySelector('.rg-book-meta').innerHTML).toBe('a &lt;b&gt; v');
+    expect(card.querySelector('img').rawAttributes.src).toBe('https://x.test/a.jpg?a=1&amp;b=%22');
+    expect(card.querySelector('a').rawAttributes.href).toBe('/books/x/?a=&quot;b');
+  });
+
+  it('finds the title behind a heading link, and converts every book table on the page', () => {
+    const one = table(['', 'Book'], [cover, '<a href="/books/x/#notes">x</a>']);
+    const out = parse(bookTablesToGrids(one + one, new Map([['/books/x/', 'Real']])));
+    expect(out.querySelectorAll('.rg-book-title').map((t) => t.text)).toEqual(['Real', 'Real']);
+    expect(out.querySelector('a').getAttribute('href')).toBe('/books/x/#notes');
+  });
+
+  it('reads the rating column only, up to five stars, and reads headers in any case', () => {
+    const [card] = cards(table(['', 'Book', 'Volume', '★', 'AUTHOR'], [cover, link('x', 'X'), '3', '5', 'Ann']));
+    expect(card.querySelector('.rg-book-meta').text).toBe('volume 3');
+    expect(card.querySelector('.rg-book-stars').text).toBe('★★★★★');
+    expect(card.querySelector('.rg-book-by').text).toBe('Ann');
+    expect(cards(table(['', 'Book', '★'], [cover, link('x', 'X'), '★★½']))[0].querySelector('.rg-book-stars').text).toBe('★★½');
+    expect(cards(table(['', 'Book'], [cover, link('x', 'X'), 'extra']))[0].querySelector('.rg-book-meta').text).toBe('extra');
+  });
+});
+
+describe('tidyDataview: hand-typed menu rows', () => {
+  const row = '[[a/Home\\|🏠 Home]] · [[b/Reading Notes\\|📚 Reading Notes]] · [[About|ℹ️ About]]';
+  const plain = '[[a/Home\\|Home]] · [[About\\|About]]';
+
+  it('removes the link row, with or without emoji, and leaves a blank line', () => {
+    for (const r of [row, plain, `  ${row}  `]) expect(tidyDataview(`# T\n${r}\n---\ntext`)).toBe('# T\n\n---\ntext');
+    expect(tidyDataview(`${row}\ntext\n${row}`)).toBe('\ntext\n');
+  });
+
+  it('keeps a row shown in a code block', () => {
+    const src = `\`\`\`\n${row}\n\`\`\``;
+    expect(tidyDataview(src)).toBe(src);
+  });
+
+  it('keeps a sentence that only contains such a link, and other link rows', () => {
+    const prose = 'Go to [[a/Home|🏠 Home]] · or stay.';
+    const trailing = '[[a/Home|🏠 Home]] · then read on.';
+    const other = '[[a/Ontic|Ontic]] · [[Epistemic]]';
+    const leading = 'See [[a/Home|Home]] · [[About]]';
+    const alone = '[[a/Home|Home]]';
+    for (const text of [prose, trailing, other, leading, alone]) expect(tidyDataview(text)).toBe(text);
+  });
+});
+
+describe('rgPublished', () => {
+  it('keeps only menu items whose page exists, in order, and reports a missing one once', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const items = [{ url: '/library/' }, { url: '/about/' }, { url: '/rdd/' }];
+    expect(rgPublished(items, [{ url: '/rdd/' }, { url: '/about/' }])).toEqual([{ url: '/about/' }, { url: '/rdd/' }]);
+    rgPublished(items, [{ url: '/rdd/' }, { url: '/about/' }]);
+    expect(warn.mock.calls).toEqual([[expect.stringContaining('/library/')]]);
+    warn.mockRestore();
+  });
+});
+
+describe('rgFeatured', () => {
+  // filePathStem lacks a leading date, as Eleventy gives it.
+  const note = (path, url, data = {}) => ({
+    inputPath: `./src/site/notes/${path}.md`,
+    filePathStem: `/notes/${path.replace(/\d{4}-\d\d-\d\d-/, '')}`,
+    url,
+    fileSlug: path.split('/').pop(),
+    data,
+  });
+  const book = (name, data) => note(`03/Books/${name}`, `/b/${name}/`, { title: name, cover: 'https://x.test/c.jpg', ...data });
+  const config = { shelf: ['/reading/'], fallback: ['03/Library', '03/Reading', 'RDD'] };
+  const notes = [
+    note('03/Reading', '/reading/', { title: 'Reading', summary: 'Books.' }),
+    note('RDD', '/rdd/', { title: 'RDD hub' }),
+    book('old', { status: 'read', date_finished: '2025/01/02' }),
+    book('new', { status: ['read'], date_finished: new Date('2026-12-01') }),
+    book('now', { status: 'reading' }),
+    book('queued', { status: 'to-read' }),
+    book('coverless', { status: 'read', date_finished: '2026-12-02', cover: '' }),
+  ];
+
+  it('falls back to the config, skipping unpublished notes', () => {
+    const { items } = rgFeatured(notes, undefined, config, { '/rdd/': { title: 'Banner title' } });
+    expect(items.map((i) => i.title)).toEqual(['Reading', 'Banner title']);
+    expect(items[0]).toMatchObject({ blurb: 'Books.', shelf: true });
+  });
+
+  it("uses the home note's picks in order, with labels", () => {
+    const { items, books } = rgFeatured(notes, ['[[RDD|The framework]]', '[[03/Reading]]'], config);
+    expect(items.map((i) => [i.title, i.shelf])).toEqual([['The framework', false], ['Reading', false]]);
+    expect(books).toEqual([]);
+  });
+
+  it('reads an unquoted YAML wikilink, which arrives as a nested list', () => {
+    expect(rgFeatured(notes, [['RDD']], config).items.map((i) => i.title)).toEqual(['RDD hub']);
+  });
+
+  it('never swaps in a same-named note from another folder, and falls back when no pick is published', () => {
+    expect(rgFeatured(notes, ['[[Private/RDD]]'], config).items.map((i) => i.title)).toEqual(['Reading', 'RDD hub']);
+  });
+
+  it('finds a note whose name starts with a date', () => {
+    const dated = [...notes, note('09/2026-12-01-Essay', '/essay/', { title: 'Essay' })];
+    for (const pick of ['[[2026-12-01-Essay]]', '![[09/2026-12-01-Essay#Part|Essay]]', ' [[ 2026-12-01-Essay ]] ']) {
+      expect(rgFeatured(dated, ['', 7, pick], config).items.map((i) => i.title)).toEqual(['Essay']);
+    }
+  });
+
+  it('prefers the full path, never matches part of a name, and reports a missing pick', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const twins = [note('A/Same', '/a/', { title: 'nested' }), note('Same', '/s/', { title: 'root' }), note('Untitled', '/u/')];
+    expect(rgFeatured(twins, ['[[Same]]', '[[ame]]', '[[Untitled]]'], config).items).toEqual([
+      { url: '/s/', title: 'root', blurb: '', shelf: false },
+      { url: '/u/', title: 'Untitled', blurb: '', shelf: false },
+    ]);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('[[ame]]'));
+    warn.mockRestore();
+  });
+
+  it('gives the shelf to the lead card only, and reports a shelf page that is gone', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const second = rgFeatured(notes, null, { ...config, fallback: ['RDD', '03/Reading'] });
+    expect([second.items.map((i) => i.shelf), second.books]).toEqual([[false, false], []]);
+    expect(warn).not.toHaveBeenCalled();
+    rgFeatured(notes, null, { ...config, shelf: ['/moved/'] });
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('/moved/'));
+    warn.mockRestore();
+  });
+
+  it('accepts a partial finish date, skips a bad one for a good one, and reports a bad one', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { books } = rgFeatured([
+      note('03/Reading', '/reading/'),
+      book('year', { status: 'read', date_finished: 2024 }),
+      book('month', { status: 'read', date_finished: '2026-11' }),
+      book('second', { status: 'read', date_finished: 'spring', reading_finished: '2025-05-06' }),
+      book('both', { status: 'read', date_finished: '2026-10-01', reading_finished: '2020-01-01' }),
+      book('vague', { status: 'read', date_finished: 'last year' }),
+      book('undated', { status: 'read' }),
+      book('dropped', { status: 'abandoned', date_finished: '2026-12-01' }),
+    ], null, { ...config, fallback: ['03/Reading'] });
+    expect(books.map((b) => [b.title, b.note]))
+      .toEqual([['month', '2026-11'], ['both', '2026-10'], ['second', '2025-05'], ['year', '2024']]);
+    expect(warn.mock.calls).toEqual([[expect.stringContaining('vague')]]);
+    warn.mockRestore();
+  });
+
+  it('shows at most 14 real books, with smaller covers', () => {
+    const many = Array.from({ length: 20 }, (_, i) => book(`b${i}`, { status: 'reading' }));
+    const elsewhere = { ...book('x', { status: 'reading' }), inputPath: './src/site/notes/Essays/x.md' };
+    const local = book('local', { status: 'reading', cover: 'img/c.jpg' });
+    const shelf = (...books) => rgFeatured([note('03/Reading', '/reading/'), ...books], null, config).books;
+    expect(shelf(elsewhere, local, ...many).map((b) => b.title)).toEqual(many.slice(0, 14).map((b) => b.data.title));
+    const cover = (url) => shelf(book('b', { status: 'reading', title: 7, cover: url }))[0];
+    expect(cover('http://covers.openlibrary.org/b/id/1-L.jpg').cover).toBe('https://covers.openlibrary.org/b/id/1-M.jpg');
+    expect(cover('https://x.test/1-L.jpg').cover).toBe('https://x.test/1-L.jpg');
+    expect(cover('https://books.google.com/c?id=1&edge=curl&zoom=1'))
+      .toMatchObject({ title: '7', cover: 'https://books.google.com/c?id=1&zoom=1' });
+  });
+
+  it('leaves out books whose finish date is not year-first, and takes a list-valued cover', () => {
+    const odd = [
+      note('03/Reading', '/reading/'),
+      book('us', { status: 'read', date_finished: '9/14/2014' }),
+      book('bad', { status: 'read', date_finished: new Date('nope') }),
+      book('list', { status: 'reading', cover: ['http://x.test/c.jpg'] }),
+    ];
+    expect(rgFeatured(odd, null, config).books.map((b) => [b.title, b.cover])).toEqual([['list', 'https://x.test/c.jpg']]);
+  });
+
+  it('fills the shelf with current reads, then the latest finished', () => {
+    const { books } = rgFeatured(notes, null, config);
+    expect(books.map((b) => [b.title, b.note])).toEqual([['now', 'reading'], ['new', '2026-12'], ['old', '2025-01']]);
+  });
+});
 
 describe('unresolvedLinksToText', () => {
   it('turns a link to a missing or unpublished note into plain text', () => {
@@ -34,9 +327,12 @@ describe('userEleventySetup registration', () => {
   function fakeConfig() {
     const filters = { link: () => unresolved };
     const transforms = {};
+    const collections = {};
     return {
       filters,
       transforms,
+      collections,
+      addCollection: (name, fn) => { collections[name] = fn; },
       getFilter: (name) => filters[name],
       addFilter: (name, fn) => { filters[name] = fn; },
       addTransform: (name, fn) => { transforms[name] = fn; },
@@ -56,6 +352,37 @@ describe('userEleventySetup registration', () => {
     expect(t.call({ page: { outputPath: 'dist/notes/x/index.html' } }, unresolved))
       .toBe('<span class="rg-unresolved">Bit</span>');
     expect(t.call({ page: { outputPath: 'dist/feed.xml' } }, unresolved)).toBe(unresolved);
+  });
+
+  it('gives book grids the titles from the book notes, on HTML pages only', () => {
+    const cfg = fakeConfig();
+    userEleventySetup(cfg);
+    cfg.collections.rgBookTitles({ getAll: () => [{ url: '/books/x/', data: { title: 'Real Title' } }, { url: false, data: {} }] });
+    const table = '<table><tr><th></th><th>Book</th></tr><tr><td><img src="c.jpg"></td><td><a href="/books/x/">X-Slug</a></td></tr></table>';
+    const run = (outputPath) => cfg.transforms['rg-book-grids'].call({ page: { outputPath } }, table);
+    expect(run('dist/x/index.html')).toContain('>Real Title<');
+    expect(run('dist/feed.xml')).toBe(table);
+  });
+
+  it('registers the filters the templates use, and forgets titles and warnings between builds', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const cfg = fakeConfig();
+    userEleventySetup(cfg);
+    expect(cfg.filters.rgPublished).toBe(rgPublished);
+    expect(cfg.filters.rgFeatured).toBe(rgFeatured);
+    const build = (...pages) => cfg.collections.rgBookTitles({ getAll: () => pages });
+    const title = (slug) => {
+      const html = `<table><tr><th></th><th>Book</th></tr><tr><td><img src="c.jpg"></td><td><a href="/books/${slug}/">Slug</a></td></tr></table>`;
+      return parse(cfg.transforms['rg-book-grids'].call({ page: { outputPath: 'dist/x.html' } }, html)).querySelector('.rg-book-title').text;
+    };
+    expect(build({ url: '/books/w/', data: { title: 'Old' } }, { url: '/books/n/', data: { title: ['a list'] } })).toEqual([]);
+    expect([title('w'), title('n')]).toEqual(['Old', 'Slug']);
+    rgPublished([{ url: '/again/' }], []);
+    build();
+    expect(title('w')).toBe('Slug');
+    rgPublished([{ url: '/again/' }], []);
+    expect(warn).toHaveBeenCalledTimes(2);
+    warn.mockRestore();
   });
 
   it('wraps the stock link filter so feed.xml gets plain text too', () => {
