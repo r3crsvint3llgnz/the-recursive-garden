@@ -8,8 +8,9 @@
    the page marker. Orange means "live": links, the marks, the active item.
 
    Light mode: html.rg-light (set by components/user/common/head/theme-init.njk from the
-   visitor's choice or their system setting) swaps the palette for warm paper; text
-   orange darkens to #b8460b so it passes WCAG AA on the light background. */
+   visitor's choice or their system setting) swaps the palette for a neutral near-white
+   page with white panels. Orange text darkens to #c2410c so it passes WCAG AA; decoration
+   keeps the bright orange, and section banners stay black in both modes. */
 /* self-hosted fonts (img/rg-fonts, OFL; same files as recursiveintelligence.io) */
 /* unique name: obsidian-base.css also declares "Inter", and its weight-400 file 404s, which wins the match */
 @font-face { font-family: "RG Inter"; src: url("/img/rg-fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
@@ -66,8 +67,8 @@ body.theme-dark {
   --h4-color: var(--rg-text-strong);
   --h5-color: var(--rg-text-strong);
   --h6-color: var(--rg-text-strong);
-  --graph-main: #d9570f;           /* 5.3:1 on black, 3.6:1 on paper: the graph reads colors once */
-  --graph-muted: #7c8391;          /* 5.5:1 on black, 3.5:1 on paper */
+  --graph-main: #d9570f;           /* 5.3:1 on black, 3.8:1 on light: the graph reads colors once */
+  --graph-muted: #7c8391;          /* 5.5:1 on black, 3.7:1 on light */
 
   --font-text: var(--rg-sans);
   --font-text-theme: var(--rg-sans);
@@ -87,24 +88,25 @@ body.theme-dark {
 html.rg-light,
 html.rg-light body.theme-dark {
   color-scheme: light;
-  --rg-bg: #f6f4ef;
-  --rg-s1: #efece5;
-  --rg-s2: #e8e4db;
-  --rg-line: rgba(0, 0, 0, 0.1);
-  --rg-line-hi: rgba(0, 0, 0, 0.18);
-  --rg-text: #1f1f1f;
-  --rg-text-strong: #111111;
-  --rg-muted: #5b6270;
-  --rg-faint: #5b6270;
-  --rg-accent: #b8460b;
-  --rg-accent-strong: #9a3412;
-  --rg-accent-line: rgba(184, 70, 11, 0.45);
+  --rg-bg: #fafafa;
+  --rg-s1: #ffffff;
+  --rg-s2: #f1f1f2;
+  --rg-line: rgba(0, 0, 0, 0.09);
+  --rg-line-hi: rgba(0, 0, 0, 0.17);
+  --rg-text: #26272b;
+  --rg-text-strong: #0a0a0a;
+  --rg-muted: #5d6068;
+  --rg-faint: #6b6e76;
+  --rg-accent: #c2410c;            /* 5.0:1 on the page */
+  --rg-accent-strong: #ff6600;     /* 2.8:1: decoration only, never text */
+  --interactive-accent: var(--rg-accent);  /* the base theme sets text in this one */
+  --rg-accent-line: rgba(255, 102, 0, 0.55);
   --rg-stripe-a: #ff6600;
-  --rg-stripe-b: #1a1a1a;
+  --rg-stripe-b: #0a0a0a;
   --rg-selection: rgba(255, 102, 0, 0.22);
-  --rg-callout-primary: 184, 70, 11;
+  --rg-callout-primary: 194, 65, 12;
   --rg-callout-hot: 173, 61, 11;
-  --rg-callout-neutral: 91, 98, 112;
+  --rg-callout-neutral: 93, 96, 104;
   --rg-callout-success: 22, 122, 60;
   --rg-callout-warning: 135, 90, 0;
   --rg-callout-danger: 185, 28, 28;
@@ -498,7 +500,7 @@ pre.dataview-error,
 main.content :is(h2, h3):empty,
 main.content :is(h2, h3, p).block-language-dataview:not(:has(*)) { display: none; }
 
-/* code in light mode: a paper panel, not a black chip */
+/* code in light mode: a pale panel, not a black chip */
 html.rg-light main.content :is(code, pre, pre[class*="language-"], code[class*="language-"]) {
   background: var(--rg-s2) !important;
   color: var(--rg-text) !important;
@@ -523,11 +525,17 @@ main.content img { max-width: 100%; }
 body :is(.search-button, .search-container, .search-box, .search-box input, kbd,
   .graph-controls, .callout, .youtube-embed iframe, .obsidian-base-card) { border-radius: 0 !important; }
 body .search-container .search-box { box-shadow: none !important; border: 1px solid var(--rg-line-hi) !important; }
+/* and flatten the shadows it puts on controls */
+body #graph-controls { box-shadow: none; border: 1px solid var(--rg-line); border-radius: 0; }
+body button.rg-theme-toggle { box-shadow: none !important; }
 mark { background: var(--rg-selection); color: inherit; }
 
 /* ---- section banners: live text, not images (components/user/common/beforeContent/rg-banner.njk,
    pages and wording in _data/rgBanners.json) ---- */
 main.content .rg-banner {
+  /* black in both modes, so its text keeps the dark-mode colors */
+  --rg-muted: #a5adbb;
+  --rg-accent: #ff8533;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -540,19 +548,22 @@ main.content .rg-banner {
   background: #000;
   border: 1px solid var(--rg-line);
 }
-/* particle field (SVG noise thresholded to specks), densest at the right edge */
-main.content .rg-banner::before {
-  content: "";
+/* particle field (SVG noise thresholded to specks), densest at the right edge: the outer box holds
+   the fade still while the inner layer, one tile wider, drifts under it */
+main.content .rg-banner-specks {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.52 0 0 0 0 0.2 0 0 0 11 -7.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 260px 260px;
+  overflow: hidden;
   -webkit-mask-image: radial-gradient(ellipse 60% 100% at 95% 55%, #000 0%, rgba(0, 0, 0, 0.4) 45%, transparent 78%);
           mask-image: radial-gradient(ellipse 60% 100% at 95% 55%, #000 0%, rgba(0, 0, 0, 0.4) 45%, transparent 78%);
 }
-html.rg-light main.content .rg-banner::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.72 0 0 0 0 0.27 0 0 0 0 0.04 0 0 0 11 -7.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+main.content .rg-banner-specks::before {
+  content: "";
+  position: absolute;
+  inset: 0 -260px 0 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.52 0 0 0 0 0.2 0 0 0 11 -7.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 260px 260px;
 }
 /* warm glow behind the particles */
 main.content .rg-banner::after {
@@ -598,19 +609,14 @@ main.content .rg-banner .rg-banner-sub {
   font-size: clamp(13px, 1.2vw, 15px);
   color: var(--rg-accent);
 }
-html.rg-light main.content .rg-banner {
-  background: var(--rg-s1);
-  border-color: var(--rg-line-hi);
-}
-html.rg-light main.content .rg-banner::after {
-  background: radial-gradient(ellipse 45% 85% at 95% 55%, rgba(255, 102, 0, 0.1), transparent 70%);
-}
-html.rg-light main.content .rg-banner .rg-banner-title { color: var(--rg-text-strong); }
 
 /* the note's own banner image is superseded by the live banner */
 main.content > .rg-banner + p:has(img) { display: none; }
 
-/* the banner is the visible title; the inline-title h1 stays for screen readers */
+/* the banner is the visible title; the inline-title h1, and a "# Title" that opens the note right
+   under the banner, stay for screen readers */
+main.content > .rg-banner + h1,
+main.content > .rg-banner + p:has(img) + h1,
 main.content:has(> .rg-banner) > header > h1 {
   position: absolute !important;
   width: 1px; height: 1px;
@@ -697,8 +703,8 @@ main.content .rg-feat p { font-size: 15px; line-height: 1.55; color: var(--rg-mu
 main.content .rg-shelf {
   display: flex;
   gap: 12px;
-  margin: 0;
-  padding: 0 0 8px;
+  margin: -4px 0 0;
+  padding: 4px 0 8px;   /* the top 4px is room for a cover to lift without being clipped */
   list-style: none;
   overflow-x: auto;
   scroll-snap-type: x proximity;
@@ -740,7 +746,6 @@ main.content .rg-shelf a:focus-visible { outline-offset: -2px; z-index: 1; }
 }
 .rg-shelf-nav button:hover:not(:disabled) { color: var(--rg-accent); border-color: var(--rg-accent-line); }
 .rg-shelf-nav button:disabled { color: var(--rg-faint); opacity: 0.5; cursor: default; }
-@media (prefers-reduced-motion: no-preference) { .rg-shelf { scroll-behavior: smooth; } }
 @media (max-width: 600px) {
   main.content .rg-featured { grid-template-columns: minmax(0, 1fr); }
   .rg-shelf-nav { display: none; } /* swipe instead; the text needs the width */
@@ -750,3 +755,22 @@ main.content .rg-shelf a:focus-visible { outline-offset: -2px; z-index: 1; }
 main.content > .rg-banner + .rg-featured + p:has(img) { display: none; }
 /* and the banner gives up height so the shelf and the intro move up */
 main.content .rg-banner:has(+ .rg-featured) { min-height: 0; margin-bottom: 1.4rem; padding-block: clamp(22px, 2.4vw, 34px); }
+
+/* ---- motion this file adds: skipped for visitors who ask for reduced motion ---- */
+@media (prefers-reduced-motion: no-preference) {
+  /* pages fade into each other; browsers without support just load the page as before */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 160ms; }
+
+  .rg-shelf { scroll-behavior: smooth; }
+  .rg-feat { transition: border-color 160ms ease; }
+  main.content .rg-shelf img { transition: transform 160ms ease; }
+  main.content .rg-shelf a:hover:not(:focus-visible) img { transform: translateY(-4px); }  /* the focus ring stays put */
+
+  /* one 260px tile per loop, so the loop has no visible seam; whole-pixel steps, because the
+     specks are a pixel wide and blur when they sit between pixels */
+  main.content .rg-banner-specks::before { animation: rg-drift 90s steps(260) infinite; }
+}
+@keyframes rg-drift { to { transform: translateX(-260px); } }
