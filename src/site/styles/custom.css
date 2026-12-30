@@ -522,12 +522,13 @@ main.content img { max-width: 100%; }
 /* a picture with a set height in a table keeps its whole shape; squeezed to the column, it lost its sides */
 main.content td img[height] { max-width: 240px; object-fit: contain !important; }  /* notes set object-fit inline */
 @media (max-width: 999.98px) {
-  main.content table:has(td img[height]) { display: block; overflow-x: auto; }
+  main.content table:has(td :is(img[height], .rg-thumb)) { display: block; overflow-x: auto; }
 }
 @media (max-width: 600px) {
   main.content img[style*="max-width"] { max-width: 100% !important; }  /* covers carry max-width:440px inline */
   /* an unlabeled first column of pictures only repeats the title beside it, and left no room for the text. One that
      also holds links or other markup stays; CSS can't see plain text */
+  main.content table:has(.rg-thumb) :is(th, td):first-child,
   main.content table:has(th:first-child:empty):has(td:first-child > img[height]):not(:has(td:first-child > :not(img))) :is(th, td):first-child { display: none; }
 }
 
@@ -543,48 +544,34 @@ body #graph-controls { box-shadow: none; border: 1px solid var(--rg-line); borde
 body button.rg-theme-toggle { box-shadow: none !important; }
 mark { background: var(--rg-selection); color: inherit; }
 
-/* ---- section banners: live text, not images (components/user/common/beforeContent/rg-banner.njk,
+/* ---- section banners: live text and line art, not images (components/user/common/beforeContent/rg-banner.njk,
    pages and wording in _data/rgBanners.json) ---- */
 main.content .rg-banner {
   /* black in both modes, so its text keeps the dark-mode colors */
   --rg-muted: #a5adbb;
   --rg-accent: #ff8533;
   position: relative;
-  isolation: isolate;
+  container-type: inline-size;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: clamp(190px, 20vw, 300px);
   margin: 0.4rem 0 2.2rem;
-  padding: clamp(26px, 4vw, 56px) clamp(20px, 4vw, 56px);
+  padding-bottom: 14px;   /* the shelf edge, drawn by ::after */
   background: #000;
   border: 1px solid var(--rg-line);
 }
-/* particle field (SVG noise thresholded to specks), densest at the right edge: the outer box holds
-   the fade still while the inner layer, one tile wider, drifts under it */
-main.content .rg-banner-specks {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  -webkit-mask-image: radial-gradient(ellipse 60% 100% at 95% 55%, #000 0%, rgba(0, 0, 0, 0.4) 45%, transparent 78%);
-          mask-image: radial-gradient(ellipse 60% 100% at 95% 55%, #000 0%, rgba(0, 0, 0, 0.4) 45%, transparent 78%);
-}
-main.content .rg-banner-specks::before {
+/* the shelf everything stands on: a white line, then the caution stripe */
+main.content :is(.rg-banner, .rg-thumb)::after {
   content: "";
   position: absolute;
-  inset: 0 -260px 0 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.52 0 0 0 0 0.2 0 0 0 11 -7.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 260px 260px;
+  inset: auto 0 0;
+  height: 14px;
+  background: linear-gradient(#ececee 2px, #000 2px 4px, transparent 4px),
+    repeating-linear-gradient(-45deg, #ff6600 0 10px, #000 10px 20px);
 }
-/* warm glow behind the particles */
-main.content .rg-banner::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: radial-gradient(ellipse 45% 85% at 95% 55%, rgba(255, 102, 0, 0.16), transparent 70%);
+main.content .rg-banner-text { padding: clamp(22px, 4cqw, 44px) clamp(20px, 4cqw, 48px) 18px; }
+main.content .rg-banner > .rg-scene { width: min(100% - 32px, 520px); margin: 0 auto; }
+@container (min-width: 620px) {
+  main.content .rg-banner-text { width: 46%; min-height: clamp(210px, 27cqw, 300px); display: flex; flex-direction: column; justify-content: center; padding-right: 0; }
+  main.content .rg-banner > .rg-scene { position: absolute; right: 3%; bottom: 14px; width: 49%; }
 }
 main.content .rg-banner :is(p, h1) {
   max-width: none;
@@ -601,20 +588,12 @@ main.content .rg-banner .rg-banner-kicker {
 main.content .rg-banner .rg-banner-title {
   margin-top: 0.3rem;
   font-family: var(--rg-display);
-  font-size: clamp(1.9rem, 3.4vw, 3.3rem);
+  font-size: clamp(1.9rem, 5.4cqw, 3.1rem);
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.02em;
   color: #ececee;
   text-wrap: balance;
-}
-main.content .rg-banner .rg-banner-title::after {
-  content: "";
-  display: block;
-  width: 88px;
-  height: 3px;
-  margin-top: 0.4em;
-  background: var(--rg-accent-strong);
 }
 main.content .rg-banner .rg-banner-sub {
   margin-top: 0.9rem;
@@ -622,6 +601,36 @@ main.content .rg-banner .rg-banner-sub {
   font-size: clamp(13px, 1.2vw, 15px);
   color: var(--rg-accent);
 }
+
+/* ---- section drawings (components/user/scenes/), in the banner and as thumbnails ----
+   Every scene uses the same few classes. Lines: g gray, d dim, w white, k and kk black, rbk the thick
+   white R books. Fills: f black (hides what is behind it), gf gray, wf white, of orange. Line widths are
+   in screen pixels, so a drawing stays crisp at any size. */
+/* Hidden unless it has its black backing: link previews copy a page's content without these wrappers. */
+.rg-scene { display: none; }
+main.content :is(.rg-banner, .rg-thumb) .rg-scene { display: block; }
+#tooltip-wrapper .rg-banner { display: none; }   /* the preview already opens with the title */
+.rg-scene { --rg-line-w: 1.5px; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.rg-scene * { vector-effect: non-scaling-stroke; }
+.rg-scene .g { stroke: #7c8391; stroke-width: var(--rg-line-w); }
+.rg-scene .d { stroke: #3d424d; stroke-width: var(--rg-line-w); }
+.rg-scene .w { stroke: #ececee; stroke-width: calc(var(--rg-line-w) * 1.25); }
+.rg-scene .f { fill: #000; }
+.rg-scene .gf { fill: #7c8391; }
+.rg-scene .wf { fill: #ececee; stroke: none; }
+.rg-scene .of { fill: #ff6600; }
+.rg-scene .k { stroke: #000; stroke-width: calc(var(--rg-line-w) * 3); }
+.rg-scene .kk { stroke: #000; }
+.rg-scene .rbk { fill: #000; stroke: #ececee; stroke-width: calc(var(--rg-line-w) * 2); }
+.rg-scene .rg-beam { fill: rgba(255, 255, 255, 0.06); }
+.rg-scene :is(.ty, .rg-spin, .rg-bub circle) { transform-box: fill-box; }
+.rg-scene .ty { transform-origin: left; }
+.rg-scene .rg-spin { transform-origin: center; }
+.rg-scene .rg-it { transform-box: fill-box; transform-origin: bottom; }
+
+main.content .rg-thumb { position: relative; display: block; width: 240px; padding: 10px 10px 9px; overflow: hidden; background: #000; }
+main.content .rg-thumb::after { height: 9px; background-size: auto, 100% 100%; }
+main.content .rg-thumb .rg-scene { --rg-line-w: 0.9px; }
 
 /* the note's own banner image is superseded by the live banner */
 main.content > .rg-banner + p:has(img) { display: none; }
@@ -817,8 +826,8 @@ main.content .rg-shelf a:focus-visible { outline-offset: -2px; z-index: 1; }
 
 /* the panel sits between the live banner and the note's superseded banner image: keep that hidden */
 main.content > .rg-banner + .rg-featured + p:has(img) { display: none; }
-/* and the banner gives up height so the shelf and the intro move up */
-main.content .rg-banner:has(+ .rg-featured) { min-height: 0; margin-bottom: 1.4rem; padding-block: clamp(22px, 2.4vw, 34px); }
+/* and the banner sits closer to the shelf */
+main.content .rg-banner:has(+ .rg-featured) { margin-bottom: 1.4rem; }
 
 /* ---- motion this file adds: skipped for visitors who ask for reduced motion ---- */
 @media (prefers-reduced-motion: no-preference) {
@@ -833,8 +842,42 @@ main.content .rg-banner:has(+ .rg-featured) { min-height: 0; margin-bottom: 1.4r
   main.content :is(.rg-shelf, .rg-book) img { transition: transform 160ms ease; }
   main.content :is(.rg-shelf a, a.rg-book):hover:not(:focus-visible) img { transform: translateY(-4px); }  /* the focus ring stays put */
 
-  /* five seconds, then still: longer needs a pause button (WCAG 2.2.2). Whole-pixel steps, because
-     the specks are a pixel wide and blur when they sit between pixels */
-  main.content .rg-banner-specks::before { animation: rg-drift 5s steps(30) forwards; }
+  /* Banner scenes assemble themselves, then hold still: anything over five seconds would need a pause
+     button (WCAG 2.2.2). Pointing at an object makes it swell, and replays orbits, bubbles and drips. */
+  .rg-banner .rg-it { animation: rg-rise 520ms cubic-bezier(0.2, 0.8, 0.3, 1) calc(var(--i) * 90ms) backwards; }
+  .rg-banner .rg-it.grow { animation: rg-grow 1.1s cubic-bezier(0.2, 0.8, 0.3, 1) calc(var(--i) * 160ms) backwards; }
+  .rg-banner .rg-feed { animation: rg-feed 2.4s steps(6) 700ms backwards; }
+  .rg-banner .ty { animation: rg-type 380ms steps(12) backwards; }
+  .rg-banner .rg-spin { animation: rg-turn 4s ease-out 300ms backwards; }
+  .rg-banner .rg-bub circle { animation: rg-bubble 1.4s ease-out 600ms 3 backwards; }
+  .rg-banner .rg-drip { animation: rg-drip 700ms linear 1.2s 5; }
+  .rg-banner .rg-beam { animation: rg-lamp 700ms steps(1) 900ms backwards; }
+  .rg-banner .ty:nth-child(2) { animation-delay: 700ms; }
+  .rg-banner .ty:nth-child(3) { animation-delay: 1100ms; }
+  .rg-banner .ty:nth-child(4) { animation-delay: 1500ms; }
+  .rg-banner .ty:nth-child(5) { animation-delay: 1900ms; }
+  .rg-banner .ty:nth-child(6) { animation-delay: 2300ms; }
+  .rg-banner .ty:nth-child(7) { animation-delay: 2700ms; }
+
+  /* `scale`, not `transform`, so hover and the entrance never fight; it grows from its base because an
+     object that lifted off the pointer would lose the hover and flicker */
+  .rg-banner .rg-it { transition: scale 220ms ease; }
+  .rg-banner .rg-it:hover { scale: 1.06; }
+  /* the entrance stays listed first, so it neither restarts on hover nor replays when the mouse leaves */
+  .rg-banner .rg-scene:hover .rg-spin { animation: rg-turn 4s ease-out 300ms backwards, rg-turn-again 4s ease-out; }
+  .rg-banner .rg-scene:hover .rg-bub circle { animation: rg-bubble 1.4s ease-out 600ms 3 backwards, rg-bubble-again 1.4s ease-out 3; }
+  .rg-banner .rg-scene:hover .rg-drip { animation: rg-drip 700ms linear 1.2s 5, rg-drip-again 700ms linear 5; }
+  main.content tr:hover .rg-thumb .rg-it { animation: rg-hop 420ms ease calc(var(--i) * 45ms); }
 }
-@keyframes rg-drift { to { transform: translateX(-30px); } }
+@keyframes rg-rise { from { transform: translateY(40px); opacity: 0; } }
+@keyframes rg-grow { from { transform: scale(0.2); opacity: 0; } }
+@keyframes rg-feed { from { transform: translateY(150px); } }
+@keyframes rg-type { from { transform: scaleX(0); } }
+@keyframes rg-turn { from { transform: rotate(-180deg); } }
+@keyframes rg-turn-again { from { transform: rotate(-180deg); } }   /* same motion under a second name, for hover */
+@keyframes rg-bubble { from { transform: translateY(60px); opacity: 0; } 70% { opacity: 1; } }
+@keyframes rg-bubble-again { from { transform: translateY(60px); opacity: 0; } 70% { opacity: 1; } }
+@keyframes rg-drip { from { transform: translateY(-8px); } to { transform: translateY(14px); opacity: 0; } }
+@keyframes rg-drip-again { from { transform: translateY(-8px); } to { transform: translateY(14px); opacity: 0; } }
+@keyframes rg-lamp { 0%, 40%, 55% { opacity: 0; } 25%, 50%, 60% { opacity: 1; } }
+@keyframes rg-hop { 40% { transform: translateY(-22px); } }

@@ -1,5 +1,8 @@
 // Plugin "filesToAdd": Digital Garden template updates never overwrite this file.
+const fs = require("node:fs");
+const path = require("node:path");
 const { parse } = require("node-html-parser");
+const rgBanners = require("../site/_data/rgBanners.json");
 
 // When a DataviewJS query fails at publish time, the Digital Garden plugin writes the error into the
 // note as a raw <pre class="dataview dataview-error"> block. Inside a callout the blockquote closes
@@ -420,6 +423,45 @@ function bookTablesToGrids(html, titles = new Map()) {
   return changed ? root.toString() : html;
 }
 
+// ---- section drawings ----
+// Line-art scenes, one per section, shown in the page's banner (rg-banner.njk) and as its thumbnail in
+// the home table. Inlined rather than linked, so styles/custom.css can move their parts.
+const SCENES = path.join(__dirname, "../site/_includes/components/user/scenes");
+
+// A missing file throws: a banner without its drawing should stop the build, not ship half empty.
+const rgScene = (name) => {
+  if (!name) throw new Error('an entry in _data/rgBanners.json has no "scene"');
+  return fs.readFileSync(path.join(SCENES, `${name}.svg`), "utf8").trim();
+};
+
+const isPictureOrEmpty = (cell) =>
+  !cell.text.trim() && cell.querySelectorAll("*").every((el) => el.tagName === "IMG");
+
+// Tables that list sections have an unlabeled first column for a picture, then a link. Where the
+// linked page has a drawing, it replaces the published picture (or fills the gap when there is none).
+function sectionThumbs(html, banners = rgBanners) {
+  if (!html || !html.includes("<table")) return html;
+  const root = parse(html);
+  let changed = false;
+  for (const table of root.querySelectorAll("table")) {
+    const [headRow, ...rows] = table.querySelectorAll("tr");
+    const [corner] = headRow ? cellsOf(headRow) : [];
+    if (corner?.tagName !== "TH" || corner.text.trim()) continue;
+    // One odd cell rules the table out: phones hide this whole column, so it may only hold pictures.
+    if (!rows.every((row) => cellsOf(row)[0] && isPictureOrEmpty(cellsOf(row)[0]))) continue;
+    for (const row of rows) {
+      const [picture, name] = cellsOf(row);
+      const url = name?.querySelector("a")?.getAttribute("href");
+      const scene = banners[url]?.scene;
+      if (!scene) continue;
+      // The link beside it has the same target and the words, so this one is for the mouse only.
+      picture.set_content(`<a class="rg-thumb" href="${escapeHtml(url)}" tabindex="-1" aria-hidden="true">${rgScene(scene)}</a>`);
+      changed = true;
+    }
+  }
+  return changed ? root.toString() : html;
+}
+
 function userEleventySetup(eleventyConfig) {
   // The eleventyConfig parameter stands for the the config instantiated in /.eleventy.js.
 
@@ -436,6 +478,7 @@ function userEleventySetup(eleventyConfig) {
   eleventyConfig.addFilter("rgDescription", rgDescription);
   eleventyConfig.addFilter("rgPublished", rgPublished);
   eleventyConfig.addFilter("rgFeatured", rgFeatured);
+  eleventyConfig.addFilter("rgScene", rgScene);
   eleventyConfig.addTransform("rg-toc-labels", function (str) {
     const out = this.page && this.page.outputPath;
     if (!out || !out.endsWith(".html")) return str;
@@ -457,6 +500,11 @@ function userEleventySetup(eleventyConfig) {
     return bookTablesToGrids(content, bookTitles);
   });
 
+  eleventyConfig.addTransform("rg-section-thumbs", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    return sectionThumbs(content);
+  });
+
   // feed.xml is not .html, and Nunjucks escapes the note HTML inside it, so the transform above never
   // sees its links. The stock "link" filter is what writes the unresolved anchors, so wrap it: on
   // non-HTML output (the feed) convert them right after the filter runs. HTML pages are left to the
@@ -471,4 +519,4 @@ function userEleventySetup(eleventyConfig) {
   }
 }
 
-module.exports = { userMarkdownSetup, userEleventySetup, tocLabels, rgDescription, shorten, decode, tidyDataview, unresolvedLinksToText, rgPublished, rgFeatured, bookTablesToGrids };
+module.exports = { userMarkdownSetup, userEleventySetup, tocLabels, rgDescription, shorten, decode, tidyDataview, unresolvedLinksToText, rgPublished, rgFeatured, bookTablesToGrids, rgScene, sectionThumbs };
