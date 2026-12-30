@@ -326,8 +326,86 @@ function unresolvedLinksToText(html) {
   return root.toString();
 }
 
+// ---- book tables become cover grids ----
+// Dataview publishes a book list as a table: a cover, a link to the book's page, then details. Only a
+// table where every row has that shape is converted; any other table is left as it is. `titles` maps
+// a book page's URL to its real title, because the published link text is often the file name.
+const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const cellsOf = (row) => row.childNodes.filter((n) => n.rawTagName === "td" || n.rawTagName === "th");
+
+function bookRow(row) {
+  const [cover, name, ...details] = cellsOf(row);
+  const imgs = cover?.querySelectorAll("img") || [];
+  const links = name?.querySelectorAll("a") || [];
+  if (imgs.length !== 1 || cover.text.trim() || links.length !== 1) return null;
+  const [img] = imgs;
+  const [link] = links;
+  const url = link.getAttribute("href") || "";
+  const onlyLink = name.text.trim() === link.text.trim() && !name.querySelector("img");
+  return onlyLink && url.includes("/books/") ? { img, link, url, details } : null;
+}
+
+// "4.5" or "★★★★☆" -> { stars: "★★★★½", label: "4.5 out of 5" }; null for anything but whole or half stars.
+function ratingOf(text) {
+  const n = /^[★☆½]+$/.test(text)
+    ? (text.match(/★/g) || []).length + (text.includes("½") ? 0.5 : 0)
+    : Number(text);
+  return n > 0 && n <= 5 && n % 0.5 === 0
+    ? { stars: "★".repeat(Math.floor(n)) + (n % 1 ? "½" : ""), label: `${n} out of 5` }
+    : null;
+}
+
+// Divs, not paragraphs: a cell may hold a list. A value with no special form is shown as written.
+function bookDetail(head, cell) {
+  const text = cell.text.trim();
+  if (text === "-" || (!text && !cell.querySelector("img, svg, input"))) return "";
+  if (head === "author") {
+    for (const span of cell.querySelectorAll(".rg-unresolved")) span.replaceWith(span.innerHTML);
+    const people = cell.querySelectorAll("li");
+    const who = (people.length ? people : [cell]).map((p) => p.innerHTML.trim());
+    return `<div class="rg-book-by">${who.join(", ")}</div>`;
+  }
+  const rating = head === "★" && ratingOf(text);
+  if (rating) return `<div class="rg-book-stars" role="img" aria-label="${rating.label}">${rating.stars}</div>`;
+  if (head === "summary") return `<div class="rg-book-summary">${cell.innerHTML.trim()}</div>`;
+  return `<div class="rg-book-meta">${head && head !== "year" ? `${escapeHtml(head)} ` : ""}${cell.innerHTML.trim()}</div>`;
+}
+
+function bookTablesToGrids(html, titles = new Map()) {
+  if (!html || !html.includes("<table") || !html.includes("/books/")) return html;
+  const root = parse(html);
+  let changed = false;
+  for (const table of root.querySelectorAll("table")) {
+    const [headRow, ...rows] = table.querySelectorAll("tr");
+    const books = rows.map(bookRow);
+    const headed = headRow && cellsOf(headRow).every((c) => c.rawTagName === "th");
+    if (!headed || !books.length || books.includes(null)) continue;
+    const heads = cellsOf(headRow).slice(2).map((h) => h.text.trim().toLowerCase());
+    const cards = books.map(({ img, link, url, details }) => {
+      const src = escapeHtml(shelfCover(img.getAttribute("src") || ""));
+      const title = escapeHtml(titles.get(url.split("#")[0]) || decode(link.text.trim()));
+      // "internal-link" is what the hover preview looks for; the title attribute covers a clipped title.
+      return `<li><a class="internal-link" href="${escapeHtml(url)}"><img src="${src}" alt="" width="112" height="168" loading="lazy" decoding="async">`
+        + `<span class="rg-book-title" title="${title}">${title}</span></a>${details.map((c, i) => bookDetail(heads[i], c)).join("")}</li>`;
+    });
+    table.replaceWith(`<ul class="rg-books">${cards.join("")}</ul>`);
+    changed = true;
+  }
+  return changed ? root.toString() : html;
+}
+
 function userEleventySetup(eleventyConfig) {
   // The eleventyConfig parameter stands for the the config instantiated in /.eleventy.js.
+
+  // Collections are built before any page renders, so the transform below has every title in time.
+  const bookTitles = new Map();
+  eleventyConfig.addCollection("rgBookTitles", (api) => {
+    bookTitles.clear();
+    for (const { url, data } of api.getAll()) {
+      if (url && url.includes("/books/") && typeof data.title === "string") bookTitles.set(url, data.title);
+    }
+    return [];
+  });
   eleventyConfig.addFilter("rgDescription", rgDescription);
   eleventyConfig.addFilter("rgPublished", rgPublished);
   eleventyConfig.addFilter("rgFeatured", rgFeatured);
@@ -346,6 +424,12 @@ function userEleventySetup(eleventyConfig) {
     return unresolvedLinksToText(content);
   });
 
+  // After rg-unresolved-links, so an author without a page is already plain text.
+  eleventyConfig.addTransform("rg-book-grids", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    return bookTablesToGrids(content, bookTitles);
+  });
+
   // feed.xml is not .html, and Nunjucks escapes the note HTML inside it, so the transform above never
   // sees its links. The stock "link" filter is what writes the unresolved anchors, so wrap it: on
   // non-HTML output (the feed) convert them right after the filter runs. HTML pages are left to the
@@ -360,4 +444,4 @@ function userEleventySetup(eleventyConfig) {
   }
 }
 
-module.exports = { userMarkdownSetup, userEleventySetup, tocLabels, rgDescription, shorten, decode, tidyDataview, unresolvedLinksToText, rgPublished, rgFeatured };
+module.exports = { userMarkdownSetup, userEleventySetup, tocLabels, rgDescription, shorten, decode, tidyDataview, unresolvedLinksToText, rgPublished, rgFeatured, bookTablesToGrids };

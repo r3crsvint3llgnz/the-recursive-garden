@@ -1,5 +1,89 @@
 import { describe, it, expect } from 'vitest';
-import { tocLabels, rgDescription, shorten, decode, tidyDataview, unresolvedLinksToText, userEleventySetup, rgPublished, rgFeatured } from './userSetup.js';
+import { parse } from 'node-html-parser';
+import { tocLabels, rgDescription, shorten, decode, tidyDataview, unresolvedLinksToText, userEleventySetup, rgPublished, rgFeatured, bookTablesToGrids } from './userSetup.js';
+
+describe('bookTablesToGrids', () => {
+  const cover = '<img src="https://covers.openlibrary.org/b/id/1-L.jpg" height="120">';
+  const link = (slug, text) => `<a class="internal-link" href="/books/${slug}/">${text}</a>`;
+  const table = (heads, ...rows) =>
+    `<table><thead><tr>${heads.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows
+      .map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const cards = (html, titles) => parse(bookTablesToGrids(html, titles)).querySelectorAll('.rg-books > li');
+
+  it('turns each row into a card with the book\'s own title and a smaller cover', () => {
+    const [card] = cards(
+      table(['', 'Book', 'Author', 'Year'], [cover, link('a-b', 'A-B'), 'Ann Lee', '2017']),
+      new Map([['/books/a-b/', 'A & B: "Two"']]));
+    expect(card.querySelector('a').getAttribute('href')).toBe('/books/a-b/');
+    expect(card.querySelector('img').getAttribute('src')).toBe('https://covers.openlibrary.org/b/id/1-M.jpg');
+    expect(card.querySelector('.rg-book-title').innerHTML).toBe('A &amp; B: &quot;Two&quot;');
+    expect(card.querySelector('.rg-book-by').text).toBe('Ann Lee');
+    expect(card.querySelector('.rg-book-meta').text).toBe('2017');
+  });
+
+  it('falls back to the link text when the title is unknown', () => {
+    expect(cards(table(['', 'Book'], [cover, link('x', 'X-Y')]))[0].querySelector('.rg-book-title').text).toBe('X-Y');
+  });
+
+  it('shows ratings as stars, whether typed as a number or as stars', () => {
+    const rated = (v) => cards(table(['', 'Book', '★'], [cover, link('x', 'X'), v]))[0].querySelector('.rg-book-stars');
+    expect(rated('4.5').text).toBe('★★★★½');
+    expect(rated('4.5').getAttribute('aria-label')).toBe('4.5 out of 5');
+    expect(rated('★★★☆☆').text).toBe('★★★');
+    for (const none of ['', '-']) expect(cards(table(['', 'Book', '★'], [cover, link('x', 'X'), none]))[0].querySelectorAll('div')).toHaveLength(0);
+  });
+
+  it('shows a rating it cannot turn into stars as it was written', () => {
+    for (const odd of ['4/5', '4.3', '0', '9']) {
+      const [card] = cards(table(['', 'Book', '★'], [cover, link('x', 'X'), odd]));
+      expect(card.querySelector('.rg-book-stars')).toBeNull();
+      expect(card.querySelector('.rg-book-meta').text).toBe(`★ ${odd}`);
+    }
+  });
+
+  it('keeps a cell that holds only an image, and a list in any column', () => {
+    const [card] = cards(table(['', 'Book', 'Format', 'Status'], [cover, link('x', 'X'), '<img src="audio.png">', '<ul><li>read</li></ul>']));
+    const [format, status] = card.querySelectorAll('.rg-book-meta');
+    expect(format.querySelector('img')).not.toBeNull();
+    expect(status.querySelector('li').text).toBe('read');
+  });
+
+  it('keeps the class the hover preview needs', () => {
+    expect(cards(table(['', 'Book'], [cover, link('x', 'X')]))[0].querySelector('a.internal-link')).not.toBeNull();
+  });
+
+  it('labels other columns, keeps a summary, and skips blank cells', () => {
+    const [full, blank] = cards(table(['', 'Book', 'Year', 'Finished', 'Summary'],
+      [cover, link('x', 'X'), '2015', 'May 1, 2026', 'Good &amp; short.'], [cover, link('y', 'Y'), '', '', '-']));
+    expect(full.querySelectorAll('.rg-book-meta').map((m) => m.text)).toEqual(['2015', 'finished May 1, 2026']);
+    expect(full.querySelector('.rg-book-summary').innerHTML).toBe('Good &amp; short.');
+    expect(blank.querySelectorAll('div')).toHaveLength(0);
+  });
+
+  it('lists several authors and keeps a link to a published one', () => {
+    const [card] = cards(table(['', 'Book', 'Author'],
+      [cover, link('x', 'X'), '<ul><li><a href="/ann/">Ann</a></li><li><span class="rg-unresolved">Bo</span></li></ul>']));
+    expect(card.querySelector('.rg-book-by').innerHTML).toBe('<a href="/ann/">Ann</a>, Bo');
+    const [inline] = cards(table(['', 'Book', 'Author'],
+      [cover, link('x', 'X'), '<span class="rg-unresolved">Bo</span>, <a href="/ann/">Ann</a>']));
+    expect(inline.querySelector('.rg-book-by').innerHTML).toBe('Bo, <a href="/ann/">Ann</a>');
+  });
+
+  it('leaves every other table exactly as it was', () => {
+    const row = [cover, link('x', 'X')];
+    const others = {
+      plain: table(['A', 'B'], ['1', link('x', 'X')]),
+      articles: table(['', 'Article'], [cover, '<a href="/articles/x/">X</a>']) + link('x', 'X'),
+      mixed: table(['', 'Book'], row, ['no cover', link('y', 'Y')]),
+      coverText: table(['', 'Book'], [`${cover} signed`, link('x', 'X')]),
+      twoCovers: table(['', 'Book'], [cover + cover, link('x', 'X')]),
+      twoLinks: table(['', 'Book'], [cover, link('x', 'X') + link('y', 'Y')]),
+      extraText: table(['', 'Book'], [cover, `${link('x', 'X')} (reread)`]),
+      noHeader: `<table><tr><td>${cover}</td><td>${link('x', 'X')}</td></tr><tr><td>${cover}</td><td>${link('y', 'Y')}</td></tr></table>`,
+    };
+    for (const [name, html] of Object.entries(others)) expect(bookTablesToGrids(html), name).toBe(html);
+  });
+});
 
 describe('tidyDataview: hand-typed menu rows', () => {
   const row = '[[a/Home\\|🏠 Home]] · [[b/Reading Notes\\|📚 Reading Notes]] · [[About|ℹ️ About]]';
@@ -112,9 +196,12 @@ describe('userEleventySetup registration', () => {
   function fakeConfig() {
     const filters = { link: () => unresolved };
     const transforms = {};
+    const collections = {};
     return {
       filters,
       transforms,
+      collections,
+      addCollection: (name, fn) => { collections[name] = fn; },
       getFilter: (name) => filters[name],
       addFilter: (name, fn) => { filters[name] = fn; },
       addTransform: (name, fn) => { transforms[name] = fn; },
@@ -134,6 +221,16 @@ describe('userEleventySetup registration', () => {
     expect(t.call({ page: { outputPath: 'dist/notes/x/index.html' } }, unresolved))
       .toBe('<span class="rg-unresolved">Bit</span>');
     expect(t.call({ page: { outputPath: 'dist/feed.xml' } }, unresolved)).toBe(unresolved);
+  });
+
+  it('gives book grids the titles from the book notes, on HTML pages only', () => {
+    const cfg = fakeConfig();
+    userEleventySetup(cfg);
+    cfg.collections.rgBookTitles({ getAll: () => [{ url: '/books/x/', data: { title: 'Real Title' } }, { url: false, data: {} }] });
+    const table = '<table><tr><th></th><th>Book</th></tr><tr><td><img src="c.jpg"></td><td><a href="/books/x/">X-Slug</a></td></tr></table>';
+    const run = (outputPath) => cfg.transforms['rg-book-grids'].call({ page: { outputPath } }, table);
+    expect(run('dist/x/index.html')).toContain('>Real Title<');
+    expect(run('dist/feed.xml')).toBe(table);
   });
 
   it('wraps the stock link filter so feed.xml gets plain text too', () => {

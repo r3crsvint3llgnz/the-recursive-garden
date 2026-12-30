@@ -649,6 +649,46 @@ main.content td img {
   object-fit: contain !important;
 }
 
+/* ---- book tables shown as cover grids (bookTablesToGrids in src/helpers/userSetup.js) ---- */
+main.content .rg-books {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 24px 16px;
+  max-width: none;
+  margin: 0.4rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+main.content .rg-books > li { min-width: 0; max-width: none; margin: 0; padding: 0; }
+main.content .rg-books > li::before, main.content .rg-books > li::marker { content: none; }
+main.content .rg-books > li > a { display: block; color: var(--rg-strong); text-decoration: none !important; }
+main.content .rg-books > li > a:hover { color: var(--rg-accent); }
+main.content .rg-books img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  margin: 0 0 8px;
+  object-fit: cover;
+  background: var(--rg-s2);
+  border-radius: 0;
+  outline: 1px solid var(--rg-line-hi);
+  outline-offset: -1px;
+}
+main.content .rg-books > li > a:hover img { outline: 2px solid var(--rg-accent); outline-offset: -2px; }
+.rg-book-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+main.content .rg-books > li > div { margin: 3px 0 0; font-size: 13px; line-height: 1.4; color: var(--rg-muted); }
+main.content .rg-books > li > .rg-book-meta { font-family: var(--rg-mono); font-size: 11px; }
+main.content .rg-books > li > .rg-book-stars { letter-spacing: 1px; color: var(--rg-accent); }
+
 /* ---- site menu (components/user/filetree/afterTitle/rg-nav.njk) ---- */
 nav .rg-nav { margin: 10px 0 16px; padding: 0; list-style: none; }
 nav .rg-nav li { margin: 0; padding: 0; }
@@ -766,8 +806,8 @@ main.content .rg-banner:has(+ .rg-featured) { min-height: 0; margin-bottom: 1.4r
 
   .rg-shelf { scroll-behavior: smooth; }
   .rg-feat { transition: border-color 160ms ease; }
-  main.content .rg-shelf img { transition: transform 160ms ease; }
-  main.content .rg-shelf a:hover:not(:focus-visible) img { transform: translateY(-4px); }  /* the focus ring stays put */
+  main.content :is(.rg-shelf, .rg-books) img { transition: transform 160ms ease; }
+  main.content :is(.rg-shelf, .rg-books) a:hover:not(:focus-visible) img { transform: translateY(-4px); }  /* the focus ring stays put */
 
   /* one 260px tile per loop, so the loop has no visible seam; whole-pixel steps, because the
      specks are a pixel wide and blur when they sit between pixels */
