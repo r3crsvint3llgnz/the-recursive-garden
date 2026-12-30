@@ -16,10 +16,17 @@ const DATAVIEW_ERROR = /<pre class="dataview dataview-error">[\s\S]*?<\/pre>/g;
 //   line has no block to attach its class to, so it is dropped and the "---" stays a divider.
 const EMPTY_TABLE = /^((?:>[ \t]?)*)([ \t]*)\|.*\|[ \t]*\n\1[ \t]*\|[ \t:|-]*-[ \t:|-]*\|[ \t]*(?:\n|(?![\s\S]))(?!\1[ \t]*\|)/gm;
 const DATAVIEW_ATTR_BEFORE_RULE = /^\{ ?\.block-language-dataview ?\}[ \t]*\n(?=[ \t]*-{3,}[ \t]*$)/gm;
+
+// Notes carry a hand-typed "🏠 Home · 📚 Reading Notes · …" link row (some without the emoji). The
+// site menu (components/user/filetree/afterTitle/rg-nav.njk) replaces it, so the row is dropped here
+// instead of in every note. Only a line that is nothing but links, starting with Home, goes; it
+// leaves a blank line, so a "---" below it stays a divider.
+const NAV_ROW = /^[ \t]*\[\[[^\]\n]*\|(?:🏠[ \t]*)?Home\]\](?:[ \t]*·[ \t]*\[\[[^\]\n]*\]\])+[ \t]*$/gmu;
 const FENCE = /^((?:>[ \t]?)*)[ \t]{0,3}(`{3,}|~{3,})(.*)$/;
 
 function repairTables(text) {
   return text
+    .replace(NAV_ROW, "")
     .replace(EMPTY_TABLE, (m, quote, indent) => `${quote}${indent}*Nothing here yet.*\n`) // indent keeps it in its list item
     .replace(DATAVIEW_ATTR_BEFORE_RULE, "\n");
 }
@@ -213,6 +220,89 @@ function rgDescription(content, data = {}) {
   return ok(list) ? shorten(list) : "";
 }
 
+// ---- site menu (components/user/filetree/afterTitle/rg-nav.njk) ----
+// The menu renders on every page, so each missing entry is reported once per build, not once per page.
+const reported = new Set();
+function warnOnce(message) {
+  if (reported.has(message)) return;
+  reported.add(message);
+  console.warn(message);
+}
+
+const rgPublished = (items, notes) =>
+  items.filter((item) => {
+    const found = notes.some((n) => n.url === item.url);
+    if (!found) warnOnce(`[rg-nav] left out, no published page at ${item.url}`);
+    return found;
+  });
+
+// ---- home page featured panel (components/user/index/beforeContent/rg-featured.njk) ----
+// `picked` is the home note's `featured:` list of wikilinks; when it is missing or none of it is
+// published, the config's fallback is used. "[[Note|Label]]" relabels a card. An entry that isn't a
+// published note is skipped with a build warning.
+const SHELF_MAX = 14;
+const first = (v) => (Array.isArray(v) ? v[0] : v);
+// "2026-12-01", or "" for anything that isn't a year-first date: other forms would sort wrongly.
+function isoDay(d) {
+  const text = d instanceof Date && !isNaN(d) ? d.toISOString() : String(d || "").replace(/\//g, "-");
+  return /^\d{4}-\d{2}-\d{2}/.test(text) ? text.slice(0, 10) : "";
+}
+
+// Open Library's medium size is plenty for a 112px cover; Google's page-curl effect goes.
+const shelfCover = (url) =>
+  url.replace(/^http:/, "https:").replace(/(covers\.openlibrary\.org\/b\/.*)-L\.jpg$/, "$1-M.jpg").replace("&edge=curl", "");
+
+function shelfBooks(notes) {
+  return notes
+    .filter((n) => n.filePathStem.includes("/Books/") && /^https?:/.test(first(n.data.cover) || ""))
+    .map(({ url, fileSlug, data }) => {
+      const status = first(data.status);
+      const reading = status === "reading";
+      const done = status === "read" ? isoDay(data.date_finished || data.reading_finished) : "";
+      return {
+        url,
+        title: String(data.title || fileSlug),
+        cover: shelfCover(first(data.cover)),
+        reading,
+        done,
+        note: reading ? "reading" : done.slice(0, 7),
+      };
+    })
+    .filter((b) => b.reading || b.done)
+    .sort((a, b) => b.reading - a.reading || b.done.localeCompare(a.done))
+    .slice(0, SHELF_MAX);
+}
+
+function rgFeatured(notes, picked, config, banners = {}) {
+  // Unquoted, YAML reads [[Note]] as a list inside a list; flattening accepts it either way.
+  const picks = [picked].flat(Infinity).filter((v) => typeof v === "string" && v.trim());
+  const items = featuredItems(notes, picks, config, banners);
+  if (!items.length) items.push(...featuredItems(notes, config.fallback, config, banners));
+  return { items, books: items[0]?.shelf ? shelfBooks(notes) : [] };
+}
+
+function featuredItems(notes, links, config, banners) {
+  const items = [];
+  for (const raw of links) {
+    const [target, label] = raw.trim().replace(/^!?\[\[|\]\]$/g, "").split("|");
+    const path = target.split("#")[0].trim();
+    // The full vault path first, then a shorter one ("Note" or "Folder/Note"), as Obsidian does.
+    const note = notes.find((n) => n.filePathStem === `/notes/${path}`)
+      || notes.find((n) => n.filePathStem.endsWith(`/${path}`));
+    if (!note) {
+      warnOnce(`[rg-featured] skipped, not a published note: ${raw}`);
+      continue;
+    }
+    items.push({
+      url: note.url,
+      title: label || banners[note.url]?.title || note.data.title || note.fileSlug,
+      blurb: note.data.summary || "",
+      shelf: items.length === 0 && config.shelf.includes(note.url),
+    });
+  }
+  return items;
+}
+
 function userMarkdownSetup(md) {
   // The md parameter stands for the markdown-it instance used throughout the site generator.
   md.core.ruler.before("block", "rg-strip-dataview-errors", (state) => {
@@ -239,6 +329,8 @@ function unresolvedLinksToText(html) {
 function userEleventySetup(eleventyConfig) {
   // The eleventyConfig parameter stands for the the config instantiated in /.eleventy.js.
   eleventyConfig.addFilter("rgDescription", rgDescription);
+  eleventyConfig.addFilter("rgPublished", rgPublished);
+  eleventyConfig.addFilter("rgFeatured", rgFeatured);
   eleventyConfig.addTransform("rg-toc-labels", function (str) {
     const out = this.page && this.page.outputPath;
     if (!out || !out.endsWith(".html")) return str;
@@ -268,4 +360,4 @@ function userEleventySetup(eleventyConfig) {
   }
 }
 
-module.exports = { userMarkdownSetup, userEleventySetup, tocLabels, rgDescription, shorten, decode, tidyDataview, unresolvedLinksToText };
+module.exports = { userMarkdownSetup, userEleventySetup, tocLabels, rgDescription, shorten, decode, tidyDataview, unresolvedLinksToText, rgPublished, rgFeatured };

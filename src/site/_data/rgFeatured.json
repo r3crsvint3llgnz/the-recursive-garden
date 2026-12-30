@@ -1,0 +1,9 @@
+{
+  "shelf": ["/03-databanks/library/", "/03-databanks/reading-notes/"],
+  "fallback": [
+    "03-DATABANKS/Library",
+    "03-DATABANKS/Reading Notes",
+    "01_ACTIVE/Recursive Distinction Dynamics/Recursive Distinction Dynamics",
+    "03-DATABANKS/Articles/Articles"
+  ]
+}

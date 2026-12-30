@@ -1,5 +1,83 @@
 import { describe, it, expect } from 'vitest';
-import { tocLabels, rgDescription, shorten, decode, tidyDataview, unresolvedLinksToText, userEleventySetup } from './userSetup.js';
+import { tocLabels, rgDescription, shorten, decode, tidyDataview, unresolvedLinksToText, userEleventySetup, rgPublished, rgFeatured } from './userSetup.js';
+
+describe('tidyDataview: hand-typed menu rows', () => {
+  const row = '[[a/Home\\|🏠 Home]] · [[b/Reading Notes\\|📚 Reading Notes]] · [[About|ℹ️ About]]';
+  const plain = '[[a/Home\\|Home]] · [[About\\|About]]';
+
+  it('removes the link row, with or without emoji, and leaves a blank line', () => {
+    for (const r of [row, plain]) expect(tidyDataview(`# T\n${r}\n---\ntext`)).toBe('# T\n\n---\ntext');
+  });
+
+  it('keeps a row shown in a code block', () => {
+    const src = `\`\`\`\n${row}\n\`\`\``;
+    expect(tidyDataview(src)).toBe(src);
+  });
+
+  it('keeps a sentence that only contains such a link, and other link rows', () => {
+    const prose = 'Go to [[a/Home|🏠 Home]] · or stay.';
+    const trailing = '[[a/Home|🏠 Home]] · then read on.';
+    const other = '[[Ontic]] · [[Epistemic]]';
+    for (const text of [prose, trailing, other]) expect(tidyDataview(text)).toBe(text);
+  });
+});
+
+describe('rgPublished', () => {
+  it('keeps only menu items whose page exists, in order', () => {
+    const items = [{ url: '/library/' }, { url: '/about/' }, { url: '/rdd/' }];
+    expect(rgPublished(items, [{ url: '/rdd/' }, { url: '/about/' }])).toEqual([{ url: '/about/' }, { url: '/rdd/' }]);
+  });
+});
+
+describe('rgFeatured', () => {
+  const note = (path, url, data = {}) => ({ filePathStem: `/notes/${path}`, url, fileSlug: path.split('/').pop(), data });
+  const book = (name, data) => note(`03/Books/${name}`, `/b/${name}/`, { title: name, cover: 'https://x.test/c.jpg', ...data });
+  const config = { shelf: ['/reading/'], fallback: ['03/Library', '03/Reading', 'RDD'] };
+  const notes = [
+    note('03/Reading', '/reading/', { title: 'Reading', summary: 'Books.' }),
+    note('RDD', '/rdd/', { title: 'RDD hub' }),
+    book('old', { status: 'read', date_finished: '2025/01/02' }),
+    book('new', { status: ['read'], date_finished: new Date('2026-12-01') }),
+    book('now', { status: 'reading' }),
+    book('queued', { status: 'to-read' }),
+    book('coverless', { status: 'read', date_finished: '2026-12-02', cover: '' }),
+  ];
+
+  it('falls back to the config, skipping unpublished notes', () => {
+    const { items } = rgFeatured(notes, undefined, config, { '/rdd/': { title: 'Banner title' } });
+    expect(items.map((i) => i.title)).toEqual(['Reading', 'Banner title']);
+    expect(items[0]).toMatchObject({ blurb: 'Books.', shelf: true });
+  });
+
+  it("uses the home note's picks in order, with labels", () => {
+    const { items, books } = rgFeatured(notes, ['[[RDD|The framework]]', '[[03/Reading]]'], config);
+    expect(items.map((i) => [i.title, i.shelf])).toEqual([['The framework', false], ['Reading', false]]);
+    expect(books).toEqual([]);
+  });
+
+  it('reads an unquoted YAML wikilink, which arrives as a nested list', () => {
+    expect(rgFeatured(notes, [['RDD']], config).items.map((i) => i.title)).toEqual(['RDD hub']);
+  });
+
+  it('never swaps in a same-named note from another folder, and falls back when no pick is published', () => {
+    expect(rgFeatured(notes, ['[[Private/RDD]]'], config).items.map((i) => i.title)).toEqual(['Reading', 'RDD hub']);
+  });
+
+  it('leaves out books whose finish date is not year-first, and takes a list-valued cover', () => {
+    const odd = [
+      note('03/Reading', '/reading/'),
+      book('us', { status: 'read', date_finished: '9/14/2014' }),
+      book('bad', { status: 'read', date_finished: new Date('nope') }),
+      book('list', { status: 'reading', cover: ['http://x.test/c.jpg'] }),
+    ];
+    expect(rgFeatured(odd, null, config).books.map((b) => [b.title, b.cover])).toEqual([['list', 'https://x.test/c.jpg']]);
+  });
+
+  it('fills the shelf with current reads, then the latest finished', () => {
+    const { books } = rgFeatured(notes, null, config);
+    expect(books.map((b) => [b.title, b.note])).toEqual([['now', 'reading'], ['new', '2026-12'], ['old', '2025-01']]);
+  });
+});
 
 describe('unresolvedLinksToText', () => {
   it('turns a link to a missing or unpublished note into plain text', () => {

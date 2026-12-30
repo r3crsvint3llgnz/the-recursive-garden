@@ -172,7 +172,9 @@ main.content {
   }
 }
 
-@media (min-width: 1100px) {
+/* 1401px, not lower: under that the base theme stacks this panel below the note, and pinning it
+   there pushed the graph and backlinks off the bottom of the window */
+@media (min-width: 1401px) {
   aside > .sidebar {
     left: auto !important;
     right: 0 !important;
@@ -632,3 +634,119 @@ main.content:has(> header ~ h1):not(:has(> header ~ :is(h2, h3, h4, h5, h6) ~ h1
   body main.content { padding-top: calc(var(--rg-nav-h, 64px) + 20px); }
   main.content :is(h1, h2, h3, h4, h5, h6)[id] { scroll-margin-top: calc(var(--rg-nav-h, 64px) + 16px); }
 }
+
+/* ---- book covers in tables: one size, whole cover visible ---- */
+main.content td img {
+  width: 72px !important;
+  height: 108px !important;
+  max-width: none !important;
+  object-fit: contain !important;
+}
+
+/* ---- site menu (components/user/filetree/afterTitle/rg-nav.njk) ---- */
+nav .rg-nav { margin: 10px 0 16px; padding: 0; list-style: none; }
+nav .rg-nav li { margin: 0; padding: 0; }
+.navbar .rg-nav { display: none; }               /* phones: the menu button opens the panel that has it */
+.filetree-sidebar .home-link { display: none; }  /* the menu's first item is Home */
+.rg-nav a {
+  display: block;
+  padding: 5px 10px;
+  font-size: 13px;
+  color: var(--rg-text);
+  text-decoration: none;
+  border-left: 2px solid var(--rg-line);
+}
+.rg-nav a:hover { color: var(--rg-accent); }
+.rg-nav a[aria-current] { color: var(--rg-accent); border-left-color: var(--rg-accent); }
+
+/* ---- home: featured panel (components/user/index/beforeContent/rg-featured.njk) ---- */
+main.content .rg-featured {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 2.2rem;
+}
+main.content .rg-featured p { max-width: none; margin: 0; }
+main.content .rg-featured .rg-featured-label {
+  grid-column: 1 / -1;
+  font-family: var(--rg-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rg-muted);
+}
+.rg-feat {
+  position: relative;
+  min-width: 0;
+  padding: 18px;
+  background: var(--rg-s1);
+  border: 1px solid var(--rg-line);
+}
+.rg-feat:hover { border-color: var(--rg-accent-line); }
+.rg-feat-lead { grid-column: 1 / -1; padding-bottom: 10px; }
+.rg-feat:last-of-type:nth-of-type(even) { grid-column: 1 / -1; } /* an odd card out fills its row */
+.rg-feat-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+main.content .rg-feat h2 { margin: 0 0 0.3rem; font-size: 1.15rem; line-height: 1.3; }
+main.content .rg-feat-lead h2 { font-size: 1.45rem; }
+main.content .rg-feat a { color: inherit; text-decoration: none !important; }
+main.content .rg-feat h2 a::after { content: " \2192"; font-family: var(--rg-mono); color: var(--rg-accent); }
+/* a small card is one link: its title link covers the panel */
+main.content .rg-feat:not(.rg-feat-lead) h2 a::before { content: ""; position: absolute; inset: 0; }
+main.content .rg-feat p { font-size: 15px; line-height: 1.55; color: var(--rg-muted); }
+
+main.content .rg-shelf {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0 0 8px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rg-line-hi) transparent;
+}
+main.content .rg-shelf li { flex: 0 0 112px; max-width: none; margin: 0; padding: 0; scroll-snap-align: start; }
+main.content .rg-shelf li::before, main.content .rg-shelf li::marker { content: none; }
+main.content .rg-shelf a { position: relative; display: block; }
+main.content .rg-shelf img {
+  display: block;
+  width: 112px;
+  height: 168px;
+  margin: 0;
+  object-fit: cover;
+  background: var(--rg-s2);
+  outline: 1px solid var(--rg-line-hi);
+  outline-offset: -1px;
+  font-size: 12px;
+}
+main.content .rg-shelf a:hover img { outline: 2px solid var(--rg-accent); outline-offset: -2px; }
+main.content .rg-shelf a:focus-visible { outline-offset: -2px; z-index: 1; }
+.rg-shelf a span { display: block; margin-top: 6px; font-family: var(--rg-mono); font-size: 11px; line-height: 1.4; color: var(--rg-muted); }
+.rg-shelf a .is-live { color: var(--rg-accent); }
+.rg-shelf-nav { flex: none; display: flex; gap: 6px; }
+.rg-shelf-nav[hidden] { display: none; }
+.rg-shelf-nav button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-family: var(--rg-mono);
+  font-size: 14px;
+  color: var(--rg-text);
+  background: var(--rg-bg);
+  border: 1px solid var(--rg-line-hi);
+  border-radius: 0;
+  box-shadow: none;
+  cursor: pointer;
+}
+.rg-shelf-nav button:hover:not(:disabled) { color: var(--rg-accent); border-color: var(--rg-accent-line); }
+.rg-shelf-nav button:disabled { color: var(--rg-faint); opacity: 0.5; cursor: default; }
+@media (prefers-reduced-motion: no-preference) { .rg-shelf { scroll-behavior: smooth; } }
+@media (max-width: 600px) {
+  main.content .rg-featured { grid-template-columns: minmax(0, 1fr); }
+  .rg-shelf-nav { display: none; } /* swipe instead; the text needs the width */
+}
+
+/* the panel sits between the live banner and the note's superseded banner image: keep that hidden */
+main.content > .rg-banner + .rg-featured + p:has(img) { display: none; }
+/* and the banner gives up height so the shelf and the intro move up */
+main.content .rg-banner:has(+ .rg-featured) { min-height: 0; margin-bottom: 1.4rem; padding-block: clamp(22px, 2.4vw, 34px); }
