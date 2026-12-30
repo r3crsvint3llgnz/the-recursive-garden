@@ -82,6 +82,8 @@ describe('bookTablesToGrids', () => {
       halfHeader: table(['', 'Book'], row).replace('<th>Book</th>', '<td>Book</td>'),
       noRows: table(['', 'Book']) + link('x', 'X'),
       coverText: table(['', 'Book'], [`${cover} signed`, link('x', 'X')]),
+      checkbox: table(['', 'Book'], ['<input type="checkbox">', link('x', 'X')]),
+      icon: table(['', 'Book'], ['<svg></svg>', link('x', 'X')]),
       twoCovers: table(['', 'Book'], [cover + cover, link('x', 'X')]),
       twoLinks: table(['', 'Book'], [cover, link('x', 'X') + link('y', 'Y')]),
       extraText: table(['', 'Book'], [cover, `${link('x', 'X')} (reread)`]),
@@ -105,6 +107,11 @@ describe('bookTablesToGrids', () => {
       expect(card.querySelector('.rg-book-nocover')).not.toBeNull();
     }
     expect(coverless.querySelector('a.internal-link').getAttribute('href')).toBe('/books/y/');
+  });
+
+  it('makes a grid when no row has both a cover and a published page', () => {
+    expect(cards(table(['', 'Book'], ['', link('x', 'X')]))).toHaveLength(1);
+    expect(cards(table(['', 'Book'], ['-', link('x', 'X')], [cover, '<span class="rg-unresolved">Y</span>']))).toHaveLength(2);
   });
 
   it('says so when one odd row keeps a book table from becoming a grid', () => {
@@ -161,9 +168,10 @@ describe('tidyDataview: hand-typed menu rows', () => {
     const prose = 'Go to [[a/Home|🏠 Home]] · or stay.';
     const trailing = '[[a/Home|🏠 Home]] · then read on.';
     const other = '[[a/Ontic|Ontic]] · [[Epistemic]]';
+    const unaliased = '[[Ontic]] · [[Epistemic]]';
     const leading = 'See [[a/Home|Home]] · [[About]]';
     const alone = '[[a/Home|Home]]';
-    for (const text of [prose, trailing, other, leading, alone]) expect(tidyDataview(text)).toBe(text);
+    for (const text of [prose, trailing, other, unaliased, leading, alone]) expect(tidyDataview(text)).toBe(text);
   });
 });
 
@@ -198,6 +206,12 @@ describe('rgFeatured', () => {
     book('queued', { status: 'to-read' }),
     book('coverless', { status: 'read', date_finished: '2026-12-02', cover: '' }),
   ];
+
+  it('finds books in a Books folder at the top of the vault, but not in a longer folder name', () => {
+    const at = (path) => note(path, `/${path}/`, { title: path, cover: 'https://x.test/c.jpg', status: 'reading' });
+    const { books } = rgFeatured([notes[0], at('Books/top'), at('Old-Books/other')], ['[[Reading]]'], config);
+    expect(books.map((b) => b.title)).toEqual(['Books/top']);
+  });
 
   it('falls back to the config, skipping unpublished notes', () => {
     const { items } = rgFeatured(notes, undefined, config, { '/rdd/': { title: 'Banner title' } });

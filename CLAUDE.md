@@ -46,7 +46,8 @@ Obsidian plugin compatibility.
   headings: Seth removed them 2026-12-06), square hairline panels, one caution-stripe band at the top of every page.
 - **Light mode:** neutral near-white page `#fafafa` with white panels, text orange `#c2410c`
   (passes WCAG AA; bright `#ff6600` is too light for text here). Section banners stay black in
-  both modes. Replaced the warm-paper palette 2026-12-30: Seth found it dated. Set by
+  both modes. Keep `color-scheme: only light`: plain `light` lets a browser's auto dark mode turn
+  the page dark grey. Replaced the warm-paper palette 2026-12-30: Seth found it dated. Set by
   `html.rg-light` from `components/user/common/head/theme-init.njk` (saved choice, else
   the system setting); the button is `components/user/common/header/theme-toggle.njk`.
 - All of it lives in `src/site/styles/custom.css` (loaded last) plus those two user
@@ -61,7 +62,8 @@ Obsidian plugin compatibility.
 - **Home featured panel:** `components/user/index/beforeContent/rg-featured.njk`. Cards come from a `featured:` list of
   wikilinks on the home note, else from `_data/rgFeatured.json`.
 - **Book tables become cover grids** at build time (`bookTablesToGrids` in `src/helpers/userSetup.js`), so notes keep
-  their Dataview tables. The build prints an `[rg-…]` line for anything the menu, panel, shelf or grids left out.
+  their Dataview tables. The build prints an `[rg-…]` line for an
+  unpublished menu, panel or shelf page, a finish date it can't read, and a book table where some rows fit and others don't.
 - **Hover previews** are placed by `components/user/common/footer/rg-preview.njk`, which wraps the stock script.
 - **Section banners are live text, not images.** `components/user/common/beforeContent/rg-banner.njk`
   draws them from `src/site/_data/rgBanners.json` (page URL → kicker, title, subtitle words); to add

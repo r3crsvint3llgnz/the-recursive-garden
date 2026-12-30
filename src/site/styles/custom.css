@@ -87,7 +87,7 @@ body.theme-dark {
 
 html.rg-light,
 html.rg-light body.theme-dark {
-  color-scheme: light;
+  color-scheme: only light;        /* "only" stops a browser's auto dark mode turning this page grey */
   --rg-bg: #fafafa;
   --rg-s1: #ffffff;
   --rg-s2: #f1f1f2;
