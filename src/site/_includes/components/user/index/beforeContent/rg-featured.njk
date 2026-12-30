@@ -13,7 +13,7 @@
     {% if loop.first %}</div>{% if f.shelf %}
     <div class="rg-shelf-nav" hidden><button type="button" data-dir="-1" aria-label="Scroll covers left">&lt;</button><button type="button" data-dir="1" aria-label="Scroll covers right">&gt;</button></div>{% endif %}</div>{% endif %}
     {%- if f.shelf %}
-    <ul class="rg-shelf" aria-label="Recent books">
+    <ul class="rg-shelf" role="list" aria-label="Recent books">
       {%- for b in feat.books %}
       <li><a href="{{ b.url }}"><img src="{{ b.cover }}" alt="{{ b.title }}" width="112" height="168" loading="lazy" decoding="async"><span{% if b.reading %} class="is-live"{% endif %}>{{ b.note }}</span></a></li>
       {%- endfor %}
@@ -25,16 +25,25 @@
 (function () {
   var shelf = document.querySelector('.rg-shelf'), nav = document.querySelector('.rg-shelf-nav');
   if (!shelf || !nav) return;
+  var goal = null, idle; // where a click is scrolling to, so quick clicks add up
   function sync() {
     nav.hidden = shelf.scrollWidth <= shelf.clientWidth;
-    nav.children[0].disabled = shelf.scrollLeft < 4;
-    nav.children[1].disabled = shelf.scrollLeft + shelf.clientWidth > shelf.scrollWidth - 4;
+    // aria-disabled, not disabled: a disabled button drops keyboard focus
+    nav.children[0].setAttribute('aria-disabled', shelf.scrollLeft < 4);
+    nav.children[1].setAttribute('aria-disabled', shelf.scrollLeft + shelf.clientWidth > shelf.scrollWidth - 4);
   }
   nav.addEventListener('click', function (e) {
     var b = e.target.closest('button');
-    if (b) shelf.scrollBy({ left: b.dataset.dir * shelf.clientWidth * 0.8 });
+    if (!b) return;
+    var from = goal === null ? shelf.scrollLeft : goal;
+    goal = Math.max(0, Math.min(from + b.dataset.dir * shelf.clientWidth * 0.8, shelf.scrollWidth - shelf.clientWidth));
+    shelf.scrollTo({ left: goal });
   });
-  shelf.addEventListener('scroll', sync, { passive: true });
+  shelf.addEventListener('scroll', function () {
+    sync();
+    clearTimeout(idle);
+    idle = setTimeout(function () { goal = null; }, 150);
+  }, { passive: true });
   window.addEventListener('resize', sync);
   sync();
 })();

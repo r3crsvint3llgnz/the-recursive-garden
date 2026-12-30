@@ -242,11 +242,14 @@ const rgPublished = (items, notes) =>
 // published note is skipped with a build warning.
 const SHELF_MAX = 14;
 const first = (v) => (Array.isArray(v) ? v[0] : v);
-// "2026-12-01", or "" for anything that isn't a year-first date: other forms would sort wrongly.
+// "2026-12-01", "2026-12" or "2026"; "" for anything that isn't year-first: other forms would sort wrongly.
 function isoDay(d) {
   const text = d instanceof Date && !isNaN(d) ? d.toISOString() : String(d || "").replace(/\//g, "-");
-  return /^\d{4}-\d{2}-\d{2}/.test(text) ? text.slice(0, 10) : "";
+  return /^\d{4}(-\d{2}){0,2}(?=$|[T ])/.test(text) ? text.slice(0, 10) : "";
 }
+
+// "Folder/2026-12-01-Note". Not filePathStem: Eleventy cuts a leading date from that.
+const vaultPath = (note) => note.inputPath.replace(/^.*?\/notes\//, "").replace(/\.md$/, "");
 
 // Open Library's medium size is plenty for a 112px cover; Google's page-curl effect goes.
 const shelfCover = (url) =>
@@ -254,11 +257,15 @@ const shelfCover = (url) =>
 
 function shelfBooks(notes) {
   return notes
-    .filter((n) => n.filePathStem.includes("/Books/") && /^https?:/.test(first(n.data.cover) || ""))
+    .filter((n) => vaultPath(n).includes("/Books/") && /^https?:/.test(first(n.data.cover) || ""))
     .map(({ url, fileSlug, data }) => {
       const status = first(data.status);
       const reading = status === "reading";
-      const done = status === "read" ? isoDay(data.date_finished || data.reading_finished) : "";
+      const finished = data.date_finished || data.reading_finished;
+      const done = status === "read" ? isoDay(data.date_finished) || isoDay(data.reading_finished) : "";
+      if (status === "read" && finished && !done) {
+        warnOnce(`[rg-featured] left off the shelf, finish date is not YYYY-MM-DD: ${data.title || fileSlug} (${finished})`);
+      }
       return {
         url,
         title: String(data.title || fileSlug),
@@ -274,6 +281,9 @@ function shelfBooks(notes) {
 }
 
 function rgFeatured(notes, picked, config, banners = {}) {
+  for (const url of config.shelf) {
+    if (!notes.some((n) => n.url === url)) warnOnce(`[rg-featured] no book shelf, no published page at ${url}`);
+  }
   // Unquoted, YAML reads [[Note]] as a list inside a list; flattening accepts it either way.
   const picks = [picked].flat(Infinity).filter((v) => typeof v === "string" && v.trim());
   const items = featuredItems(notes, picks, config, banners);
@@ -287,8 +297,8 @@ function featuredItems(notes, links, config, banners) {
     const [target, label] = raw.trim().replace(/^!?\[\[|\]\]$/g, "").split("|");
     const path = target.split("#")[0].trim();
     // The full vault path first, then a shorter one ("Note" or "Folder/Note"), as Obsidian does.
-    const note = notes.find((n) => n.filePathStem === `/notes/${path}`)
-      || notes.find((n) => n.filePathStem.endsWith(`/${path}`));
+    const note = notes.find((n) => vaultPath(n) === path)
+      || notes.find((n) => vaultPath(n).endsWith(`/${path}`));
     if (!note) {
       warnOnce(`[rg-featured] skipped, not a published note: ${raw}`);
       continue;
@@ -328,21 +338,24 @@ function unresolvedLinksToText(html) {
 
 // ---- book tables become cover grids ----
 // Dataview publishes a book list as a table: a cover, a link to the book's page, then details. Only a
-// table where every row has that shape is converted; any other table is left as it is. `titles` maps
-// a book page's URL to its real title, because the published link text is often the file name.
+// table where every row has that shape is converted; any other table is left as it is. A book with no
+// cover gets an empty frame, and one with no published page a plain title, but at least one row must
+// link to a book. `titles` maps a book page's URL to its real title, because the published link text
+// is often the file name.
 const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const cellsOf = (row) => row.childNodes.filter((n) => n.rawTagName === "td" || n.rawTagName === "th");
 
 function bookRow(row) {
   const [cover, name, ...details] = cellsOf(row);
   const imgs = cover?.querySelectorAll("img") || [];
-  const links = name?.querySelectorAll("a") || [];
-  if (imgs.length !== 1 || cover.text.trim() || links.length !== 1) return null;
-  const [img] = imgs;
+  const links = name?.querySelectorAll("a, .rg-unresolved") || [];
+  if (imgs.length > 1 || links.length !== 1 || !["", "-"].includes(cover.text.trim())) return null;
   const [link] = links;
-  const url = link.getAttribute("href") || "";
-  const onlyLink = name.text.trim() === link.text.trim() && !name.querySelector("img");
-  return onlyLink && url.includes("/books/") ? { img, link, url, details } : null;
+  const text = link.text.trim();
+  if (name.text.trim() !== text || name.querySelector("img")) return null;
+  const url = link.getAttribute("href") || "";   // "" for a book with no published page
+  if (link.rawTagName === "a" && !/^\/(?!\/)(.*\/)?books\//.test(url)) return null;
+  return { src: imgs[0]?.getAttribute("src") || "", text, url, details };
 }
 
 // "4.5" or "★★★★☆" -> { stars: "★★★★½", label: "4.5 out of 5" }; null for anything but whole or half stars.
@@ -379,16 +392,24 @@ function bookTablesToGrids(html, titles = new Map()) {
     const [headRow, ...rows] = table.querySelectorAll("tr");
     const books = rows.map(bookRow);
     const headed = headRow && cellsOf(headRow).every((c) => c.rawTagName === "th");
-    if (!headed || !books.length || books.includes(null)) continue;
+    if (!headed || !books.some((b) => b?.src && b.url)) continue;
+    if (books.includes(null)) {
+      const odd = rows[books.indexOf(null)].text.trim().replace(/\s+/g, " ");
+      warnOnce(`[rg-books] book table left as a table, this row is not a cover and a book link: ${odd}`);
+      continue;
+    }
     const heads = cellsOf(headRow).slice(2).map((h) => h.text.trim().toLowerCase());
-    const cards = books.map(({ img, link, url, details }) => {
-      const src = escapeHtml(shelfCover(img.getAttribute("src") || ""));
-      const title = escapeHtml(titles.get(url.split("#")[0]) || decode(link.text.trim()));
-      // "internal-link" is what the hover preview looks for; the title attribute covers a clipped title.
-      return `<li><a class="internal-link" href="${escapeHtml(url)}"><img src="${src}" alt="" width="112" height="168" loading="lazy" decoding="async">`
-        + `<span class="rg-book-title" title="${title}">${title}</span></a>${details.map((c, i) => bookDetail(heads[i], c)).join("")}</li>`;
+    const cards = books.map(({ src, text, url, details }) => {
+      const cover = src
+        ? `<img src="${escapeHtml(shelfCover(src))}" alt="" width="112" height="168" loading="lazy" decoding="async">`
+        : '<span class="rg-book-nocover"></span>';
+      const book = `${cover}<span class="rg-book-title">${escapeHtml(titles.get(url.split("#")[0]) || text)}</span>`;
+      // "internal-link" is what the hover preview looks for.
+      const card = url ? `<a class="rg-book internal-link" href="${escapeHtml(url)}">${book}</a>` : `<div class="rg-book">${book}</div>`;
+      return `<li>${card}${details.map((c, i) => bookDetail(heads[i], c)).join("")}</li>`;
     });
-    table.replaceWith(`<ul class="rg-books">${cards.join("")}</ul>`);
+    // Safari stops announcing a list once its bullets are styled away, unless the role is spelled out.
+    table.replaceWith(`<ul class="rg-books" role="list">${cards.join("")}</ul>`);
     changed = true;
   }
   return changed ? root.toString() : html;
@@ -401,6 +422,7 @@ function userEleventySetup(eleventyConfig) {
   const bookTitles = new Map();
   eleventyConfig.addCollection("rgBookTitles", (api) => {
     bookTitles.clear();
+    reported.clear();   // each rebuild in watch mode reports afresh
     for (const { url, data } of api.getAll()) {
       if (url && url.includes("/books/") && typeof data.title === "string") bookTitles.set(url, data.title);
     }

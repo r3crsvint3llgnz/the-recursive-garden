@@ -1,0 +1,6 @@
+{# Menu button for the top bar below 1000px. The stock opener in filetreeNavbar.njk is a <span>, which a keyboard
+   can't reach, so custom.css hides it and this takes its place. showFilesMobile belongs to the stock filetree.njk.
+   This slot also renders inside the side panel, where custom.css hides the button. #}
+<button type="button" class="rg-menu-button" aria-label="Site menu" :aria-expanded="showFilesMobile.toString()"
+  @click="showFilesMobile = !showFilesMobile"
+  @keydown.escape.window="if (showFilesMobile) { showFilesMobile = false; $el.focus() }"><i data-lucide="menu"></i></button>

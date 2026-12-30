@@ -1,0 +1,29 @@
+{# Hover previews: the stock script (linkPreview.njk) adds the scroll offset to a box fixed to the window, so on a
+   scrolled page the preview opened out of sight. This wraps its two functions: place the box beside the link, on the
+   side with more room, and drop a preview that finishes loading after the pointer has left. #}
+<script>
+(function () {
+  var show = window.showTooltip, hide = window.hideTooltip;
+  var box = document.getElementById('tooltip-wrapper'), frame = document.getElementById('link-preview-iframe');
+  if (!show || !hide || !box || !frame) return;
+
+  window.showTooltip = function (event) {
+    show(event);
+    var rects = event.target.getClientRects(), link = rects[rects.length - 1];
+    var page = document.documentElement, gap = 10;
+    var width = Math.min(400, page.clientWidth - 2 * gap);
+    var left = link.left + link.width / 2 - width / 2;
+    var above = link.top - 2 * gap, below = page.clientHeight - link.bottom - 2 * gap;
+    var under = below >= 300 || below >= above;
+    box.style.width = width + 'px';
+    box.style.maxHeight = Math.min(300, under ? below : above) + 'px';
+    box.style.left = Math.max(gap, Math.min(left, page.clientWidth - width - gap)) + 'px';
+    box.style.top = under ? link.bottom + gap + 'px' : 'auto';
+    box.style.bottom = under ? 'auto' : page.clientHeight - link.top + gap + 'px';
+  };
+  window.hideTooltip = function () {
+    frame.onload = null;
+    hide();
+  };
+})();
+</script>

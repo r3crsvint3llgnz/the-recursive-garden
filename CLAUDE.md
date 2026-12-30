@@ -54,6 +54,15 @@ Obsidian plugin compatibility.
   stylesheet name the stock plugin templates link (`404.njk`, and `pageheader.njk` if a template
   update reverts its hand edit) gets the same styles; it is plugin `filesToAdd`, never overwritten. Fonts are self-hosted in `src/site/img/rg-fonts/` (OFL, same files
   as the RI site) because `img/` is already a passthrough copy.
+- **Site menu:** `components/user/filetree/afterTitle/rg-nav.njk`, entries in `_data/rgNav.json`. A page that isn't
+  published is left out until it is. It replaces the hand-typed "Home · Reading Notes · …" rows, which
+  `src/helpers/userSetup.js` strips at build time, so it needs `dgShowFileTree` on. Below 1000px it sits in the side
+  panel, opened by `components/user/filetree/beforeTitle/rg-menu-button.njk`.
+- **Home featured panel:** `components/user/index/beforeContent/rg-featured.njk`. Cards come from a `featured:` list of
+  wikilinks on the home note, else from `_data/rgFeatured.json`.
+- **Book tables become cover grids** at build time (`bookTablesToGrids` in `src/helpers/userSetup.js`), so notes keep
+  their Dataview tables. The build prints an `[rg-…]` line for anything the menu, panel, shelf or grids left out.
+- **Hover previews** are placed by `components/user/common/footer/rg-preview.njk`, which wraps the stock script.
 - **Section banners are live text, not images.** `components/user/common/beforeContent/rg-banner.njk`
   draws them from `src/site/_data/rgBanners.json` (page URL → kicker, title, subtitle words); to add
   or reword one, edit the JSON. The notes still embed the old PNG banners as their first paragraph;
