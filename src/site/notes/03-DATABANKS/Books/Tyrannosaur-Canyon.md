@@ -1,0 +1,13 @@
+---
+{"title":"Tyrannosaur Canyon","author":"[[Douglas-Preston|Douglas Preston]]","isbn":"0765349655","isbn13":"9780765349651","publisher":"Forge Books","year":2006,"pages":398,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":3.88,"goodreads_id":"136641","categories":["Thriller"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/14642404-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Wyman Ford","series_number":1,"first_published":2005,"url":"https://openlibrary.org/works/OL549374W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/tyrannosaur-canyon/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Tyrannosaur Canyon","author":"[[03-DATABANKS/Authors/Douglas-Preston|Douglas Preston]]","isbn":"0765349655","isbn13":"9780765349651","publisher":"Forge Books","year":2006,"pages":398,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":null,"goodreads_rating":3.88,"goodreads_id":"136641","categories":["Thriller"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/14642404-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Wyman Ford","series_number":1,"first_published":2005,"url":"https://openlibrary.org/works/OL549374W","summary":null}}
+---
+
+# Tyrannosaur Canyon
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/14642404-L.jpg" alt="Cover of Tyrannosaur Canyon" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Douglas Preston</span></p><p><strong>Series: </strong><span>Wyman Ford, book 1</span></p><p><strong>First published: </strong><span>2005</span></p><p><strong>Genre: </strong><span>Thriller</span></p><p><strong>Pages: </strong><span>398</span></p><p><strong>My rating: </strong><span>★★★★★ (5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Douglas-Preston\|Douglas Preston]] (2006). *Tyrannosaur Canyon*. Forge Books. https://openlibrary.org/works/OL549374W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

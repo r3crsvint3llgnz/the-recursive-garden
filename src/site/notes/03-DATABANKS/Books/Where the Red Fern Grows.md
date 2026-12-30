@@ -1,0 +1,13 @@
+---
+{"title":"Where the Red Fern Grows","author":"[[Wilson-Rawls|Wilson Rawls]]","isbn":"0375806814","isbn13":"9780375806810","publisher":"Yearling","year":2000,"pages":272,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":4,"year_read":null,"format":null,"goodreads_rating":4.12,"goodreads_id":"10365","categories":["Children's fiction","Classics"],"tags":["book","fiction","juvenile-fiction"],"cover":"https://covers.openlibrary.org/b/id/10405791-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":null,"series_number":null,"first_published":1961,"url":"https://openlibrary.org/works/OL465360W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/where-the-red-fern-grows/","dgPassFrontmatter":true,"dg-note-properties":{"title":"Where the Red Fern Grows","author":"[[03-DATABANKS/Authors/Wilson-Rawls|Wilson Rawls]]","isbn":"0375806814","isbn13":"9780375806810","publisher":"Yearling","year":2000,"pages":272,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":4,"year_read":null,"format":null,"goodreads_rating":4.12,"goodreads_id":"10365","categories":["Children's fiction","Classics"],"tags":["book","fiction","juvenile-fiction"],"cover":"https://covers.openlibrary.org/b/id/10405791-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":null,"series_number":null,"first_published":1961,"url":"https://openlibrary.org/works/OL465360W","summary":null}}
+---
+
+# Where the Red Fern Grows
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/10405791-L.jpg" alt="Cover of Where the Red Fern Grows" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Wilson Rawls</span></p><p><strong>First published: </strong><span>1961</span></p><p><strong>Genre: </strong><span>Children's fiction, Classics</span></p><p><strong>Pages: </strong><span>272</span></p><p><strong>My rating: </strong><span>★★★★ (4 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Wilson-Rawls\|Wilson Rawls]] (2000). *Where the Red Fern Grows*. Yearling. https://openlibrary.org/works/OL465360W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

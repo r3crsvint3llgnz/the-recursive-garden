@@ -1,0 +1,13 @@
+---
+{"title":"The Reality Dysfunction","author":"[[Peter-F-Hamilton|Peter F. Hamilton]]","isbn":null,"isbn13":"9780316021807","publisher":"Orbit","year":1996,"pages":1108,"status":"read","date_added":"2026-12-29","date_started":null,"date_finished":null,"my_rating":4,"year_read":2020,"format":["audio"],"goodreads_rating":null,"goodreads_id":null,"categories":["Science fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/196292-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"Night's Dawn","series_number":1,"first_published":null,"url":"https://openlibrary.org/works/OL474017W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/the-reality-dysfunction/","dgPassFrontmatter":true,"dg-note-properties":{"title":"The Reality Dysfunction","author":"[[Peter-F-Hamilton|Peter F. Hamilton]]","isbn":null,"isbn13":"9780316021807","publisher":"Orbit","year":1996,"pages":1108,"status":"read","date_added":"2026-12-29","date_started":null,"date_finished":null,"my_rating":4,"year_read":2020,"format":["audio"],"goodreads_rating":null,"goodreads_id":null,"categories":["Science fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/196292-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"Night's Dawn","series_number":1,"first_published":null,"url":"https://openlibrary.org/works/OL474017W","summary":null}}
+---
+
+# The Reality Dysfunction
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/196292-L.jpg" alt="Cover of The Reality Dysfunction" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Peter F. Hamilton</span></p><p><strong>Series: </strong><span>Night's Dawn, book 1</span></p><p><strong>Published: </strong><span>1996</span></p><p><strong>Genre: </strong><span>Science fiction</span></p><p><strong>Pages: </strong><span>1108</span></p><p><strong>Finished: </strong><span>2020</span></p><p><strong>Format: </strong><span>Audiobook</span></p><p><strong>My rating: </strong><span>★★★★ (4 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[Peter-F-Hamilton\|Peter F. Hamilton]] (1996). *The Reality Dysfunction*. Orbit. https://openlibrary.org/works/OL474017W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

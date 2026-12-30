@@ -1,0 +1,13 @@
+---
+{"title":"The Vampire Armand","author":"[[Anne-Rice|Anne Rice]]","isbn":"0345434803","isbn13":"9780345434807","publisher":"Ballantine Books","year":2000,"pages":457,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":4.5,"year_read":null,"format":null,"goodreads_rating":3.8,"goodreads_id":"31332","categories":["Horror"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/6573018-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"The Vampire Chronicles","series_number":6,"first_published":1998,"url":"https://openlibrary.org/works/OL77832W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/the-vampire-armand/","dgPassFrontmatter":true,"dg-note-properties":{"title":"The Vampire Armand","author":"[[03-DATABANKS/Authors/Anne-Rice|Anne Rice]]","isbn":"0345434803","isbn13":"9780345434807","publisher":"Ballantine Books","year":2000,"pages":457,"status":"read","date_added":"2013-03-13","date_started":null,"date_finished":null,"my_rating":4.5,"year_read":null,"format":null,"goodreads_rating":3.8,"goodreads_id":"31332","categories":["Horror"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/6573018-L.jpg","in_kindle":false,"in_audible":true,"in_library":false,"acquired":null,"series":"The Vampire Chronicles","series_number":6,"first_published":1998,"url":"https://openlibrary.org/works/OL77832W","summary":null}}
+---
+
+# The Vampire Armand
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/6573018-L.jpg" alt="Cover of The Vampire Armand" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Anne Rice</span></p><p><strong>Series: </strong><span>The Vampire Chronicles, book 6</span></p><p><strong>First published: </strong><span>1998</span></p><p><strong>Genre: </strong><span>Horror</span></p><p><strong>Pages: </strong><span>457</span></p><p><strong>My rating: </strong><span>★★★★½ (4.5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Anne-Rice\|Anne Rice]] (2000). *The Vampire Armand*. Ballantine Books. https://openlibrary.org/works/OL77832W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

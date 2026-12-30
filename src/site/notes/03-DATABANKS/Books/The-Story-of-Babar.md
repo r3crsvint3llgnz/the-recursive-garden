@@ -1,0 +1,13 @@
+---
+{"title":"The Story of Babar","author":"[[Jean-de-Brunhoff|Jean de Brunhoff]]","isbn":"0394805755","isbn13":"9780394805757","publisher":"Random House Books for Young Readers","year":1937,"pages":48,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":4,"year_read":null,"format":null,"goodreads_rating":4.08,"goodreads_id":"356321","categories":["Children's fiction"],"tags":["book","fiction","juvenile-fiction"],"cover":"https://covers.openlibrary.org/b/id/255170-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Babar","series_number":1,"first_published":1931,"url":"https://openlibrary.org/works/OL1181546W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/the-story-of-babar/","dgPassFrontmatter":true,"dg-note-properties":{"title":"The Story of Babar","author":"[[03-DATABANKS/Authors/Jean-de-Brunhoff|Jean de Brunhoff]]","isbn":"0394805755","isbn13":"9780394805757","publisher":"Random House Books for Young Readers","year":1937,"pages":48,"status":"read","date_added":"2013-03-18","date_started":null,"date_finished":null,"my_rating":4,"year_read":null,"format":null,"goodreads_rating":4.08,"goodreads_id":"356321","categories":["Children's fiction"],"tags":["book","fiction","juvenile-fiction"],"cover":"https://covers.openlibrary.org/b/id/255170-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"Babar","series_number":1,"first_published":1931,"url":"https://openlibrary.org/works/OL1181546W","summary":null}}
+---
+
+# The Story of Babar
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/255170-L.jpg" alt="Cover of The Story of Babar" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Jean de Brunhoff</span></p><p><strong>Series: </strong><span>Babar, book 1</span></p><p><strong>First published: </strong><span>1931</span></p><p><strong>Genre: </strong><span>Children's fiction</span></p><p><strong>Pages: </strong><span>48</span></p><p><strong>My rating: </strong><span>★★★★ (4 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[03-DATABANKS/Authors/Jean-de-Brunhoff\|Jean de Brunhoff]] (1937). *The Story of Babar*. Random House Books for Young Readers. https://openlibrary.org/works/OL1181546W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

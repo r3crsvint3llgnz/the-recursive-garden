@@ -1,0 +1,13 @@
+---
+{"title":"The Indian in the Cupboard","author":"[[Lynne-Reid-Banks|Lynne Reid Banks]]","isbn":null,"isbn13":null,"publisher":null,"year":1980,"pages":198,"status":"read","date_added":"2026-12-29","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":["physical"],"goodreads_rating":null,"goodreads_id":null,"categories":["Children's fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/6961353-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"The Indian in the Cupboard","series_number":1,"first_published":null,"url":"https://openlibrary.org/works/OL50627W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/the-indian-in-the-cupboard/","dgPassFrontmatter":true,"dg-note-properties":{"title":"The Indian in the Cupboard","author":"[[Lynne-Reid-Banks|Lynne Reid Banks]]","isbn":null,"isbn13":null,"publisher":null,"year":1980,"pages":198,"status":"read","date_added":"2026-12-29","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":["physical"],"goodreads_rating":null,"goodreads_id":null,"categories":["Children's fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/6961353-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"The Indian in the Cupboard","series_number":1,"first_published":null,"url":"https://openlibrary.org/works/OL50627W","summary":null}}
+---
+
+# The Indian in the Cupboard
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/6961353-L.jpg" alt="Cover of The Indian in the Cupboard" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Lynne Reid Banks</span></p><p><strong>Series: </strong><span>The Indian in the Cupboard, book 1</span></p><p><strong>Published: </strong><span>1980</span></p><p><strong>Genre: </strong><span>Children's fiction</span></p><p><strong>Pages: </strong><span>198</span></p><p><strong>Format: </strong><span>physical</span></p><p><strong>My rating: </strong><span>★★★★★ (5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[Lynne-Reid-Banks\|Lynne Reid Banks]] (1980). *The Indian in the Cupboard*. https://openlibrary.org/works/OL50627W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

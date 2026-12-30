@@ -1,0 +1,13 @@
+---
+{"title":"The Secret of the Indian","author":"[[Lynne-Reid-Banks|Lynne Reid Banks]]","isbn":null,"isbn13":null,"publisher":null,"year":1989,"pages":160,"status":"read","date_added":"2026-12-29","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":["physical"],"goodreads_rating":null,"goodreads_id":null,"categories":["Children's fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/238833-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"The Indian in the Cupboard","series_number":3,"first_published":null,"url":"https://openlibrary.org/works/OL50620W","dg-publish":true,"summary":null,"permalink":"/03-databanks/books/the-secret-of-the-indian/","dgPassFrontmatter":true,"dg-note-properties":{"title":"The Secret of the Indian","author":"[[Lynne-Reid-Banks|Lynne Reid Banks]]","isbn":null,"isbn13":null,"publisher":null,"year":1989,"pages":160,"status":"read","date_added":"2026-12-29","date_started":null,"date_finished":null,"my_rating":5,"year_read":null,"format":["physical"],"goodreads_rating":null,"goodreads_id":null,"categories":["Children's fiction"],"tags":["book","fiction"],"cover":"https://covers.openlibrary.org/b/id/238833-L.jpg","in_kindle":false,"in_audible":false,"in_library":false,"acquired":null,"series":"The Indian in the Cupboard","series_number":3,"first_published":null,"url":"https://openlibrary.org/works/OL50620W","summary":null}}
+---
+
+# The Secret of the Indian
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
+
+<div><img src="https://covers.openlibrary.org/b/id/238833-L.jpg" alt="Cover of The Secret of the Indian" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Lynne Reid Banks</span></p><p><strong>Series: </strong><span>The Indian in the Cupboard, book 3</span></p><p><strong>Published: </strong><span>1989</span></p><p><strong>Genre: </strong><span>Children's fiction</span></p><p><strong>Pages: </strong><span>160</span></p><p><strong>Format: </strong><span>physical</span></p><p><strong>My rating: </strong><span>★★★★★ (5 out of 5)</span></p></div>
+
+> [!quote]- Citation  
+> [[Lynne-Reid-Banks\|Lynne Reid Banks]] (1989). *The Secret of the Indian*. https://openlibrary.org/works/OL50620W
+
+[[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]
