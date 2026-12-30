@@ -604,8 +604,8 @@ main.content .rg-banner .rg-banner-sub {
 
 /* ---- section drawings (components/user/scenes/), in the banner and as thumbnails ----
    Every scene uses the same few classes. Lines: g gray, d dim, w white, k black, rbk the thick white
-   R books, rg-hot orange. Fills: f black (hides what is behind it), gf gray, wf white, of orange. Line
-   widths are in screen pixels, so a drawing stays crisp at any size; only the home tree's scale. */
+   R books, rg-hot and rg-corner orange. Fills: f black (hides what is behind it), gf gray, wf white, of orange. Line
+   widths are in screen pixels, so a drawing stays crisp at any size; only rg-link's scale. */
 /* Hidden unless it has its black backing: link previews copy a page's content without these wrappers. */
 .rg-scene { display: none; }
 main.content :is(.rg-banner, .rg-thumb) .rg-scene { display: block; }
@@ -626,10 +626,14 @@ main.content :is(.rg-banner, .rg-thumb) .rg-scene { display: block; }
 .rg-scene .ty { transform-origin: left; }
 .rg-scene :is(.rg-spin, .rg-node, .rg-star) { transform-origin: center; }
 .rg-scene .rg-ship { transform-origin: bottom; }
-/* The home tree: branches taper (--w) and are drawn in order of depth (--d). Their widths scale with the
-   drawing, because browsers measure a non-scaling stroke's dashes in screen pixels and would misdraw them. */
+/* Lines that draw themselves (the home tree, the About oscilloscope): --w is the width, --d the turn they
+   take. Their widths scale with the drawing, because browsers measure a non-scaling stroke's dashes in screen pixels and would misdraw them. */
 .rg-scene .rg-link { vector-effect: none; stroke-width: var(--w); }
 .rg-scene .rg-hot { stroke: #ff6600; }
+/* The About portrait: black and white like the line art, in color while pointed at. */
+.rg-scene .rg-corner { stroke: #ff6600; stroke-width: calc(var(--rg-line-w) * 3); }
+.rg-scene image { filter: grayscale(1) contrast(1.12); }
+.rg-scene .rg-it:hover image, main.content tr:hover .rg-thumb image { filter: none; }
 .rg-scene .rg-it { transform-box: fill-box; transform-origin: bottom; }
 
 main.content .rg-thumb { position: relative; display: block; width: 240px; padding: 10px 10px 9px; overflow: hidden; background: #000; }
@@ -848,7 +852,7 @@ main.content .rg-banner:has(+ .rg-featured) { margin-bottom: 1.4rem; }
 
   /* Banner scenes assemble themselves, then hold still: anything over five seconds would need a pause
      button (WCAG 2.2.2). Pointing at a standing object makes it swell; pointing at the scene
-     replays the orbits, the tree's growth, and the ship and waves. */
+     replays the orbits, the self-drawing lines, and the ship and waves. */
   .rg-banner .rg-it { animation: rg-rise 520ms cubic-bezier(0.2, 0.8, 0.3, 1) calc(var(--i) * 90ms) backwards; }
   .rg-banner .rg-feed { animation: rg-feed 2.4s steps(6) 700ms backwards; }
   .rg-banner .ty { animation: rg-type 380ms steps(12) backwards; }
@@ -856,6 +860,8 @@ main.content .rg-banner:has(+ .rg-featured) { margin-bottom: 1.4rem; }
   .rg-banner .rg-link { animation: rg-branch 520ms ease-out calc(var(--d) * 260ms) backwards; }
   .rg-banner .rg-node { animation: rg-pop 420ms cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--d) * 260ms) backwards; }
   .rg-banner .rg-star { animation: rg-pop 420ms cubic-bezier(0.3, 1.6, 0.5, 1) calc(900ms + var(--d) * 160ms) backwards; }
+  .rg-banner .rg-nozzle { animation: rg-print 2.9s linear 300ms backwards; }
+  .rg-scene image { transition: filter 300ms ease; }
   .rg-banner .rg-planet { animation: rg-rise 1.4s ease-out 600ms backwards; }
   .rg-banner .rg-ship { animation: rg-sway 2.2s ease-in-out 2; }
   .rg-banner .rg-sea > * { animation: rg-swell 2.2s ease-in-out 2; }
@@ -896,5 +902,11 @@ main.content .rg-banner:has(+ .rg-featured) { margin-bottom: 1.4rem; }
 @keyframes rg-sway-again { 25% { transform: rotate(-2.5deg); } 75% { transform: rotate(2.5deg); } }
 @keyframes rg-swell { 25% { transform: translateX(calc(-1 * var(--rg-drift, 6px))); } 75% { transform: translateX(var(--rg-drift, 6px)); } }
 @keyframes rg-swell-again { 25% { transform: translateX(calc(-1 * var(--rg-drift, 6px))); } 75% { transform: translateX(var(--rg-drift, 6px)); } }
+/* the print head crosses once per layer and climbs to where it is drawn at rest */
+@keyframes rg-print {
+  0% { transform: translate(-46px, 66px); } 16% { transform: translate(46px, 66px); }
+  32% { transform: translate(-46px, 44px); } 48% { transform: translate(46px, 44px); }
+  64% { transform: translate(-44px, 22px); } 80% { transform: translate(40px, 22px); }
+}
 @keyframes rg-lamp { 0%, 40%, 55% { opacity: 0; } 25%, 50%, 60% { opacity: 1; } }
 @keyframes rg-hop { 40% { transform: translateY(-22px); } }

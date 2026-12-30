@@ -181,6 +181,29 @@ describe('section scenes', () => {
     expect(sectionThumbs(html, banners)).toBe(html);
   });
 
+  describe('row order', () => {
+    const listed = { '/about/': { scene: 'about' }, '/library/': { scene: 'library' }, '/novels/': { scene: 'fiction' } };
+    const row = (url) => `<tr><td></td><td>${link(url)}</td><td>about ${url}</td></tr>`;
+    const list = (...urls) => `<table><tr><th></th><th>Area</th><th>What</th></tr>${urls.map(row).join('')}</table>`;
+    const rowsOf = (html) => parse(sectionThumbs(html, listed)).querySelectorAll('tr').slice(1).map((tr) => {
+      const [picture, name, what] = tr.querySelectorAll('td');
+      return [picture.querySelector('a')?.getAttribute('href'), name.querySelector('a').getAttribute('href'), what.text];
+    });
+    const whole = (url) => [url, url, `about ${url}`];
+
+    it('follows the banner list, moving each row whole', () => {
+      expect(rowsOf(list('/library/', '/novels/', '/about/'))).toEqual(['/about/', '/library/', '/novels/'].map(whole));
+    });
+
+    it('puts pages without a banner after the sections, in the order they came', () => {
+      expect(rowsOf(list('/x/', '/library/', '/b/', '/about/')).map(([, url]) => url)).toEqual(['/about/', '/library/', '/x/', '/b/']);
+    });
+
+    it('leaves a table that mentions only one section in its own order', () => {
+      expect(rowsOf(list('/x/', '/library/', '/b/')).map(([, url]) => url)).toEqual(['/x/', '/library/', '/b/']);
+    });
+  });
+
   it('keeps the thumbnail link out of the tab order and away from screen readers', () => {
     const [thumb] = thumbs(table('', ['', link('/library/')]));
     expect(thumb.getAttribute('tabindex')).toBe('-1');

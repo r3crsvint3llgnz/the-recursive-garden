@@ -69,7 +69,7 @@ Obsidian plugin compatibility.
 - **Section banners are live text and line art, not images.** `components/user/common/beforeContent/rg-banner.njk`
   draws them from `src/site/_data/rgBanners.json` (page URL → kicker, title, subtitle words, scene); to add
   or reword one, edit the JSON. `scene` names an SVG in `components/user/scenes/`, which also becomes the page's
-  thumbnail in tables with an unlabeled first column (`sectionThumbs` in `src/helpers/userSetup.js`). The notes still embed the old PNG banners as their first paragraph;
+  thumbnail in tables with an unlabeled first column (`sectionThumbs` in `src/helpers/userSetup.js`). Such a table lists its sections in the JSON's order, then any other pages; renumber the kickers when it changes. The notes still embed the old PNG banners as their first paragraph;
   CSS hides that paragraph where a live banner exists, so the vault notes need no edits. Production
   renders the inline title (`dgShowInlineTitle` is on in Amplify, off in the local `.env`): build with
   `dgShowInlineTitle=true npm run build` to see what ships.

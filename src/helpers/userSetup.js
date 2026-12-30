@@ -437,6 +437,20 @@ const rgScene = (name) => {
 const isPictureOrEmpty = (cell) =>
   !cell.text.trim() && cell.querySelectorAll("*").every((el) => el.tagName === "IMG");
 
+// A table that lists sections shows them in the order of _data/rgBanners.json, then any other rows as they
+// were. The notes' own `hub_order` can't be relied on: Dataview sorts a note without one to the top.
+function orderSections(rows, order) {
+  const rank = (row) => {
+    const at = order.indexOf(cellsOf(row)[1]?.querySelector("a")?.getAttribute("href"));
+    return at < 0 ? order.length : at;
+  };
+  if (rows.filter((row) => rank(row) < order.length).length < 2) return false;
+  const sorted = [...rows].sort((a, b) => rank(a) - rank(b)).map((row) => row.innerHTML);
+  if (sorted.every((cells, i) => cells === rows[i].innerHTML)) return false;
+  rows.forEach((row, i) => row.set_content(sorted[i]));
+  return true;
+}
+
 // Tables that list sections have an unlabeled first column for a picture, then a link. Where the
 // linked page has a drawing, it replaces the published picture (or fills the gap when there is none).
 function sectionThumbs(html, banners = rgBanners) {
@@ -458,6 +472,7 @@ function sectionThumbs(html, banners = rgBanners) {
       picture.set_content(`<a class="rg-thumb" href="${escapeHtml(url)}" tabindex="-1" aria-hidden="true">${rgScene(scene)}</a>`);
       changed = true;
     }
+    changed = orderSections(rows, Object.keys(banners)) || changed;
   }
   return changed ? root.toString() : html;
 }
