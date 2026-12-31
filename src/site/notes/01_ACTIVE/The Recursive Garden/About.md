@@ -24,7 +24,7 @@
 ---
 
 > [!example]+ Fiction in progress
-> - **Wake (near-future SF).** Humanity finds ancient, indifferent star vessels. We live in their wake like dolphins pacing cruise ships—fascination without contact. The story follows what people build in the shadow of indifference.  
+> - **Wake (hard SF).** Her parents vanished out there. Now someone is paying her to go.  
 > - **Devil’s Backbone (horror).** An information-parasitic entity—**Ixchel**—propagates like a recursive algorithm through ritual, worship, and modern platforms. It exploits broken error-correction in human groups. Science, cognition, and belief are the terrain.
 ---
 
