@@ -5,44 +5,9 @@
 # Batman: Knightfall Vol. 1
 [[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
 
-<img src="https://is1-ssl.mzstatic.com/image/thumb/Publication/v4/df/8d/f2/df8df287-314b-7ea4-6907-736ef73361d5/cover.jpg/600x900bb.jpg" alt="Cover" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;">
+<div><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication/v4/df/8d/f2/df8df287-314b-7ea4-6907-736ef73361d5/cover.jpg/600x900bb.jpg" alt="Cover of Batman: Knightfall Vol. 1" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>Chuck Dixon</span></p><p><strong>Series: </strong><span>Batman: Knightfall, book 1</span></p><p><strong>Genre: </strong><span>Comics &amp; Graphic Novels</span></p><p><strong>Started: </strong><span>November 1, 2026</span></p><p><strong>Format: </strong><span>ebook</span></p><p><strong>My rating: </strong><span>★★★★★ (5 out of 5)</span></p></div>
 
 > [!quote]- Citation  
 > [[Chuck-Dixon\|Chuck Dixon]]. *Batman: Knightfall Vol. 1*. DC Comics.
----
-
-> [!abstract]- Summary
-> *1–2 sentences in your words.*
----
-
-
-
----
-> [!note]- Notes
-> - YYYY-MM-DD — p.__ — …
-> - One line per thought. Use `p.n` for page marks. Tags: #insight #question #xref
-> ---
-> **Prompts**
-> - Core idea in one line
-> - Why it matters / stakes
-> - Who wants what / conflict
-> - Evidence or motif you noticed
-> - One quote to keep (p.n)
-> - Next connection to your work/life
----
-
-
-
----
-> [!cite]- Quotes
-> - “…” p._n_
----
-
-
-
----
-> [!info]- Links
-> - External: 
----
 
 [[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

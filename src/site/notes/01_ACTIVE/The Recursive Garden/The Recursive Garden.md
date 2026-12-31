@@ -35,9 +35,9 @@
 > [!summary]+ Now Reading
 >  |                                                                                                                                                                                                      | Title                                                                      | Author                                | Year |
 > | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------- | ---- |
-> | <img src='https://is1-ssl.mzstatic.com/image/thumb/Publication/v4/df/8d/f2/df8df287-314b-7ea4-6907-736ef73361d5/cover.jpg/600x900bb.jpg' height='120' style='border-radius:6px;object-fit:contain'/> | [[03-DATABANKS/Books/Batman-Knightfall-Vol-1\|Batman-Knightfall-Vol-1]] | [[Chuck-Dixon\|Chuck Dixon]]          |      |
 > | <img src='https://covers.openlibrary.org/b/id/11329842-L.jpg' height='120' style='border-radius:6px;object-fit:contain'/>                                                                            | [[03-DATABANKS/Books/For-We-Are-Many\|For-We-Are-Many]]                 | [[Dennis-E-Taylor\|Dennis E. Taylor]] | 2017 |
 > | <img src='https://covers.openlibrary.org/b/id/15142854-L.jpg' height='120' style='border-radius:6px;object-fit:contain'/>                                                                            | [[03-DATABANKS/Books/Dungeon-Crawler-Carl\|Dungeon-Crawler-Carl]]       | [[Matt-Dinniman\|Matt Dinniman]]      | 2020 |
+> | <img src='https://is1-ssl.mzstatic.com/image/thumb/Publication/v4/df/8d/f2/df8df287-314b-7ea4-6907-736ef73361d5/cover.jpg/600x900bb.jpg' height='120' style='border-radius:6px;object-fit:contain'/> | [[03-DATABANKS/Books/Batman-Knightfall-Vol-1\|Batman-Knightfall-Vol-1]] | [[Chuck-Dixon\|Chuck Dixon]]          |      |
 > 
 { .block-language-dataview}
  ---

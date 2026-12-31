@@ -5,45 +5,9 @@
 # Tiamat's Wrath
 [[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
 
-<img src="https://covers.openlibrary.org/b/id/8600919-L.jpg" alt="Cover" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;">
+<div><img src="https://covers.openlibrary.org/b/id/8600919-L.jpg" alt="Cover of Tiamat's Wrath" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>James S.A. Corey</span></p><p><strong>Series: </strong><span>The Expanse, book 8</span></p><p><strong>Published: </strong><span>2019</span></p><p><strong>Genre: </strong><span>Science fiction</span></p><p><strong>Pages: </strong><span>544</span></p><p><strong>Started: </strong><span>June 6, 2019</span></p><p><strong>Finished: </strong><span>June 12, 2019</span></p><p><strong>My rating: </strong><span>★★★★★ (5 out of 5)</span></p></div>
 
 > [!quote]- Citation  
 > [[03-DATABANKS/Authors/James-SA-Corey\|James S.A. Corey]] (2019). *Tiamat's Wrath*. Orbit. https://openlibrary.org/works/OL19800273W
----
-
-> [!abstract]- Summary
-> *1–2 sentences in your words.*
----
-
-
-
-
----
-> [!note]- Notes
-> - YYYY-MM-DD — p.__ — …
-> - One line per thought. Use `p.n` for page marks. Tags: #insight #question #xref
-> ---
-> **Prompts**
-> - Core idea in one line
-> - Why it matters / stakes
-> - Who wants what / conflict
-> - Evidence or motif you noticed
-> - One quote to keep (p.n)
-> - Next connection to your work/life
----
-
-
-
----
-> [!cite]- Quotes
-> - “…” p._n_
----
-
-
-
----
-> [!info]- Links
-> - External: https://openlibrary.org/works/OL19800273W
----
 
 [[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

@@ -5,45 +5,9 @@
 # The Princess Bride
 [[01_ACTIVE/The Recursive Garden/The Recursive Garden\|🏠 Home]] · [[03-DATABANKS/Reading Notes\|📚 Reading Notes]] · [[03-DATABANKS/Articles/Articles\|📝 Articles]] · [[01_ACTIVE/The Recursive Garden/About\|ℹ️ About]]
 
-<img src="https://covers.openlibrary.org/b/id/9284881-L.jpg" alt="Cover" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;">
+<div><img src="https://covers.openlibrary.org/b/id/9284881-L.jpg" alt="Cover of The Princess Bride" style="max-width: 440px; max-height: 640px; width: auto; height: auto; object-fit: contain; border-radius: 6px; display: block;"><p><strong>Author: </strong><span>William Goldman</span></p><p><strong>Published: </strong><span>1973</span></p><p><strong>Genre: </strong><span>Fantasy</span></p></div>
 
 > [!quote]- Citation  
 > [[William-Goldman\|William Goldman]] (1973). *The Princess Bride*. https://openlibrary.org/works/OL486967W
----
-
-> [!abstract]- Summary
-> *1–2 sentences in your words.*
----
-
-
-
-
----
-> [!note]- Notes
-> - YYYY-MM-DD — p.__ — …
-> - One line per thought. Use `p.n` for page marks. Tags: #insight #question #xref
-> ---
-> **Prompts**
-> - Core idea in one line
-> - Why it matters / stakes
-> - Who wants what / conflict
-> - Evidence or motif you noticed
-> - One quote to keep (p.n)
-> - Next connection to your work/life
----
-
-
-
----
-> [!cite]- Quotes
-> - “…” p._n_
----
-
-
-
----
-> [!info]- Links
-> - External: https://openlibrary.org/works/OL486967W
----
 
 [[01_ACTIVE/The Recursive Garden/The Recursive Garden\|Home]] · [[01_ACTIVE/The Recursive Garden/About\|About]] · [[03-DATABANKS/Reading Notes\|Reading Notes]]

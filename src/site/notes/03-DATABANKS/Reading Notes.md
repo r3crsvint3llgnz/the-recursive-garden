@@ -9,9 +9,9 @@
 > [!note]+ Active shelf
 >  |                                                                                                                                                                                                      | Title                                                                        | Author                                | Year |
 > | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------- | ---- |
-> | <img src='https://is1-ssl.mzstatic.com/image/thumb/Publication/v4/df/8d/f2/df8df287-314b-7ea4-6907-736ef73361d5/cover.jpg/600x900bb.jpg' height='120' style='border-radius:6px;object-fit:contain'/> | [[03-DATABANKS/Books/Batman-Knightfall-Vol-1\|Batman: Knightfall Vol. 1]] | [[Chuck-Dixon\|Chuck Dixon]]          |      |
 > | <img src='https://covers.openlibrary.org/b/id/11329842-L.jpg' height='120' style='border-radius:6px;object-fit:contain'/>                                                                            | [[03-DATABANKS/Books/For-We-Are-Many\|For We Are Many]]                   | [[Dennis-E-Taylor\|Dennis E. Taylor]] | 2017 |
 > | <img src='https://covers.openlibrary.org/b/id/15142854-L.jpg' height='120' style='border-radius:6px;object-fit:contain'/>                                                                            | [[03-DATABANKS/Books/Dungeon-Crawler-Carl\|Dungeon Crawler Carl]]         | [[Matt-Dinniman\|Matt Dinniman]]      | 2020 |
+> | <img src='https://is1-ssl.mzstatic.com/image/thumb/Publication/v4/df/8d/f2/df8df287-314b-7ea4-6907-736ef73361d5/cover.jpg/600x900bb.jpg' height='120' style='border-radius:6px;object-fit:contain'/> | [[03-DATABANKS/Books/Batman-Knightfall-Vol-1\|Batman: Knightfall Vol. 1]] | [[Chuck-Dixon\|Chuck Dixon]]          |      |
 > 
 { .block-language-dataview}
  ---
@@ -19,9 +19,9 @@
 > [!tip]+ Up next
 >  |                                                                                                                                                                              | Queued                                                           | Author                                                 | Year | Summary |
 > | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------ | ---- | ------- |
+> | <img src='https://covers.openlibrary.org/b/id/9284881-L.jpg' height='120' style='border-radius:6px;object-fit:contain'/>                                                     | [[03-DATABANKS/Books/The-Princess-Bride\|The Princess Bride]] | [[William-Goldman\|William Goldman]]                   | 1973 | \-      |
 > | <img src='http://books.google.com/books/content?id=h9KdzAEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api' height='120' style='border-radius:6px;object-fit:contain'/> | [[03-DATABANKS/Books/Mesopotamia\|Mesopotamia]]               | [[Captivating History\|Captivating History]]           | 2019 | \-      |
 > | <img src='http://books.google.com/books/content?id=dj_BPwOrOn8C&printsec=frontcover&img=1&zoom=1&source=gbs_api' height='120' style='border-radius:6px;object-fit:contain'/> | [[03-DATABANKS/Books/Freethinkers\|Freethinkers]]             | [[03-DATABANKS/Authors/Susan-Jacoby\|Susan Jacoby]] | 2025 | \-      |
-> | <img src='https://covers.openlibrary.org/b/id/9284881-L.jpg' height='120' style='border-radius:6px;object-fit:contain'/>                                                     | [[03-DATABANKS/Books/The-Princess-Bride\|The Princess Bride]] | [[William-Goldman\|William Goldman]]                   | 1973 | \-      |
 > 
 { .block-language-dataview}
 ---
